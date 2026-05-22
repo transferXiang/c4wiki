@@ -155,6 +155,77 @@ class ToolchainTest(unittest.TestCase):
             self.assertIn("cap_diagnosis_orchestration = capability '诊断编排与执行能力'", output)
             self.assertIn("dfs.bm_self_service.fp_xiaoyi_entry -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'", output)
 
+    def test_repository_assets_cover_six_business_scene_groups(self):
+        root = Path(__file__).resolve().parents[1]
+
+        result = validate_assets.validate_project(root)
+        assets, _ = validate_assets.load_assets(root)
+        assets_by_id = {asset.id: asset for asset in assets}
+
+        expected_business_modules = {
+            "bm-proactive-service": "主动服务场景",
+            "bm-intelligent-self-service": "智能自服务场景",
+            "bm-remote-collaboration-service": "远程协同服务场景",
+            "bm-onsite-maintenance-service": "现场维修服务场景",
+            "bm-feedback-status": "反馈闭环与服务状态场景",
+            "bm-platform-ecosystem": "平台与生态开放场景",
+        }
+        expected_function_points = {
+            "fp-smart-reminder",
+            "fp-cloud-precision-push",
+            "fp-public-opinion-risk-warning",
+            "fp-progress-notification",
+            "fp-xiaoyi-entry",
+            "fp-customer-service-xiaoyi",
+            "fp-self-diagnosis",
+            "fp-help-service",
+            "fp-feedback",
+            "fp-remote-diagnosis-repair",
+            "fp-remote-log",
+            "fp-remote-desktop",
+            "fp-multi-device-remote-collaboration",
+            "fp-multi-device-screen-sharing",
+            "fp-remote-service-continuity",
+            "fp-service-center-diagnosis",
+            "fp-one-click-upgrade",
+            "fp-refurbish-code",
+            "fp-maintenance-mode",
+            "fp-passwordless-maintenance",
+            "fp-data-protection",
+            "fp-data-recovery",
+            "fp-ssd-mainboard-plug-and-play",
+            "fp-offline-boot-diagnosis",
+            "fp-service-tool-harmonyos",
+            "fp-pc-wearable-tap-connect",
+            "fp-user-feedback-loop",
+            "fp-service-status-visible",
+            "fp-log-evidence-loop",
+            "fp-repair-status-query",
+            "fp-parts-authenticity-query",
+            "fp-phone-follow-up-satisfaction",
+            "fp-unified-diagnosis-platform",
+            "fp-diagnosis-template-management",
+            "fp-capability-asset-management",
+            "fp-asset-as-code-governance",
+            "fp-log-task-management",
+            "fp-intelligent-operations",
+            "fp-third-party-service-info-open",
+            "fp-third-party-xiaoyi-entry",
+            "fp-third-party-diagnosis-access",
+            "fp-plus8-capability-building",
+        }
+
+        self.assertEqual([], result.errors)
+        for asset_id, name in expected_business_modules.items():
+            self.assertIn(asset_id, assets_by_id)
+            self.assertEqual("business_module", assets_by_id[asset_id].type)
+            self.assertEqual(name, assets_by_id[asset_id].name)
+
+        for asset_id in expected_function_points:
+            self.assertIn(asset_id, assets_by_id)
+            self.assertEqual("function_point", assets_by_id[asset_id].type)
+            self.assertIn(assets_by_id[asset_id].metadata["business_module"], expected_business_modules)
+
 
 if __name__ == "__main__":
     unittest.main()

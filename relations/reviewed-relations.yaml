@@ -1,68 +1,341 @@
 relations:
   - id: rel-001
-    source: bm-self-service
+    source: bm-proactive-service
+    target: fp-smart-reminder
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 主动服务场景包含“智能提醒”。
+  - id: rel-002
+    source: bm-proactive-service
+    target: fp-cloud-precision-push
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 主动服务场景包含“云侧精准推送”。
+  - id: rel-003
+    source: bm-proactive-service
+    target: fp-public-opinion-risk-warning
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 主动服务场景包含“舆情风险预警推送”。
+  - id: rel-004
+    source: bm-proactive-service
+    target: fp-progress-notification
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 主动服务场景包含“问题进展通知”。
+  - id: rel-005
+    source: bm-intelligent-self-service
     target: fp-xiaoyi-entry
     type: contains
     confidence: 1.0
     source_type: human
-    description: 自服务业务模块包含“有问题找小艺”功能点。
-  - id: rel-002
-    source: bm-self-service
+    description: 智能自服务场景包含“有问题找小艺”。
+  - id: rel-006
+    source: bm-intelligent-self-service
+    target: fp-customer-service-xiaoyi
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 智能自服务场景包含“客服小艺咨询”。
+  - id: rel-007
+    source: bm-intelligent-self-service
     target: fp-self-diagnosis
     type: contains
     confidence: 1.0
     source_type: human
-    description: 自服务业务模块包含“自诊断与修复”功能点。
-  - id: rel-003
-    source: bm-remote-service
+    description: 智能自服务场景包含“自诊断与修复”。
+  - id: rel-008
+    source: bm-intelligent-self-service
+    target: fp-help-service
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 智能自服务场景包含“帮助与客服”。
+  - id: rel-009
+    source: bm-intelligent-self-service
+    target: fp-feedback
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 智能自服务场景包含“问题与建议”。
+  - id: rel-010
+    source: bm-remote-collaboration-service
+    target: fp-remote-diagnosis-repair
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 远程协同服务场景包含“远程诊断与修复”。
+  - id: rel-011
+    source: bm-remote-collaboration-service
     target: fp-remote-log
     type: contains
     confidence: 1.0
     source_type: human
-    description: 远程服务业务模块包含“远程日志”功能点。
-  - id: rel-004
+    description: 远程协同服务场景包含“远程日志”。
+  - id: rel-012
+    source: bm-remote-collaboration-service
+    target: fp-remote-desktop
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 远程协同服务场景包含“远程桌面”。
+  - id: rel-013
+    source: bm-remote-collaboration-service
+    target: fp-multi-device-remote-collaboration
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 远程协同服务场景包含“多设备远程协同”。
+  - id: rel-014
+    source: bm-remote-collaboration-service
+    target: fp-multi-device-screen-sharing
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 远程协同服务场景包含“多设备屏幕共享”。
+  - id: rel-015
+    source: bm-remote-collaboration-service
+    target: fp-remote-service-continuity
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 远程协同服务场景包含“远程服务连续链路”。
+  - id: rel-016
+    source: bm-onsite-maintenance-service
+    target: fp-service-center-diagnosis
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景包含“网点故障诊断”。
+  - id: rel-017
+    source: bm-onsite-maintenance-service
+    target: fp-one-click-upgrade
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景包含“一键升级”。
+  - id: rel-018
+    source: bm-onsite-maintenance-service
+    target: fp-refurbish-code
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景包含“改制改号”。
+  - id: rel-019
+    source: bm-onsite-maintenance-service
+    target: fp-maintenance-mode
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景包含“维修模式”。
+  - id: rel-020
+    source: bm-onsite-maintenance-service
+    target: fp-passwordless-maintenance
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景包含“无密码维修模式”。
+  - id: rel-021
+    source: bm-onsite-maintenance-service
+    target: fp-data-protection
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景包含“数据保护”。
+  - id: rel-022
+    source: bm-onsite-maintenance-service
+    target: fp-data-recovery
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景包含“数据恢复”。
+  - id: rel-023
+    source: bm-onsite-maintenance-service
+    target: fp-ssd-mainboard-plug-and-play
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景包含“SSD/主板即插即用”。
+  - id: rel-024
+    source: bm-onsite-maintenance-service
+    target: fp-offline-boot-diagnosis
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景包含“不开机诊断”。
+  - id: rel-025
+    source: bm-onsite-maintenance-service
+    target: fp-service-tool-harmonyos
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景包含“网点工具鸿蒙化”。
+  - id: rel-026
+    source: bm-onsite-maintenance-service
+    target: fp-pc-wearable-tap-connect
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景包含“PC 与穿戴碰一碰连接”。
+  - id: rel-027
+    source: bm-feedback-status
+    target: fp-user-feedback-loop
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 反馈闭环与服务状态场景包含“用户反馈闭环”。
+  - id: rel-028
+    source: bm-feedback-status
+    target: fp-service-status-visible
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 反馈闭环与服务状态场景包含“服务状态可见”。
+  - id: rel-029
+    source: bm-feedback-status
+    target: fp-log-evidence-loop
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 反馈闭环与服务状态场景包含“日志证据闭环”。
+  - id: rel-030
+    source: bm-feedback-status
+    target: fp-repair-status-query
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 反馈闭环与服务状态场景包含“维修状态查询”。
+  - id: rel-031
+    source: bm-feedback-status
+    target: fp-parts-authenticity-query
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 反馈闭环与服务状态场景包含“器件真伪查询”。
+  - id: rel-032
+    source: bm-feedback-status
+    target: fp-phone-follow-up-satisfaction
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 反馈闭环与服务状态场景包含“电话回访与满意度闭环”。
+  - id: rel-033
+    source: bm-platform-ecosystem
+    target: fp-unified-diagnosis-platform
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景包含“统一诊断平台”。
+  - id: rel-034
+    source: bm-platform-ecosystem
+    target: fp-diagnosis-template-management
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景包含“诊断模板管理”。
+  - id: rel-035
+    source: bm-platform-ecosystem
+    target: fp-capability-asset-management
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景包含“能力资产管理”。
+  - id: rel-036
+    source: bm-platform-ecosystem
+    target: fp-asset-as-code-governance
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景包含“资产即代码治理”。
+  - id: rel-037
+    source: bm-platform-ecosystem
+    target: fp-log-task-management
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景包含“日志采集任务管理”。
+  - id: rel-038
+    source: bm-platform-ecosystem
+    target: fp-intelligent-operations
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景包含“智能运营”。
+  - id: rel-039
+    source: bm-platform-ecosystem
+    target: fp-third-party-service-info-open
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景包含“三方服务信息开放”。
+  - id: rel-040
+    source: bm-platform-ecosystem
+    target: fp-third-party-xiaoyi-entry
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景包含“三方拉起客服小艺”。
+  - id: rel-041
+    source: bm-platform-ecosystem
+    target: fp-third-party-diagnosis-access
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景包含“三方故障诊断接入”。
+  - id: rel-042
+    source: bm-platform-ecosystem
+    target: fp-plus8-capability-building
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景包含“+8 产品能力建设”。
+  - id: rel-043
     source: fp-xiaoyi-entry
     target: cap-diagnosis-orchestration
     type: uses
     confidence: 1.0
     source_type: human
     description: “有问题找小艺”需要调用诊断编排与执行能力完成诊断调度。
-  - id: rel-005
+  - id: rel-044
     source: fp-self-diagnosis
     target: cap-diagnosis-orchestration
     type: uses
     confidence: 1.0
     source_type: human
     description: “自诊断与修复”使用诊断编排与执行能力组织检测流程。
-  - id: rel-006
+  - id: rel-045
     source: fp-remote-log
     target: cap-log-collection
     type: uses
     confidence: 1.0
     source_type: human
     description: “远程日志”依赖日志采集与证据链能力。
-  - id: rel-007
+  - id: rel-046
     source: cap-diagnosis-orchestration
     target: cd-diagnosis
     type: belongs_to
     confidence: 1.0
     source_type: human
     description: 诊断编排与执行能力归属诊断能力域。
-  - id: rel-008
+  - id: rel-047
     source: cap-fault-tree-engine
     target: cd-diagnosis
     type: belongs_to
     confidence: 1.0
     source_type: human
     description: 故障树引擎能力归属诊断能力域。
-  - id: rel-009
+  - id: rel-048
     source: cap-log-collection
     target: cd-log-evidence
     type: belongs_to
     confidence: 1.0
     source_type: human
     description: 日志采集与证据链能力归属日志与证据能力域。
-  - id: rel-010
+  - id: rel-049
     source: cap-diagnosis-orchestration
     target: cap-fault-tree-engine
     type: depends_on
