@@ -1,0 +1,71 @@
+relations:
+  - id: rel-001
+    source: bm-self-service
+    target: fp-xiaoyi-entry
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 自服务业务模块包含“有问题找小艺”功能点。
+  - id: rel-002
+    source: bm-self-service
+    target: fp-self-diagnosis
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 自服务业务模块包含“自诊断与修复”功能点。
+  - id: rel-003
+    source: bm-remote-service
+    target: fp-remote-log
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 远程服务业务模块包含“远程日志”功能点。
+  - id: rel-004
+    source: fp-xiaoyi-entry
+    target: cap-diagnosis-orchestration
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: “有问题找小艺”需要调用诊断编排与执行能力完成诊断调度。
+  - id: rel-005
+    source: fp-self-diagnosis
+    target: cap-diagnosis-orchestration
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: “自诊断与修复”使用诊断编排与执行能力组织检测流程。
+  - id: rel-006
+    source: fp-remote-log
+    target: cap-log-collection
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: “远程日志”依赖日志采集与证据链能力。
+  - id: rel-007
+    source: cap-diagnosis-orchestration
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 诊断编排与执行能力归属诊断能力域。
+  - id: rel-008
+    source: cap-fault-tree-engine
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 故障树引擎能力归属诊断能力域。
+  - id: rel-009
+    source: cap-log-collection
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 日志采集与证据链能力归属日志与证据能力域。
+  - id: rel-010
+    source: cap-diagnosis-orchestration
+    target: cap-fault-tree-engine
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: 诊断编排过程依赖故障树引擎提供诊断路径和规则依据。

@@ -1,0 +1,68 @@
+specification {
+  element actor
+  element system
+  element domain
+  element capability
+}
+
+model {
+  user = actor '终端用户' {
+    description '遇到设备故障、体验问题或服务诉求的用户'
+  }
+
+  dfs = system 'DFS 数字化服务体系' {
+    description '围绕自服务、远程服务、现场服务和平台能力构建统一服务闭环'
+
+    bm_remote_service = domain '远程服务' {
+      description '面向热线、专家和远程工程师的诊断、日志、远程协同和修复服务。'
+
+      fp_remote_log = capability '远程日志' {
+        description '在用户授权后采集远程日志和证据，支撑问题定位、分析和服务闭环。'
+      }
+    }
+
+    bm_self_service = domain '自服务' {
+      description '面向终端用户的主动提醒、问题求助、自诊断、自助修复、帮助与反馈等服务入口。'
+
+      fp_self_diagnosis = capability '自诊断与修复' {
+        description '面向用户的场景化检测、故障定位、建议生成与部分自动修复功能。'
+      }
+
+      fp_xiaoyi_entry = capability '有问题找小艺' {
+        description '用户通过小艺发起问题求助，小艺完成问题理解、意图识别和诊断调度。'
+      }
+    }
+
+    cd_diagnosis = domain '诊断能力域' {
+      description '承载问题理解、诊断调度、故障树、诊断编排、原子能力调用、诊断结果生成等横向能力。'
+
+      cap_diagnosis_orchestration = capability '诊断编排与执行能力' {
+        description '基于诊断模板、DAG、规则条件和原子能力执行确定性诊断流程，支撑自诊断、远程诊断和现场诊断等场景。'
+      }
+
+      cap_fault_tree_engine = capability '故障树引擎能力' {
+        description '沉淀故障现象、原因、检测项和修复建议之间的结构化关系，支撑可解释诊断。'
+      }
+    }
+
+    cd_log_evidence = domain '日志与证据能力域' {
+      description '承载日志采集、证据链生成、日志分析和诊断材料沉淀能力。'
+
+      cap_log_collection = capability '日志采集与证据链能力' {
+        description '在用户授权和安全约束下采集日志、形成证据链，并支撑后续诊断分析。'
+      }
+    }
+  }
+
+  dfs.bm_self_service.fp_xiaoyi_entry -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
+  dfs.bm_self_service.fp_self_diagnosis -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
+  dfs.bm_remote_service.fp_remote_log -> dfs.cd_log_evidence.cap_log_collection '使用'
+  dfs.cd_diagnosis.cap_diagnosis_orchestration -> dfs.cd_diagnosis.cap_fault_tree_engine '依赖'
+}
+
+views {
+  view index {
+    title 'DFS 能力资产全景图'
+    include *
+  }
+}
