@@ -192,7 +192,7 @@ class ToolchainTest(unittest.TestCase):
             "fp-maintenance-mode",
             "fp-passwordless-maintenance",
             "fp-data-protection",
-            "fp-data-recovery",
+            "fp-offline-data-recovery",
             "fp-ssd-mainboard-plug-and-play",
             "fp-offline-boot-diagnosis",
             "fp-service-tool-harmonyos",
@@ -208,11 +208,14 @@ class ToolchainTest(unittest.TestCase):
             "fp-capability-asset-management",
             "fp-asset-as-code-governance",
             "fp-log-task-management",
-            "fp-intelligent-operations",
+            "fp-intelligent-operations-platform",
             "fp-third-party-service-info-open",
             "fp-third-party-xiaoyi-entry",
             "fp-third-party-diagnosis-access",
-            "fp-plus8-capability-building",
+            "fp-plus8-capability-reuse",
+            "fp-detection-repair-guidance",
+            "fp-scenario-solution",
+            "fp-sms-one-click-start",
         }
 
         self.assertEqual([], result.errors)

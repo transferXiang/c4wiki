@@ -148,11 +148,11 @@ relations:
     description: 现场维修服务场景包含“数据保护”。
   - id: rel-022
     source: bm-onsite-maintenance-service
-    target: fp-data-recovery
+    target: fp-offline-data-recovery
     type: contains
     confidence: 1.0
     source_type: human
-    description: 现场维修服务场景包含“数据恢复”。
+    description: 现场维修服务场景包含“不开机数据恢复”。
   - id: rel-023
     source: bm-onsite-maintenance-service
     target: fp-ssd-mainboard-plug-and-play
@@ -260,11 +260,11 @@ relations:
     description: 平台与生态开放场景包含“日志采集任务管理”。
   - id: rel-038
     source: bm-platform-ecosystem
-    target: fp-intelligent-operations
+    target: fp-intelligent-operations-platform
     type: contains
     confidence: 1.0
     source_type: human
-    description: 平台与生态开放场景包含“智能运营”。
+    description: 平台与生态开放场景包含“智能运营平台”。
   - id: rel-039
     source: bm-platform-ecosystem
     target: fp-third-party-service-info-open
@@ -288,11 +288,11 @@ relations:
     description: 平台与生态开放场景包含“三方故障诊断接入”。
   - id: rel-042
     source: bm-platform-ecosystem
-    target: fp-plus8-capability-building
+    target: fp-plus8-capability-reuse
     type: contains
     confidence: 1.0
     source_type: human
-    description: 平台与生态开放场景包含“+8 产品能力建设”。
+    description: 平台与生态开放场景包含“+8 能力复用”。
   - id: rel-043
     source: fp-xiaoyi-entry
     target: cap-diagnosis-orchestration
@@ -342,3 +342,24 @@ relations:
     confidence: 1.0
     source_type: human
     description: 诊断编排过程依赖故障树引擎提供诊断路径和规则依据。
+  - id: rel-050
+    source: bm-proactive-service
+    target: fp-detection-repair-guidance
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 主动服务场景包含“检测与修复引导”。
+  - id: rel-051
+    source: bm-intelligent-self-service
+    target: fp-scenario-solution
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 智能自服务场景包含“场景化解决方案”。
+  - id: rel-052
+    source: bm-remote-collaboration-service
+    target: fp-sms-one-click-start
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 远程协同服务场景包含“短信一键启动”。

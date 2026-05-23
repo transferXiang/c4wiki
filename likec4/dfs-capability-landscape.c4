@@ -56,6 +56,10 @@ model {
         description '提供帮助内容、客服入口、自助解决入口。'
       }
 
+      fp_scenario_solution = capability '场景化解决方案' {
+        description '围绕具体故障场景提供检测、解释、修复和转人工或远程服务的解决路径。'
+      }
+
       fp_self_diagnosis = capability '自诊断与修复' {
         description '面向用户的场景化检测、故障定位、建议生成与部分自动修复功能。'
       }
@@ -72,16 +76,16 @@ model {
         description '维修过程中尽量保护用户数据不丢失、不泄露。'
       }
 
-      fp_data_recovery = capability '数据恢复' {
-        description '在 SSD、主板等硬件更换场景下，尽可能恢复或保留用户数据。'
-      }
-
       fp_maintenance_mode = capability '维修模式' {
         description '用户无需暴露隐私数据，也能支持维修人员完成检测和维修。'
       }
 
       fp_offline_boot_diagnosis = capability '不开机诊断' {
         description '设备无法正常开机时，仍能进行一定程度的故障判断。'
+      }
+
+      fp_offline_data_recovery = capability '不开机数据恢复' {
+        description '在设备无法开机时，尽可能恢复或保留原有用户数据。'
       }
 
       fp_one_click_upgrade = capability '一键升级' {
@@ -128,16 +132,16 @@ model {
         description '通过故障模板、场景化编排配置管理不同故障的检测流程。'
       }
 
-      fp_intelligent_operations = capability '智能运营' {
-        description '基于云推、用户分群、事件订阅、运营分析，实现主动触达和闭环运营。'
+      fp_intelligent_operations_platform = capability '智能运营平台' {
+        description '支撑用户圈选、云推、触达、防打扰、运营分析和闭环管理。'
       }
 
       fp_log_task_management = capability '日志采集任务管理' {
         description '新建日志抓取任务，选择业务类型、故障现象类、基础采集套餐、业务采集套餐。'
       }
 
-      fp_plus8_capability_building = capability '+8 产品能力建设' {
-        description '面向穿戴、PC 等 +8 设备复用 DFS 统一服务能力。'
+      fp_plus8_capability_reuse = capability '+8 能力复用' {
+        description '穿戴、PC、平板等设备复用统一诊断、日志、远程协同、状态闭环能力。'
       }
 
       fp_third_party_diagnosis_access = capability '三方故障诊断接入' {
@@ -162,6 +166,10 @@ model {
 
       fp_cloud_precision_push = capability '云侧精准推送' {
         description '云端识别风险、人群、事件后，向目标用户推送检测、修复或说明。'
+      }
+
+      fp_detection_repair_guidance = capability '检测与修复引导' {
+        description '主动推送不只是消息展示，而是直接引导用户进入检测、修复、说明页面或客服小艺。'
       }
 
       fp_progress_notification = capability '问题进展通知' {
@@ -202,6 +210,10 @@ model {
 
       fp_remote_service_continuity = capability '远程服务连续链路' {
         description '将远程诊断、远程日志、远程桌面、修复动作串成一条完整服务链路。'
+      }
+
+      fp_sms_one_click_start = capability '短信一键启动' {
+        description '通过短信链接或类似方式减少用户输入验证码的操作，一键启动远程连接。'
       }
     }
 
