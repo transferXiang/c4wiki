@@ -8,3 +8,6 @@ dist/
 likec4-server*.log
 
 .env
+
+.omc/
+.omc/state/hud-stdin-cache.json

@@ -776,3 +776,1109 @@ relations:
     confidence: 1.0
     source_type: human
     description: 平台与生态开放场景使用主动感知与智能触达能力域支撑 +8 设备和运营触达能力复用。
+  - id: rel-112
+    source: cap-service-entry-unified-entry
+    target: cd-service-entry-interaction
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 统一服务入口承接能力归属cd-service-entry-interaction能力域。
+  - id: rel-113
+    source: cap-service-entry-xiaoyi-launch
+    target: cd-service-entry-interaction
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 客服小艺拉起能力归属cd-service-entry-interaction能力域。
+  - id: rel-114
+    source: cap-service-entry-intent-understanding
+    target: cd-service-entry-interaction
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 问题意图理解能力归属cd-service-entry-interaction能力域。
+  - id: rel-115
+    source: cap-service-entry-multi-turn-clarification
+    target: cd-service-entry-interaction
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 多轮问题澄清能力归属cd-service-entry-interaction能力域。
+  - id: rel-116
+    source: cap-service-entry-knowledge-qa
+    target: cd-service-entry-interaction
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 服务知识问答能力归属cd-service-entry-interaction能力域。
+  - id: rel-117
+    source: cap-service-entry-card-display
+    target: cd-service-entry-interaction
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 服务卡片展示能力归属cd-service-entry-interaction能力域。
+  - id: rel-118
+    source: cap-service-entry-routing
+    target: cd-service-entry-interaction
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 服务入口路由能力归属cd-service-entry-interaction能力域。
+  - id: rel-119
+    source: cap-service-entry-smart-dispatch
+    target: cd-service-entry-interaction
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 智能服务调度能力归属cd-service-entry-interaction能力域。
+  - id: rel-120
+    source: cap-service-entry-cross-device-access
+    target: cd-service-entry-interaction
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 跨端服务入口接入能力归属cd-service-entry-interaction能力域。
+  - id: rel-121
+    source: cap-service-entry-third-party-launch
+    target: cd-service-entry-interaction
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 三方拉起服务入口能力归属cd-service-entry-interaction能力域。
+  - id: rel-122
+    source: cap-proactive-local-event-sensing
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 本地事件感知能力归属cd-proactive-touch能力域。
+  - id: rel-123
+    source: cap-proactive-cloud-event-recognition
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 云侧事件识别能力归属cd-proactive-touch能力域。
+  - id: rel-124
+    source: cap-proactive-fault-risk-recognition
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 故障风险识别能力归属cd-proactive-touch能力域。
+  - id: rel-125
+    source: cap-proactive-public-opinion-risk-recognition
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 舆情风险识别能力归属cd-proactive-touch能力域。
+  - id: rel-126
+    source: cap-proactive-batch-issue-recognition
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 批量问题识别能力归属cd-proactive-touch能力域。
+  - id: rel-127
+    source: cap-proactive-user-device-targeting
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 用户与设备圈选能力归属cd-proactive-touch能力域。
+  - id: rel-128
+    source: cap-proactive-impact-scope-assessment
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 影响范围评估能力归属cd-proactive-touch能力域。
+  - id: rel-129
+    source: cap-proactive-precision-touch-strategy
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 精准触达策略能力归属cd-proactive-touch能力域。
+  - id: rel-130
+    source: cap-proactive-message-orchestration
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 消息编排能力归属cd-proactive-touch能力域。
+  - id: rel-131
+    source: cap-proactive-message-delivery
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 消息触达能力归属cd-proactive-touch能力域。
+  - id: rel-132
+    source: cap-proactive-message-display
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 消息展示能力归属cd-proactive-touch能力域。
+  - id: rel-133
+    source: cap-proactive-anti-disturbance-control
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 防打扰控制能力归属cd-proactive-touch能力域。
+  - id: rel-134
+    source: cap-proactive-user-protection
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 用户保护能力归属cd-proactive-touch能力域。
+  - id: rel-135
+    source: cap-proactive-progress-notification
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 问题进展通知能力归属cd-proactive-touch能力域。
+  - id: rel-136
+    source: cap-proactive-operations-effect-analysis
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 运营效果分析能力归属cd-proactive-touch能力域。
+  - id: rel-137
+    source: cap-proactive-cross-device-message-routing
+    target: cd-proactive-touch
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 跨设备消息路由能力归属cd-proactive-touch能力域。
+  - id: rel-138
+    source: cap-diagnosis-template-management
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 诊断模板管理能力归属cd-diagnosis能力域。
+  - id: rel-139
+    source: cap-diagnosis-atomic-capability-invocation
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 原子能力调用能力归属cd-diagnosis能力域。
+  - id: rel-140
+    source: cap-diagnosis-edge-cloud-joint-diagnosis
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 端云联合诊断能力归属cd-diagnosis能力域。
+  - id: rel-141
+    source: cap-diagnosis-multi-device-joint-diagnosis
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 多设备联合诊断能力归属cd-diagnosis能力域。
+  - id: rel-142
+    source: cap-diagnosis-scenario-solution
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 场景化解决方案能力归属cd-diagnosis能力域。
+  - id: rel-143
+    source: cap-diagnosis-dispatch
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 诊断调度能力归属cd-diagnosis能力域。
+  - id: rel-144
+    source: cap-diagnosis-result-generation
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 诊断结果生成能力归属cd-diagnosis能力域。
+  - id: rel-145
+    source: cap-diagnosis-recommendation-generation
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 诊断建议生成能力归属cd-diagnosis能力域。
+  - id: rel-146
+    source: cap-diagnosis-ai-log-analysis
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: AI 日志分析能力归属cd-diagnosis能力域。
+  - id: rel-147
+    source: cap-diagnosis-evidence-association
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 诊断证据关联能力归属cd-diagnosis能力域。
+  - id: rel-148
+    source: cap-diagnosis-template-gray-release
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 诊断模板灰度能力归属cd-diagnosis能力域。
+  - id: rel-149
+    source: cap-diagnosis-template-rollback
+    target: cd-diagnosis
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 诊断模板回滚能力归属cd-diagnosis能力域。
+  - id: rel-150
+    source: cap-log-task-management
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 日志采集任务管理能力归属cd-log-evidence能力域。
+  - id: rel-151
+    source: cap-log-collection-scope-management
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 采集范围管理能力归属cd-log-evidence能力域。
+  - id: rel-152
+    source: cap-log-base-collection-package
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 基础采集套餐能力归属cd-log-evidence能力域。
+  - id: rel-153
+    source: cap-log-business-collection-package
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 业务采集套餐能力归属cd-log-evidence能力域。
+  - id: rel-154
+    source: cap-log-app-log-collection
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 应用日志采集能力归属cd-log-evidence能力域。
+  - id: rel-155
+    source: cap-log-system-log-collection
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 系统日志采集能力归属cd-log-evidence能力域。
+  - id: rel-156
+    source: cap-log-remote-log-collection
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 远程日志采集能力归属cd-log-evidence能力域。
+  - id: rel-157
+    source: cap-log-harmonyos-in-lake-log-collection
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 湖内日志采集能力归属cd-log-evidence能力域。
+  - id: rel-158
+    source: cap-log-compress-packaging
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 日志压缩与打包能力归属cd-log-evidence能力域。
+  - id: rel-159
+    source: cap-log-upload
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 日志上传能力归属cd-log-evidence能力域。
+  - id: rel-160
+    source: cap-log-collection-status-tracking
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 日志采集状态追踪能力归属cd-log-evidence能力域。
+  - id: rel-161
+    source: cap-log-desensitization-privacy
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 日志脱敏与隐私保护能力归属cd-log-evidence能力域。
+  - id: rel-162
+    source: cap-log-analysis
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 日志分析能力归属cd-log-evidence能力域。
+  - id: rel-163
+    source: cap-log-evidence-chain-generation
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 证据链生成能力归属cd-log-evidence能力域。
+  - id: rel-164
+    source: cap-log-feedback-evidence-association
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 反馈证据关联能力归属cd-log-evidence能力域。
+  - id: rel-165
+    source: cap-log-diagnosis-evidence-association
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 诊断证据关联能力归属cd-log-evidence能力域。
+  - id: rel-166
+    source: cap-log-evidence-loop
+    target: cd-log-evidence
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 日志证据闭环能力归属cd-log-evidence能力域。
+  - id: rel-167
+    source: cap-repair-plan-matching
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 修复方案匹配能力归属cd-repair-closure能力域。
+  - id: rel-168
+    source: cap-repair-one-click-repair
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 一键修复能力归属cd-repair-closure能力域。
+  - id: rel-169
+    source: cap-repair-parameter-repair
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 参数修复能力归属cd-repair-closure能力域。
+  - id: rel-170
+    source: cap-repair-config-repair
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 配置修复能力归属cd-repair-closure能力域。
+  - id: rel-171
+    source: cap-repair-guided-repair
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 用户引导修复能力归属cd-repair-closure能力域。
+  - id: rel-172
+    source: cap-repair-remote-assisted-repair
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 远程协助修复能力归属cd-repair-closure能力域。
+  - id: rel-173
+    source: cap-repair-action-orchestration
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 修复动作编排能力归属cd-repair-closure能力域。
+  - id: rel-174
+    source: cap-repair-risk-control
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 修复风险控制能力归属cd-repair-closure能力域。
+  - id: rel-175
+    source: cap-repair-result-verification
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 修复结果验证能力归属cd-repair-closure能力域。
+  - id: rel-176
+    source: cap-repair-status-reporting
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 修复状态回传能力归属cd-repair-closure能力域。
+  - id: rel-177
+    source: cap-repair-failure-to-human
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 修复失败转人工能力归属cd-repair-closure能力域。
+  - id: rel-178
+    source: cap-repair-failure-to-onsite
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 修复失败转现场能力归属cd-repair-closure能力域。
+  - id: rel-179
+    source: cap-repair-loop-analysis
+    target: cd-repair-closure
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 修复闭环分析能力归属cd-repair-closure能力域。
+  - id: rel-180
+    source: cap-remote-desktop
+    target: cd-remote-collaboration
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 远程桌面能力归属cd-remote-collaboration能力域。
+  - id: rel-181
+    source: cap-remote-diagnosis
+    target: cd-remote-collaboration
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 远程诊断能力归属cd-remote-collaboration能力域。
+  - id: rel-182
+    source: cap-remote-log
+    target: cd-remote-collaboration
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 远程日志能力归属cd-remote-collaboration能力域。
+  - id: rel-183
+    source: cap-remote-repair
+    target: cd-remote-collaboration
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 远程修复能力归属cd-remote-collaboration能力域。
+  - id: rel-184
+    source: cap-remote-multi-device-screen-sharing
+    target: cd-remote-collaboration
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 多设备屏幕共享能力归属cd-remote-collaboration能力域。
+  - id: rel-185
+    source: cap-remote-multi-device-remote-association
+    target: cd-remote-collaboration
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 多设备远程关联能力归属cd-remote-collaboration能力域。
+  - id: rel-186
+    source: cap-remote-connection-auth
+    target: cd-remote-collaboration
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 远程连接鉴权能力归属cd-remote-collaboration能力域。
+  - id: rel-187
+    source: cap-remote-sms-one-click-start
+    target: cd-remote-collaboration
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 短信一键启动能力归属cd-remote-collaboration能力域。
+  - id: rel-188
+    source: cap-remote-session-management
+    target: cd-remote-collaboration
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 远程会话管理能力归属cd-remote-collaboration能力域。
+  - id: rel-189
+    source: cap-remote-agent-collaboration-workbench
+    target: cd-remote-collaboration
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 客服侧协同工作台能力归属cd-remote-collaboration能力域。
+  - id: rel-190
+    source: cap-remote-service-continuity
+    target: cd-remote-collaboration
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 远程服务连续链路能力归属cd-remote-collaboration能力域。
+  - id: rel-191
+    source: cap-remote-processing-record
+    target: cd-remote-collaboration
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 远程处理记录能力归属cd-remote-collaboration能力域。
+  - id: rel-192
+    source: cap-onsite-service-center-diagnosis
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 网点故障诊断能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-193
+    source: cap-onsite-service-tool-harmonyos
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 网点工具鸿蒙化能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-194
+    source: cap-onsite-one-click-upgrade
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 一键升级能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-195
+    source: cap-onsite-upgrade-package-management
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 升级包管理能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-196
+    source: cap-onsite-upgrade-package-shared-storage
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 升级包共享存储能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-197
+    source: cap-onsite-upgrade-transfer-optimization
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 升级包传输优化能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-198
+    source: cap-onsite-read-without-decompress
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 不解压读取能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-199
+    source: cap-onsite-cross-package-upgrade-rollback
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 跨包升级与回退能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-200
+    source: cap-onsite-refurbish-code
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 改制改号能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-201
+    source: cap-onsite-maintenance-mode
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 维修模式能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-202
+    source: cap-onsite-passwordless-maintenance
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 无密码维修模式能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-203
+    source: cap-onsite-data-protection
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 数据保护能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-204
+    source: cap-onsite-data-recovery
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 数据恢复能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-205
+    source: cap-onsite-ssd-mainboard-data-retention
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: SSD / 主板更换数据保留能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-206
+    source: cap-onsite-offline-boot-diagnosis
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 不开机诊断能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-207
+    source: cap-onsite-maintenance-permission-control
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 维修权限控制能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-208
+    source: cap-onsite-maintenance-status-reporting
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 维修过程状态回传能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-209
+    source: cap-onsite-maintenance-result-verification
+    target: cd-onsite-trusted-repair
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 维修结果验证能力归属cd-onsite-trusted-repair能力域。
+  - id: rel-210
+    source: cap-status-feedback-intake
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 用户反馈受理能力归属cd-status-feedback能力域。
+  - id: rel-211
+    source: cap-status-feedback-classification-dispatch
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 反馈分类与分发能力归属cd-status-feedback能力域。
+  - id: rel-212
+    source: cap-status-feedback-status-management
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 反馈状态管理能力归属cd-status-feedback能力域。
+  - id: rel-213
+    source: cap-status-issue-progress-tracking
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 问题进展跟踪能力归属cd-status-feedback能力域。
+  - id: rel-214
+    source: cap-status-progress-notification
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 问题进展通知能力归属cd-status-feedback能力域。
+  - id: rel-215
+    source: cap-status-service-status-visibility
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 服务状态可见能力归属cd-status-feedback能力域。
+  - id: rel-216
+    source: cap-status-repair-status-query
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 维修状态查询能力归属cd-status-feedback能力域。
+  - id: rel-217
+    source: cap-status-parts-authenticity-query
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 器件真伪查询能力归属cd-status-feedback能力域。
+  - id: rel-218
+    source: cap-status-user-self-service-status-view
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 用户主动查看能力归属cd-status-feedback能力域。
+  - id: rel-219
+    source: cap-status-phone-follow-up
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 电话回访能力归属cd-status-feedback能力域。
+  - id: rel-220
+    source: cap-status-satisfaction-loop
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 满意度闭环能力归属cd-status-feedback能力域。
+  - id: rel-221
+    source: cap-status-feedback-log-association
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 反馈与日志关联能力归属cd-status-feedback能力域。
+  - id: rel-222
+    source: cap-status-feedback-diagnosis-association
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 反馈与诊断关联能力归属cd-status-feedback能力域。
+  - id: rel-223
+    source: cap-status-feedback-repair-association
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 反馈与维修关联能力归属cd-status-feedback能力域。
+  - id: rel-224
+    source: cap-status-service-loop-analysis
+    target: cd-status-feedback
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 服务闭环分析能力归属cd-status-feedback能力域。
+  - id: rel-225
+    source: cap-plus8-multi-device-identification
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 多设备识别能力归属cd-multi-device-plus8能力域。
+  - id: rel-226
+    source: cap-plus8-multi-device-association
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 多设备关联能力归属cd-multi-device-plus8能力域。
+  - id: rel-227
+    source: cap-plus8-cross-device-message-routing
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 跨设备消息路由能力归属cd-multi-device-plus8能力域。
+  - id: rel-228
+    source: cap-plus8-cross-device-service-entry
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 跨设备服务入口能力归属cd-multi-device-plus8能力域。
+  - id: rel-229
+    source: cap-plus8-cross-device-diagnosis-dispatch
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 跨设备诊断调度能力归属cd-multi-device-plus8能力域。
+  - id: rel-230
+    source: cap-plus8-multi-device-joint-diagnosis
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 多设备联合诊断能力归属cd-multi-device-plus8能力域。
+  - id: rel-231
+    source: cap-plus8-distributed-communication-shelf
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 分布式通信货架能力归属cd-multi-device-plus8能力域。
+  - id: rel-232
+    source: cap-plus8-capability-reuse
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: +8 设备能力复用能力归属cd-multi-device-plus8能力域。
+  - id: rel-233
+    source: cap-plus8-device-capability-adaptation
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 设备能力差异适配能力归属cd-multi-device-plus8能力域。
+  - id: rel-234
+    source: cap-plus8-pc-utility
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: PC 小工具能力归属cd-multi-device-plus8能力域。
+  - id: rel-235
+    source: cap-plus8-wearable-xiaoyi-access
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 穿戴接小艺能力归属cd-multi-device-plus8能力域。
+  - id: rel-236
+    source: cap-plus8-pc-xiaoyi-access
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: PC 接小艺能力归属cd-multi-device-plus8能力域。
+  - id: rel-237
+    source: cap-plus8-wearable-cross-device-cloud-push
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 穿戴跨设备云侧精准推送能力归属cd-multi-device-plus8能力域。
+  - id: rel-238
+    source: cap-plus8-multi-device-collaborative-detection-reminder
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 多设备协同检测提醒能力归属cd-multi-device-plus8能力域。
+  - id: rel-239
+    source: cap-plus8-multi-device-remote-collaboration
+    target: cd-multi-device-plus8
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 多设备远程协同能力归属cd-multi-device-plus8能力域。
+  - id: rel-240
+    source: cap-ecosystem-third-party-service-info-query
+    target: cd-ecosystem-trusted-service
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 三方服务信息查询能力归属cd-ecosystem-trusted-service能力域。
+  - id: rel-241
+    source: cap-ecosystem-repair-status-open
+    target: cd-ecosystem-trusted-service
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 设备维修状态开放能力归属cd-ecosystem-trusted-service能力域。
+  - id: rel-242
+    source: cap-ecosystem-parts-authenticity-open
+    target: cd-ecosystem-trusted-service
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 器件真伪查询开放能力归属cd-ecosystem-trusted-service能力域。
+  - id: rel-243
+    source: cap-ecosystem-xiaoyi-open
+    target: cd-ecosystem-trusted-service
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 客服小艺开放能力归属cd-ecosystem-trusted-service能力域。
+  - id: rel-244
+    source: cap-ecosystem-third-party-service-consultation
+    target: cd-ecosystem-trusted-service
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 三方服务咨询承接能力归属cd-ecosystem-trusted-service能力域。
+  - id: rel-245
+    source: cap-ecosystem-third-party-diagnosis-access
+    target: cd-ecosystem-trusted-service
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 三方诊断能力接入能力归属cd-ecosystem-trusted-service能力域。
+  - id: rel-246
+    source: cap-ecosystem-open-api-auth
+    target: cd-ecosystem-trusted-service
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 开放接口鉴权能力归属cd-ecosystem-trusted-service能力域。
+  - id: rel-247
+    source: cap-ecosystem-open-capability-permission-control
+    target: cd-ecosystem-trusted-service
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 开放能力权限控制能力归属cd-ecosystem-trusted-service能力域。
+  - id: rel-248
+    source: cap-ecosystem-invocation-audit
+    target: cd-ecosystem-trusted-service
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 调用审计能力归属cd-ecosystem-trusted-service能力域。
+  - id: rel-249
+    source: cap-ecosystem-data-boundary-control
+    target: cd-ecosystem-trusted-service
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 数据边界控制能力归属cd-ecosystem-trusted-service能力域。
+  - id: rel-250
+    source: cap-ecosystem-privacy-compliance-protection
+    target: cd-ecosystem-trusted-service
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 隐私合规保护能力归属cd-ecosystem-trusted-service能力域。
+  - id: rel-251
+    source: cap-ecosystem-trusted-service-verification
+    target: cd-ecosystem-trusted-service
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 服务可信校验能力归属cd-ecosystem-trusted-service能力域。
+  - id: rel-252
+    source: cap-governance-capability-asset-modeling
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 能力资产建模能力归属cd-platform-engineering-governance能力域。
+  - id: rel-253
+    source: cap-governance-capability-relation-governance
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 能力关系治理能力归属cd-platform-engineering-governance能力域。
+  - id: rel-254
+    source: cap-governance-capability-domain-management
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 能力域管理能力归属cd-platform-engineering-governance能力域。
+  - id: rel-255
+    source: cap-governance-capability-tag-management
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 能力标签管理能力归属cd-platform-engineering-governance能力域。
+  - id: rel-256
+    source: cap-governance-capability-view-generation
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 能力视图生成能力归属cd-platform-engineering-governance能力域。
+  - id: rel-257
+    source: cap-governance-capability-reuse-metrics
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 能力复用度量能力归属cd-platform-engineering-governance能力域。
+  - id: rel-258
+    source: cap-governance-scenario-coverage-metrics
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 场景覆盖度度量能力归属cd-platform-engineering-governance能力域。
+  - id: rel-259
+    source: cap-governance-cloud-configuration
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 云配置能力归属cd-platform-engineering-governance能力域。
+  - id: rel-260
+    source: cap-governance-gray-release
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 灰度发布能力归属cd-platform-engineering-governance能力域。
+  - id: rel-261
+    source: cap-governance-rollback
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 回滚能力归属cd-platform-engineering-governance能力域。
+  - id: rel-262
+    source: cap-governance-plugin-on-demand-loading
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 插件化与按需加载能力归属cd-platform-engineering-governance能力域。
+  - id: rel-263
+    source: cap-governance-version-compatibility-management
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 版本兼容管理能力归属cd-platform-engineering-governance能力域。
+  - id: rel-264
+    source: cap-governance-platform-monitoring
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 平台运行监控能力归属cd-platform-engineering-governance能力域。
+  - id: rel-265
+    source: cap-governance-metrics-measurement
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 指标度量能力归属cd-platform-engineering-governance能力域。
+  - id: rel-266
+    source: cap-governance-ai-relation-derivation
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: AI 辅助关系推导能力归属cd-platform-engineering-governance能力域。
+  - id: rel-267
+    source: cap-governance-human-review-publishing
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 人工审核与发布能力归属cd-platform-engineering-governance能力域。
+  - id: rel-268
+    source: cap-governance-template-lifecycle-management
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 模板生命周期管理能力归属cd-platform-engineering-governance能力域。
+  - id: rel-269
+    source: cap-governance-permission-audit
+    target: cd-platform-engineering-governance
+    type: belongs_to
+    confidence: 1.0
+    source_type: human
+    description: 权限与审计能力归属cd-platform-engineering-governance能力域。

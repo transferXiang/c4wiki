@@ -98,6 +98,98 @@ VIEW_DEFINITIONS = [
         ],
     ),
     (
+        "service_entry_interaction_capability_view",
+        "服务入口与智能交互能力域视图",
+        [
+            "dfs.cd_service_entry_interaction.*",
+            "dfs.bm_intelligent_self_service.fp_xiaoyi_entry",
+            "dfs.bm_intelligent_self_service.fp_help_service",
+            "dfs.bm_intelligent_self_service.fp_customer_service_xiaoyi",
+            "dfs.bm_platform_ecosystem.fp_third_party_xiaoyi_entry",
+        ],
+    ),
+    (
+        "proactive_touch_capability_view",
+        "主动感知与智能触达能力域视图",
+        [
+            "dfs.cd_proactive_touch.*",
+            "dfs.bm_proactive_service.*",
+        ],
+    ),
+    (
+        "repair_closure_capability_view",
+        "修复执行与结果闭环能力域视图",
+        [
+            "dfs.cd_repair_closure.*",
+            "dfs.bm_intelligent_self_service.fp_self_diagnosis",
+            "dfs.bm_proactive_service.fp_detection_repair_guidance",
+            "dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair",
+            "dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis",
+        ],
+    ),
+    (
+        "remote_collaboration_capability_view",
+        "远程协同服务能力域视图",
+        [
+            "dfs.cd_remote_collaboration.*",
+            "dfs.bm_remote_collaboration_service.*",
+        ],
+    ),
+    (
+        "onsite_trusted_repair_capability_view",
+        "现场维修与可信维修能力域视图",
+        [
+            "dfs.cd_onsite_trusted_repair.*",
+            "dfs.bm_onsite_maintenance_service.*",
+        ],
+    ),
+    (
+        "status_feedback_capability_view",
+        "状态可见与反馈闭环能力域视图",
+        [
+            "dfs.cd_status_feedback.*",
+            "dfs.bm_feedback_status.*",
+            "dfs.bm_proactive_service.fp_progress_notification",
+            "dfs.bm_intelligent_self_service.fp_feedback",
+        ],
+    ),
+    (
+        "multi_device_plus8_capability_view",
+        "多设备与 +8 能力复用能力域视图",
+        [
+            "dfs.cd_multi_device_plus8.*",
+            "dfs.bm_platform_ecosystem.fp_plus8_capability_reuse",
+            "dfs.bm_proactive_service.fp_cross_device_proactive_service",
+            "dfs.bm_remote_collaboration_service.fp_multi_device_remote_collaboration",
+            "dfs.bm_remote_collaboration_service.fp_multi_device_screen_sharing",
+            "dfs.bm_onsite_maintenance_service.fp_pc_wearable_tap_connect",
+        ],
+    ),
+    (
+        "ecosystem_trusted_service_capability_view",
+        "生态开放与服务可信能力域视图",
+        [
+            "dfs.cd_ecosystem_trusted_service.*",
+            "dfs.bm_platform_ecosystem.fp_third_party_service_info_open",
+            "dfs.bm_platform_ecosystem.fp_third_party_xiaoyi_entry",
+            "dfs.bm_platform_ecosystem.fp_third_party_diagnosis_access",
+            "dfs.bm_feedback_status.fp_repair_status_query",
+            "dfs.bm_feedback_status.fp_parts_authenticity_query",
+        ],
+    ),
+    (
+        "platform_engineering_governance_capability_view",
+        "平台工程与能力治理能力域视图",
+        [
+            "dfs.cd_platform_engineering_governance.*",
+            "dfs.bm_platform_ecosystem.fp_capability_asset_management",
+            "dfs.bm_platform_ecosystem.fp_asset_as_code_governance",
+            "dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform",
+            "dfs.bm_platform_ecosystem.fp_diagnosis_template_management",
+            "dfs.bm_platform_ecosystem.fp_intelligent_operations_platform",
+        ],
+    ),
+    (
         "service_journey_view",
         "用户问题服务闭环主链路视图",
         [
@@ -106,8 +198,17 @@ VIEW_DEFINITIONS = [
             "dfs.bm_remote_collaboration_service.*",
             "dfs.bm_onsite_maintenance_service.*",
             "dfs.bm_feedback_status.*",
+            "dfs.cd_service_entry_interaction.*",
+            "dfs.cd_proactive_touch.*",
             "dfs.cd_diagnosis.*",
             "dfs.cd_log_evidence.*",
+            "dfs.cd_repair_closure.*",
+            "dfs.cd_remote_collaboration.*",
+            "dfs.cd_onsite_trusted_repair.*",
+            "dfs.cd_status_feedback.*",
+            "dfs.cd_multi_device_plus8.*",
+            "dfs.cd_ecosystem_trusted_service.*",
+            "dfs.cd_platform_engineering_governance.*",
         ],
     ),
 ]
@@ -118,7 +219,8 @@ def _asset_line(asset: Asset, indent: int) -> list[str]:
     element = "domain" if asset.type in {"business_module", "capability_domain"} else "capability"
     return [
         f"{spaces}{variable_name(asset.id)} = {element} '{quote_c4(asset.name)}' {{",
-        f"{spaces}  description '{quote_c4(asset.description)}'",
+        f"{spaces}  style {{",
+        f"{spaces}  }}",
         f"{spaces}}}",
     ]
 
@@ -128,7 +230,8 @@ def _asset_block(asset: Asset, children: list[Asset], indent: int) -> list[str]:
     element = "domain" if asset.type in {"business_module", "capability_domain"} else "capability"
     lines = [
         f"{spaces}{variable_name(asset.id)} = {element} '{quote_c4(asset.name)}' {{",
-        f"{spaces}  description '{quote_c4(asset.description)}'",
+        f"{spaces}  style {{",
+        f"{spaces}  }}",
     ]
     for child in children:
         lines.append("")
@@ -181,11 +284,13 @@ def generate_likec4(root: Path) -> str:
         "",
         "model {",
         "  user = actor '终端用户' {",
-        "    description '遇到设备故障、体验问题或服务诉求的用户'",
+        "    style {",
+        "    }",
         "  }",
         "",
         "  dfs = system 'DFS 数字化服务体系' {",
-        "    description '围绕自服务、远程服务、现场服务和平台能力构建统一服务闭环'",
+        "    style {",
+        "    }",
     ]
 
     for asset in business_modules:

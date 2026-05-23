@@ -2,12 +2,12 @@
 
 ## 一、基础校验结果
 
-- 资产总数：66
-- 关系总数：111
+- 资产总数：224
+- 关系总数：269
 - business_module：6
 - function_point：46
 - capability_domain：11
-- capability：3
+- capability：161
 
 ## 二、错误
 
