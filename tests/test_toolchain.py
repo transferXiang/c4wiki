@@ -251,6 +251,19 @@ class ToolchainTest(unittest.TestCase):
             "fp-scenario-solution",
             "fp-sms-one-click-start",
         }
+        expected_capability_domains = {
+            "cd-service-entry-interaction": "服务入口与智能交互能力域",
+            "cd-proactive-touch": "主动感知与智能触达能力域",
+            "cd-diagnosis": "诊断编排与故障定位能力域",
+            "cd-log-evidence": "日志采集与证据链能力域",
+            "cd-repair-closure": "修复执行与结果闭环能力域",
+            "cd-remote-collaboration": "远程协同服务能力域",
+            "cd-onsite-trusted-repair": "现场维修与可信维修能力域",
+            "cd-status-feedback": "状态可见与反馈闭环能力域",
+            "cd-multi-device-plus8": "多设备与 +8 能力复用能力域",
+            "cd-ecosystem-trusted-service": "生态开放与服务可信能力域",
+            "cd-platform-engineering-governance": "平台工程与能力治理能力域",
+        }
 
         self.assertEqual([], result.errors)
         for asset_id, name in expected_business_modules.items():
@@ -262,6 +275,11 @@ class ToolchainTest(unittest.TestCase):
             self.assertIn(asset_id, assets_by_id)
             self.assertEqual("function_point", assets_by_id[asset_id].type)
             self.assertIn(assets_by_id[asset_id].metadata["business_module"], expected_business_modules)
+
+        for asset_id, name in expected_capability_domains.items():
+            self.assertIn(asset_id, assets_by_id)
+            self.assertEqual("capability_domain", assets_by_id[asset_id].type)
+            self.assertEqual(name, assets_by_id[asset_id].name)
 
 
 if __name__ == "__main__":

@@ -221,8 +221,8 @@ model {
       }
     }
 
-    cd_diagnosis = domain '诊断能力域' {
-      description '承载问题理解、诊断调度、故障树、诊断编排、原子能力调用、诊断结果生成等横向能力。'
+    cd_diagnosis = domain '诊断编排与故障定位能力域' {
+      description '将用户问题转化为可执行诊断流程，调度故障树、原子能力、端云联合检测和多设备联合诊断，输出可解释的诊断结论。'
 
       cap_diagnosis_orchestration = capability '诊断编排与执行能力' {
         description '基于诊断模板、DAG、规则条件和原子能力执行确定性诊断流程，支撑自诊断、远程诊断和现场诊断等场景。'
@@ -233,12 +233,48 @@ model {
       }
     }
 
-    cd_log_evidence = domain '日志与证据能力域' {
-      description '承载日志采集、证据链生成、日志分析和诊断材料沉淀能力。'
+    cd_ecosystem_trusted_service = domain '生态开放与服务可信能力域' {
+      description '面向三方生态开放维修状态、器件真伪、客服小艺拉起和未来诊断接入能力，并提供鉴权和权限控制。'
+    }
+
+    cd_log_evidence = domain '日志采集与证据链能力域' {
+      description '采集、上传、压缩、分析和关联问题证据，形成可追溯、可分析、可闭环的日志与证据链。'
 
       cap_log_collection = capability '日志采集与证据链能力' {
         description '在用户授权和安全约束下采集日志、形成证据链，并支撑后续诊断分析。'
       }
+    }
+
+    cd_multi_device_plus8 = domain '多设备与 +8 能力复用能力域' {
+      description '支撑 DFS 能力从手机扩展到穿戴、PC、平板等 +8 设备，并复用统一入口、诊断、触达、远程协同和状态闭环能力。'
+    }
+
+    cd_onsite_trusted_repair = domain '现场维修与可信维修能力域' {
+      description '支撑网点现场高效、可信、安全地完成检测、升级、维修模式、数据保护、数据恢复和备件更换。'
+    }
+
+    cd_platform_engineering_governance = domain '平台工程与能力治理能力域' {
+      description '支撑 DFS 能力被配置、复用、治理、度量和持续演进，是偏工程底座和资产治理的支撑能力域。'
+    }
+
+    cd_proactive_touch = domain '主动感知与智能触达能力域' {
+      description '主动发现用户可能需要服务的事件、风险和共性问题，并通过策略、消息编排和跨设备路由精准触达用户。'
+    }
+
+    cd_remote_collaboration = domain '远程协同服务能力域' {
+      description '支撑热线、客服和远程专家与用户设备协同完成远程桌面、远程诊断、远程日志、远程修复和多设备屏幕共享。'
+    }
+
+    cd_repair_closure = domain '修复执行与结果闭环能力域' {
+      description '在诊断之后匹配修复方案、执行自动或引导式修复，并确认修复结果、回传状态和转人工或转现场。'
+    }
+
+    cd_service_entry_interaction = domain '服务入口与智能交互能力域' {
+      description '承载用户进入服务、问题理解、多轮澄清、知识问答、服务卡片展示和客服承接等交互能力。'
+    }
+
+    cd_status_feedback = domain '状态可见与反馈闭环能力域' {
+      description '将用户反馈、诊断、维修、进展通知、状态查询和满意度回访串联为贯穿服务全过程的可见闭环。'
     }
   }
 
@@ -276,6 +312,34 @@ model {
   dfs.bm_platform_ecosystem.fp_log_task_management -> dfs.cd_log_evidence.cap_log_collection '使用'
   dfs.bm_platform_ecosystem.fp_third_party_diagnosis_access -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
   dfs.bm_platform_ecosystem.fp_plus8_capability_reuse -> dfs.bm_proactive_service.fp_cross_device_proactive_service '依赖'
+  dfs.bm_intelligent_self_service -> dfs.cd_service_entry_interaction '使用'
+  dfs.bm_intelligent_self_service -> dfs.cd_proactive_touch '使用'
+  dfs.bm_intelligent_self_service -> dfs.cd_diagnosis '使用'
+  dfs.bm_intelligent_self_service -> dfs.cd_repair_closure '使用'
+  dfs.bm_intelligent_self_service -> dfs.cd_status_feedback '使用'
+  dfs.bm_proactive_service -> dfs.cd_proactive_touch '使用'
+  dfs.bm_proactive_service -> dfs.cd_diagnosis '使用'
+  dfs.bm_proactive_service -> dfs.cd_repair_closure '使用'
+  dfs.bm_proactive_service -> dfs.cd_status_feedback '使用'
+  dfs.bm_remote_collaboration_service -> dfs.cd_remote_collaboration '使用'
+  dfs.bm_remote_collaboration_service -> dfs.cd_log_evidence '使用'
+  dfs.bm_remote_collaboration_service -> dfs.cd_diagnosis '使用'
+  dfs.bm_remote_collaboration_service -> dfs.cd_repair_closure '使用'
+  dfs.bm_onsite_maintenance_service -> dfs.cd_onsite_trusted_repair '使用'
+  dfs.bm_onsite_maintenance_service -> dfs.cd_diagnosis '使用'
+  dfs.bm_onsite_maintenance_service -> dfs.cd_log_evidence '使用'
+  dfs.bm_onsite_maintenance_service -> dfs.cd_status_feedback '使用'
+  dfs.bm_feedback_status -> dfs.cd_status_feedback '使用'
+  dfs.bm_feedback_status -> dfs.cd_log_evidence '使用'
+  dfs.bm_feedback_status -> dfs.cd_diagnosis '使用'
+  dfs.bm_platform_ecosystem -> dfs.cd_platform_engineering_governance '使用'
+  dfs.bm_platform_ecosystem -> dfs.cd_diagnosis '使用'
+  dfs.bm_platform_ecosystem -> dfs.cd_log_evidence '使用'
+  dfs.bm_platform_ecosystem -> dfs.cd_status_feedback '使用'
+  dfs.bm_platform_ecosystem -> dfs.cd_multi_device_plus8 '使用'
+  dfs.bm_platform_ecosystem -> dfs.cd_ecosystem_trusted_service '使用'
+  dfs.bm_platform_ecosystem -> dfs.cd_service_entry_interaction '使用'
+  dfs.bm_platform_ecosystem -> dfs.cd_proactive_touch '使用'
 }
 
 views {

@@ -580,3 +580,199 @@ relations:
     confidence: 1.0
     source_type: human
     description: +8 能力复用依赖跨设备主动服务支撑多设备统一服务体验。
+  - id: rel-084
+    source: bm-intelligent-self-service
+    target: cd-service-entry-interaction
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 智能自服务场景使用服务入口与智能交互能力域承接用户求助、问题理解和客服入口。
+  - id: rel-085
+    source: bm-intelligent-self-service
+    target: cd-proactive-touch
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 智能自服务场景使用主动感知与智能触达能力域承接主动提醒后的检测和服务入口。
+  - id: rel-086
+    source: bm-intelligent-self-service
+    target: cd-diagnosis
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 智能自服务场景使用诊断编排与故障定位能力域完成自助诊断和小艺诊断调度。
+  - id: rel-087
+    source: bm-intelligent-self-service
+    target: cd-repair-closure
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 智能自服务场景使用修复执行与结果闭环能力域完成自助修复和处理结果确认。
+  - id: rel-088
+    source: bm-intelligent-self-service
+    target: cd-status-feedback
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 智能自服务场景使用状态可见与反馈闭环能力域承接问题反馈、进展和闭环状态。
+  - id: rel-089
+    source: bm-proactive-service
+    target: cd-proactive-touch
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 主动服务场景使用主动感知与智能触达能力域完成风险识别、人群圈选和精准触达。
+  - id: rel-090
+    source: bm-proactive-service
+    target: cd-diagnosis
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 主动服务场景使用诊断编排与故障定位能力域在触达前后完成检测和问题判断。
+  - id: rel-091
+    source: bm-proactive-service
+    target: cd-repair-closure
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 主动服务场景使用修复执行与结果闭环能力域承接检测后的修复引导。
+  - id: rel-092
+    source: bm-proactive-service
+    target: cd-status-feedback
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 主动服务场景使用状态可见与反馈闭环能力域同步问题进展和处理状态。
+  - id: rel-093
+    source: bm-remote-collaboration-service
+    target: cd-remote-collaboration
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 远程协同服务场景使用远程协同服务能力域完成桌面、诊断、日志、修复和多设备协同。
+  - id: rel-094
+    source: bm-remote-collaboration-service
+    target: cd-log-evidence
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 远程协同服务场景使用日志采集与证据链能力域完成远程取证和问题定位材料沉淀。
+  - id: rel-095
+    source: bm-remote-collaboration-service
+    target: cd-diagnosis
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 远程协同服务场景使用诊断编排与故障定位能力域支撑远程诊断和结论生成。
+  - id: rel-096
+    source: bm-remote-collaboration-service
+    target: cd-repair-closure
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 远程协同服务场景使用修复执行与结果闭环能力域支撑远程修复和失败转现场。
+  - id: rel-097
+    source: bm-onsite-maintenance-service
+    target: cd-onsite-trusted-repair
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景使用现场维修与可信维修能力域完成网点检测、维修模式和数据保护。
+  - id: rel-098
+    source: bm-onsite-maintenance-service
+    target: cd-diagnosis
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景使用诊断编排与故障定位能力域支撑网点故障诊断和不开机诊断。
+  - id: rel-099
+    source: bm-onsite-maintenance-service
+    target: cd-log-evidence
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景使用日志采集与证据链能力域沉淀现场检测和维修证据。
+  - id: rel-100
+    source: bm-onsite-maintenance-service
+    target: cd-status-feedback
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 现场维修服务场景使用状态可见与反馈闭环能力域同步维修进度、结果和回访状态。
+  - id: rel-101
+    source: bm-feedback-status
+    target: cd-status-feedback
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 反馈闭环与服务状态场景使用状态可见与反馈闭环能力域管理反馈、状态、通知和回访。
+  - id: rel-102
+    source: bm-feedback-status
+    target: cd-log-evidence
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 反馈闭环与服务状态场景使用日志采集与证据链能力域关联反馈、诊断和处理证据。
+  - id: rel-103
+    source: bm-feedback-status
+    target: cd-diagnosis
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 反馈闭环与服务状态场景使用诊断编排与故障定位能力域关联反馈和诊断结论。
+  - id: rel-104
+    source: bm-platform-ecosystem
+    target: cd-platform-engineering-governance
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景使用平台工程与能力治理能力域沉淀配置、治理、度量和持续演进能力。
+  - id: rel-105
+    source: bm-platform-ecosystem
+    target: cd-diagnosis
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景承载诊断编排与故障定位能力域作为统一诊断底座。
+  - id: rel-106
+    source: bm-platform-ecosystem
+    target: cd-log-evidence
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景承载日志采集与证据链能力域作为问题取证底座。
+  - id: rel-107
+    source: bm-platform-ecosystem
+    target: cd-status-feedback
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景承载状态可见与反馈闭环能力域作为服务闭环底座。
+  - id: rel-108
+    source: bm-platform-ecosystem
+    target: cd-multi-device-plus8
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景使用多设备与 +8 能力复用能力域支撑穿戴、PC、平板等设备扩展。
+  - id: rel-109
+    source: bm-platform-ecosystem
+    target: cd-ecosystem-trusted-service
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景使用生态开放与服务可信能力域支撑三方服务信息查询和客服小艺拉起。
+  - id: rel-110
+    source: bm-platform-ecosystem
+    target: cd-service-entry-interaction
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景使用服务入口与智能交互能力域支撑 +8 和三方入口承接服务交互。
+  - id: rel-111
+    source: bm-platform-ecosystem
+    target: cd-proactive-touch
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 平台与生态开放场景使用主动感知与智能触达能力域支撑 +8 设备和运营触达能力复用。
