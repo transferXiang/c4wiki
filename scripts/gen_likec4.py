@@ -219,8 +219,6 @@ def _asset_line(asset: Asset, indent: int) -> list[str]:
     element = "domain" if asset.type in {"business_module", "capability_domain"} else "capability"
     return [
         f"{spaces}{variable_name(asset.id)} = {element} '{quote_c4(asset.name)}' {{",
-        f"{spaces}  style {{",
-        f"{spaces}  }}",
         f"{spaces}}}",
     ]
 
@@ -230,8 +228,6 @@ def _asset_block(asset: Asset, children: list[Asset], indent: int) -> list[str]:
     element = "domain" if asset.type in {"business_module", "capability_domain"} else "capability"
     lines = [
         f"{spaces}{variable_name(asset.id)} = {element} '{quote_c4(asset.name)}' {{",
-        f"{spaces}  style {{",
-        f"{spaces}  }}",
     ]
     for child in children:
         lines.append("")
@@ -284,13 +280,9 @@ def generate_likec4(root: Path) -> str:
         "",
         "model {",
         "  user = actor '终端用户' {",
-        "    style {",
-        "    }",
         "  }",
         "",
         "  dfs = system 'DFS 数字化服务体系' {",
-        "    style {",
-        "    }",
     ]
 
     for asset in business_modules:
