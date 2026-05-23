@@ -19,7 +19,7 @@ relations:
     type: contains
     confidence: 1.0
     source_type: human
-    description: 主动服务场景包含“舆情风险预警推送”。
+    description: 主动服务场景包含“风险预警与故障告知”。
   - id: rel-004
     source: bm-proactive-service
     target: fp-progress-notification
@@ -363,3 +363,220 @@ relations:
     confidence: 1.0
     source_type: human
     description: 远程协同服务场景包含“短信一键启动”。
+  - id: rel-053
+    source: bm-proactive-service
+    target: fp-cross-device-proactive-service
+    type: contains
+    confidence: 1.0
+    source_type: human
+    description: 主动服务场景包含“跨设备主动服务”。
+  - id: rel-054
+    source: fp-smart-reminder
+    target: fp-detection-repair-guidance
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 智能提醒触达用户后，需要通过检测与修复引导承接处理路径。
+  - id: rel-055
+    source: fp-cloud-precision-push
+    target: fp-detection-repair-guidance
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 云侧精准推送需要将目标用户引导到检测、修复或说明链路。
+  - id: rel-056
+    source: fp-public-opinion-risk-warning
+    target: fp-detection-repair-guidance
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 风险预警与故障告知需要承接后续检测、修复或说明路径。
+  - id: rel-057
+    source: fp-cross-device-proactive-service
+    target: fp-detection-repair-guidance
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 跨设备主动服务需要把多设备风险触达转入统一检测与修复引导。
+  - id: rel-058
+    source: fp-detection-repair-guidance
+    target: fp-self-diagnosis
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 检测与修复引导需要进入自诊断与修复链路完成问题处理。
+  - id: rel-059
+    source: fp-detection-repair-guidance
+    target: fp-xiaoyi-entry
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 检测与修复引导可将用户转入“有问题找小艺”进行问题理解和诊断调度。
+  - id: rel-060
+    source: fp-scenario-solution
+    target: cap-diagnosis-orchestration
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 场景化解决方案需要诊断编排与执行能力组织检测、解释和修复路径。
+  - id: rel-061
+    source: fp-scenario-solution
+    target: cap-fault-tree-engine
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: 场景化解决方案依赖故障树引擎沉淀故障现象、原因和修复建议。
+  - id: rel-062
+    source: fp-feedback
+    target: cap-log-collection
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 问题与建议需要采集用户反馈、日志和证据材料进入闭环处理。
+  - id: rel-063
+    source: fp-remote-diagnosis-repair
+    target: cap-diagnosis-orchestration
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 远程诊断与修复需要诊断编排能力远程触发检测并组织修复动作。
+  - id: rel-064
+    source: fp-remote-diagnosis-repair
+    target: cap-log-collection
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 远程诊断与修复需要日志采集与证据链能力辅助定位问题。
+  - id: rel-065
+    source: fp-sms-one-click-start
+    target: fp-remote-desktop
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: 短信一键启动支撑用户快速进入远程桌面连接。
+  - id: rel-066
+    source: fp-sms-one-click-start
+    target: fp-remote-log
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: 短信一键启动支撑用户快速建立远程日志采集链路。
+  - id: rel-067
+    source: fp-remote-service-continuity
+    target: fp-remote-diagnosis-repair
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: 远程服务连续链路依赖远程诊断与修复作为核心处理能力。
+  - id: rel-068
+    source: fp-remote-service-continuity
+    target: fp-remote-log
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: 远程服务连续链路依赖远程日志提供问题定位证据。
+  - id: rel-069
+    source: fp-remote-service-continuity
+    target: fp-remote-desktop
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: 远程服务连续链路依赖远程桌面支撑可视化协同处理。
+  - id: rel-070
+    source: fp-service-center-diagnosis
+    target: cap-diagnosis-orchestration
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 网点故障诊断需要诊断编排能力组织现场检测流程。
+  - id: rel-071
+    source: fp-offline-boot-diagnosis
+    target: cap-diagnosis-orchestration
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 不开机诊断需要诊断编排能力支撑受限状态下的故障判断。
+  - id: rel-072
+    source: fp-offline-data-recovery
+    target: fp-data-protection
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: 不开机数据恢复依赖数据保护能力降低维修过程中的数据丢失风险。
+  - id: rel-073
+    source: fp-ssd-mainboard-plug-and-play
+    target: fp-data-protection
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: SSD/主板即插即用依赖数据保护能力保障硬件更换后的数据保留。
+  - id: rel-074
+    source: fp-user-feedback-loop
+    target: cap-log-collection
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 用户反馈闭环需要日志采集与证据链能力沉淀问题材料。
+  - id: rel-075
+    source: fp-log-evidence-loop
+    target: cap-log-collection
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 日志证据闭环依赖日志采集与证据链能力关联反馈、诊断和处理结果。
+  - id: rel-076
+    source: fp-progress-notification
+    target: fp-user-feedback-loop
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: 问题进展通知支撑用户反馈闭环中的状态同步。
+  - id: rel-077
+    source: fp-repair-status-query
+    target: fp-service-status-visible
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: 维修状态查询支撑服务状态可见。
+  - id: rel-078
+    source: fp-phone-follow-up-satisfaction
+    target: fp-user-feedback-loop
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: 电话回访与满意度闭环支撑用户反馈闭环的服务质量回收。
+  - id: rel-079
+    source: fp-unified-diagnosis-platform
+    target: cap-diagnosis-orchestration
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 统一诊断平台需要诊断编排与执行能力作为核心执行底座。
+  - id: rel-080
+    source: fp-diagnosis-template-management
+    target: cap-diagnosis-orchestration
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: 诊断模板管理支撑诊断编排与执行能力配置不同故障检测流程。
+  - id: rel-081
+    source: fp-log-task-management
+    target: cap-log-collection
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 日志采集任务管理使用日志采集与证据链能力执行日志回传。
+  - id: rel-082
+    source: fp-third-party-diagnosis-access
+    target: cap-diagnosis-orchestration
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: 三方故障诊断接入需要复用 DFS 诊断编排与执行能力。
+  - id: rel-083
+    source: fp-plus8-capability-reuse
+    target: fp-cross-device-proactive-service
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: +8 能力复用依赖跨设备主动服务支撑多设备统一服务体验。

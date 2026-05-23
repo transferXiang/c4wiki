@@ -168,6 +168,10 @@ model {
         description '云端识别风险、人群、事件后，向目标用户推送检测、修复或说明。'
       }
 
+      fp_cross_device_proactive_service = capability '跨设备主动服务' {
+        description '面向手机、PC、穿戴、平板等多设备场景，提供统一的主动提醒、风险告知、检测引导、状态同步与服务协同能力，实现跨设备问题感知、跨设备消息触达和统一服务体验。'
+      }
+
       fp_detection_repair_guidance = capability '检测与修复引导' {
         description '主动推送不只是消息展示，而是直接引导用户进入检测、修复、说明页面或客服小艺。'
       }
@@ -176,7 +180,7 @@ model {
         description '用户通过问题与建议反馈后，有处理进展时主动推送给用户。'
       }
 
-      fp_public_opinion_risk_warning = capability '舆情风险预警推送' {
+      fp_public_opinion_risk_warning = capability '风险预警与故障告知' {
         description '云端识别到故障可能扩散或产生舆情时，主动给用户设备推送提醒。'
       }
 
@@ -242,11 +246,117 @@ model {
   dfs.bm_intelligent_self_service.fp_self_diagnosis -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
   dfs.bm_remote_collaboration_service.fp_remote_log -> dfs.cd_log_evidence.cap_log_collection '使用'
   dfs.cd_diagnosis.cap_diagnosis_orchestration -> dfs.cd_diagnosis.cap_fault_tree_engine '依赖'
+  dfs.bm_proactive_service.fp_smart_reminder -> dfs.bm_proactive_service.fp_detection_repair_guidance '使用'
+  dfs.bm_proactive_service.fp_cloud_precision_push -> dfs.bm_proactive_service.fp_detection_repair_guidance '使用'
+  dfs.bm_proactive_service.fp_public_opinion_risk_warning -> dfs.bm_proactive_service.fp_detection_repair_guidance '使用'
+  dfs.bm_proactive_service.fp_cross_device_proactive_service -> dfs.bm_proactive_service.fp_detection_repair_guidance '使用'
+  dfs.bm_proactive_service.fp_detection_repair_guidance -> dfs.bm_intelligent_self_service.fp_self_diagnosis '使用'
+  dfs.bm_proactive_service.fp_detection_repair_guidance -> dfs.bm_intelligent_self_service.fp_xiaoyi_entry '使用'
+  dfs.bm_intelligent_self_service.fp_scenario_solution -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
+  dfs.bm_intelligent_self_service.fp_scenario_solution -> dfs.cd_diagnosis.cap_fault_tree_engine '依赖'
+  dfs.bm_intelligent_self_service.fp_feedback -> dfs.cd_log_evidence.cap_log_collection '使用'
+  dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
+  dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair -> dfs.cd_log_evidence.cap_log_collection '使用'
+  dfs.bm_remote_collaboration_service.fp_sms_one_click_start -> dfs.bm_remote_collaboration_service.fp_remote_desktop '支撑'
+  dfs.bm_remote_collaboration_service.fp_sms_one_click_start -> dfs.bm_remote_collaboration_service.fp_remote_log '支撑'
+  dfs.bm_remote_collaboration_service.fp_remote_service_continuity -> dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair '依赖'
+  dfs.bm_remote_collaboration_service.fp_remote_service_continuity -> dfs.bm_remote_collaboration_service.fp_remote_log '依赖'
+  dfs.bm_remote_collaboration_service.fp_remote_service_continuity -> dfs.bm_remote_collaboration_service.fp_remote_desktop '依赖'
+  dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
+  dfs.bm_onsite_maintenance_service.fp_offline_boot_diagnosis -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
+  dfs.bm_onsite_maintenance_service.fp_offline_data_recovery -> dfs.bm_onsite_maintenance_service.fp_data_protection '依赖'
+  dfs.bm_onsite_maintenance_service.fp_ssd_mainboard_plug_and_play -> dfs.bm_onsite_maintenance_service.fp_data_protection '依赖'
+  dfs.bm_feedback_status.fp_user_feedback_loop -> dfs.cd_log_evidence.cap_log_collection '使用'
+  dfs.bm_feedback_status.fp_log_evidence_loop -> dfs.cd_log_evidence.cap_log_collection '使用'
+  dfs.bm_proactive_service.fp_progress_notification -> dfs.bm_feedback_status.fp_user_feedback_loop '支撑'
+  dfs.bm_feedback_status.fp_repair_status_query -> dfs.bm_feedback_status.fp_service_status_visible '支撑'
+  dfs.bm_feedback_status.fp_phone_follow_up_satisfaction -> dfs.bm_feedback_status.fp_user_feedback_loop '支撑'
+  dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
+  dfs.bm_platform_ecosystem.fp_diagnosis_template_management -> dfs.cd_diagnosis.cap_diagnosis_orchestration '支撑'
+  dfs.bm_platform_ecosystem.fp_log_task_management -> dfs.cd_log_evidence.cap_log_collection '使用'
+  dfs.bm_platform_ecosystem.fp_third_party_diagnosis_access -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
+  dfs.bm_platform_ecosystem.fp_plus8_capability_reuse -> dfs.bm_proactive_service.fp_cross_device_proactive_service '依赖'
 }
 
 views {
   view index {
     title 'DFS 能力资产全景图'
     include *
+  }
+
+  view proactive_service_view {
+    title '主动服务链路视图'
+    include dfs.bm_proactive_service.*
+    include dfs.bm_intelligent_self_service.fp_self_diagnosis
+    include dfs.bm_intelligent_self_service.fp_xiaoyi_entry
+  }
+
+  view self_service_view {
+    title '智能自服务视图'
+    include dfs.bm_intelligent_self_service.*
+    include dfs.cd_diagnosis.*
+    include dfs.cd_log_evidence.cap_log_collection
+  }
+
+  view remote_service_view {
+    title '远程协同服务视图'
+    include dfs.bm_remote_collaboration_service.*
+    include dfs.cd_diagnosis.cap_diagnosis_orchestration
+    include dfs.cd_log_evidence.cap_log_collection
+  }
+
+  view onsite_service_view {
+    title '现场维修服务视图'
+    include dfs.bm_onsite_maintenance_service.*
+    include dfs.cd_diagnosis.cap_diagnosis_orchestration
+  }
+
+  view feedback_status_view {
+    title '反馈闭环与服务状态视图'
+    include dfs.bm_feedback_status.*
+    include dfs.cd_log_evidence.cap_log_collection
+    include dfs.bm_proactive_service.fp_progress_notification
+  }
+
+  view platform_ecosystem_view {
+    title '平台与生态开放视图'
+    include dfs.bm_platform_ecosystem.*
+    include dfs.bm_proactive_service.fp_cross_device_proactive_service
+    include dfs.cd_diagnosis.*
+    include dfs.cd_log_evidence.*
+  }
+
+  view diagnosis_capability_view {
+    title '诊断能力关系视图'
+    include dfs.cd_diagnosis.*
+    include dfs.bm_intelligent_self_service.fp_xiaoyi_entry
+    include dfs.bm_intelligent_self_service.fp_self_diagnosis
+    include dfs.bm_intelligent_self_service.fp_scenario_solution
+    include dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair
+    include dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis
+    include dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform
+    include dfs.bm_platform_ecosystem.fp_diagnosis_template_management
+  }
+
+  view log_evidence_view {
+    title '日志证据闭环视图'
+    include dfs.cd_log_evidence.*
+    include dfs.bm_remote_collaboration_service.fp_remote_log
+    include dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair
+    include dfs.bm_intelligent_self_service.fp_feedback
+    include dfs.bm_feedback_status.fp_user_feedback_loop
+    include dfs.bm_feedback_status.fp_log_evidence_loop
+    include dfs.bm_platform_ecosystem.fp_log_task_management
+  }
+
+  view service_journey_view {
+    title '用户问题服务闭环主链路视图'
+    include dfs.bm_proactive_service.*
+    include dfs.bm_intelligent_self_service.*
+    include dfs.bm_remote_collaboration_service.*
+    include dfs.bm_onsite_maintenance_service.*
+    include dfs.bm_feedback_status.*
+    include dfs.cd_diagnosis.*
+    include dfs.cd_log_evidence.*
   }
 }

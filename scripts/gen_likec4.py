@@ -15,6 +15,103 @@ RELATION_LABELS = {
     "extends": "扩展",
 }
 
+VIEW_DEFINITIONS = [
+    (
+        "proactive_service_view",
+        "主动服务链路视图",
+        [
+            "dfs.bm_proactive_service.*",
+            "dfs.bm_intelligent_self_service.fp_self_diagnosis",
+            "dfs.bm_intelligent_self_service.fp_xiaoyi_entry",
+        ],
+    ),
+    (
+        "self_service_view",
+        "智能自服务视图",
+        [
+            "dfs.bm_intelligent_self_service.*",
+            "dfs.cd_diagnosis.*",
+            "dfs.cd_log_evidence.cap_log_collection",
+        ],
+    ),
+    (
+        "remote_service_view",
+        "远程协同服务视图",
+        [
+            "dfs.bm_remote_collaboration_service.*",
+            "dfs.cd_diagnosis.cap_diagnosis_orchestration",
+            "dfs.cd_log_evidence.cap_log_collection",
+        ],
+    ),
+    (
+        "onsite_service_view",
+        "现场维修服务视图",
+        [
+            "dfs.bm_onsite_maintenance_service.*",
+            "dfs.cd_diagnosis.cap_diagnosis_orchestration",
+        ],
+    ),
+    (
+        "feedback_status_view",
+        "反馈闭环与服务状态视图",
+        [
+            "dfs.bm_feedback_status.*",
+            "dfs.cd_log_evidence.cap_log_collection",
+            "dfs.bm_proactive_service.fp_progress_notification",
+        ],
+    ),
+    (
+        "platform_ecosystem_view",
+        "平台与生态开放视图",
+        [
+            "dfs.bm_platform_ecosystem.*",
+            "dfs.bm_proactive_service.fp_cross_device_proactive_service",
+            "dfs.cd_diagnosis.*",
+            "dfs.cd_log_evidence.*",
+        ],
+    ),
+    (
+        "diagnosis_capability_view",
+        "诊断能力关系视图",
+        [
+            "dfs.cd_diagnosis.*",
+            "dfs.bm_intelligent_self_service.fp_xiaoyi_entry",
+            "dfs.bm_intelligent_self_service.fp_self_diagnosis",
+            "dfs.bm_intelligent_self_service.fp_scenario_solution",
+            "dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair",
+            "dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis",
+            "dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform",
+            "dfs.bm_platform_ecosystem.fp_diagnosis_template_management",
+        ],
+    ),
+    (
+        "log_evidence_view",
+        "日志证据闭环视图",
+        [
+            "dfs.cd_log_evidence.*",
+            "dfs.bm_remote_collaboration_service.fp_remote_log",
+            "dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair",
+            "dfs.bm_intelligent_self_service.fp_feedback",
+            "dfs.bm_feedback_status.fp_user_feedback_loop",
+            "dfs.bm_feedback_status.fp_log_evidence_loop",
+            "dfs.bm_platform_ecosystem.fp_log_task_management",
+        ],
+    ),
+    (
+        "service_journey_view",
+        "用户问题服务闭环主链路视图",
+        [
+            "dfs.bm_proactive_service.*",
+            "dfs.bm_intelligent_self_service.*",
+            "dfs.bm_remote_collaboration_service.*",
+            "dfs.bm_onsite_maintenance_service.*",
+            "dfs.bm_feedback_status.*",
+            "dfs.cd_diagnosis.*",
+            "dfs.cd_log_evidence.*",
+        ],
+    ),
+]
+
 
 def _asset_line(asset: Asset, indent: int) -> list[str]:
     spaces = " " * indent
@@ -114,19 +211,15 @@ def generate_likec4(root: Path) -> str:
         target_path = _path_for(assets_by_id[target_id], assets_by_id)
         lines.append(f"  {source_path} -> {target_path} '{quote_c4(label)}'")
 
-    lines.extend(
-        [
-            "}",
-            "",
-            "views {",
-            "  view index {",
-            "    title 'DFS 能力资产全景图'",
-            "    include *",
-            "  }",
-            "}",
-            "",
-        ]
-    )
+    lines.extend(["}", "", "views {", "  view index {", "    title 'DFS 能力资产全景图'", "    include *", "  }"])
+
+    for view_id, title, includes in VIEW_DEFINITIONS:
+        lines.extend(["", f"  view {view_id} {{", f"    title '{quote_c4(title)}'"])
+        for include in includes:
+            lines.append(f"    include {include}")
+        lines.append("  }")
+
+    lines.extend(["}", ""])
     return "\n".join(lines)
 
 

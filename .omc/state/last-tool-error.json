@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"git add \\\"assets/function-points/智能提醒.md\\\" \\\"assets/function-points/云侧精准推送.md\\\" \\\"assets/function-points/检测与修复引导.md\\\" \\\"assets/function-points/问题进展通知.md\\\" \\\"assets/function-points/精准触达运营.m...",
+  "error": "Exit code 128\nfatal: pathspec 'assets/function-points/精准触达运营.md' did not match any files",
+  "timestamp": "2026-05-23T08:57:23.245Z",
+  "retry_count": 3
+}

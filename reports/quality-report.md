@@ -2,10 +2,10 @@
 
 ## 一、基础校验结果
 
-- 资产总数：56
-- 关系总数：52
+- 资产总数：57
+- 关系总数：83
 - business_module：6
-- function_point：45
+- function_point：46
 - capability_domain：2
 - capability：3
 

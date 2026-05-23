@@ -155,6 +155,39 @@ class ToolchainTest(unittest.TestCase):
             self.assertIn("cap_diagnosis_orchestration = capability '诊断编排与执行能力'", output)
             self.assertIn("dfs.bm_self_service.fp_xiaoyi_entry -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'", output)
 
+    def test_repository_likec4_contains_scene_views_and_key_relations(self):
+        root = Path(__file__).resolve().parents[1]
+
+        output = gen_likec4.generate_likec4(root)
+
+        expected_views = {
+            "proactive_service_view": "主动服务链路视图",
+            "self_service_view": "智能自服务视图",
+            "remote_service_view": "远程协同服务视图",
+            "onsite_service_view": "现场维修服务视图",
+            "feedback_status_view": "反馈闭环与服务状态视图",
+            "platform_ecosystem_view": "平台与生态开放视图",
+            "diagnosis_capability_view": "诊断能力关系视图",
+            "log_evidence_view": "日志证据闭环视图",
+            "service_journey_view": "用户问题服务闭环主链路视图",
+        }
+        for view_id, title in expected_views.items():
+            self.assertIn(f"view {view_id}", output)
+            self.assertIn(f"title '{title}'", output)
+
+        self.assertIn(
+            "dfs.bm_proactive_service.fp_smart_reminder -> dfs.bm_proactive_service.fp_detection_repair_guidance '使用'",
+            output,
+        )
+        self.assertIn(
+            "dfs.bm_remote_collaboration_service.fp_sms_one_click_start -> dfs.bm_remote_collaboration_service.fp_remote_desktop '支撑'",
+            output,
+        )
+        self.assertIn(
+            "dfs.bm_platform_ecosystem.fp_plus8_capability_reuse -> dfs.bm_proactive_service.fp_cross_device_proactive_service '依赖'",
+            output,
+        )
+
     def test_repository_assets_cover_six_business_scene_groups(self):
         root = Path(__file__).resolve().parents[1]
 
@@ -174,6 +207,7 @@ class ToolchainTest(unittest.TestCase):
             "fp-smart-reminder",
             "fp-cloud-precision-push",
             "fp-public-opinion-risk-warning",
+            "fp-cross-device-proactive-service",
             "fp-progress-notification",
             "fp-xiaoyi-entry",
             "fp-customer-service-xiaoyi",
