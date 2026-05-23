@@ -87,6 +87,14 @@ def load_reviewed_relations(root: Path) -> list[dict[str, Any]]:
     return relations
 
 
+def load_views(root: Path) -> list[dict[str, Any]]:
+    data = load_yaml_file(root / "relations" / "views.yaml", {"views": []})
+    views = data.get("views", [])
+    if not isinstance(views, list):
+        raise ValueError("relations/views.yaml 中的 views 必须是列表")
+    return views
+
+
 def variable_name(asset_id: str) -> str:
     name = asset_id.replace("-", "_")
     if name and name[0].isdigit():
