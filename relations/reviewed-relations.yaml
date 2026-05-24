@@ -1,12 +1,12 @@
 # DFS 能力资产关系数据
 #
-# 最后更新: 2026-05-23 16:14
-# 关系总数: 269
+# 最后更新: 2026-05-24 02:15
+# 关系总数: 265
 #
 # 组织方式:
 #   1. 业务模块 -> 功能点 (contains)              - 层级归属
 #   2. 能力 -> 能力域 (belongs_to)                - 层级归属
-#   3. 功能点 <-> 能力 (uses/depends_on/supports) - 跨层依赖
+#   3. 功能点 <-> 能力 / 能力域 (uses/depends_on/supports) - 跨层依赖
 #   4. 业务模块 -> 能力域 (uses)                  - 场景-能力域映射
 #
 relations:
@@ -1485,7 +1485,7 @@ relations:
     description: "用户主动查看能力归属cd-status-feedback能力域。"
 
   # ============================================================
-  # 三、功能点 <-> 能力 (uses / depends_on / supports)
+  # 三、功能点 <-> 能力 / 能力域 (uses / depends_on / supports)
   # ============================================================
   # --- depends_on ---
   - id: rel-208
@@ -1498,34 +1498,27 @@ relations:
   # --- uses ---
   - id: rel-209
     source: fp-cloud-precision-push
-    target: fp-detection-repair-guidance
+    target: cd-proactive-touch
     type: uses
     confidence: 1.0
     source_type: human
-    description: "云侧精准推送需要将目标用户引导到检测、修复或说明链路。"
+    description: "云侧精准推送使用主动感知与智能触达能力域承接触达后的检测引导。"
   - id: rel-210
     source: fp-cross-device-proactive-service
-    target: fp-detection-repair-guidance
+    target: cd-proactive-touch
     type: uses
     confidence: 1.0
     source_type: human
-    description: "跨设备主动服务需要把多设备风险触达转入统一检测与修复引导。"
+    description: "跨设备主动服务使用主动感知能力域完成多设备风险触达后的检测引导。"
   - id: rel-211
     source: fp-detection-repair-guidance
-    target: fp-self-diagnosis
+    target: cap-diagnosis-orchestration
     type: uses
     confidence: 1.0
     source_type: human
-    description: "检测与修复引导需要进入自诊断与修复链路完成问题处理。"
-  - id: rel-212
-    source: fp-detection-repair-guidance
-    target: fp-xiaoyi-entry
-    type: uses
-    confidence: 1.0
-    source_type: human
-    description: "检测与修复引导可将用户转入“有问题找小艺”进行问题理解和诊断调度。"
+    description: "检测与修复引导使用诊断编排与执行能力将用户转入自诊断和修复链路。"
   # --- supports ---
-  - id: rel-213
+  - id: rel-212
     source: fp-diagnosis-template-management
     target: cap-diagnosis-orchestration
     type: supports
@@ -1533,28 +1526,28 @@ relations:
     source_type: human
     description: "诊断模板管理支撑诊断编排与执行能力配置不同故障检测流程。"
   # --- uses ---
-  - id: rel-214
+  - id: rel-213
     source: fp-feedback
     target: cap-log-collection
     type: uses
     confidence: 1.0
     source_type: human
     description: "问题与建议需要采集用户反馈、日志和证据材料进入闭环处理。"
-  - id: rel-215
+  - id: rel-214
     source: fp-log-evidence-loop
     target: cap-log-collection
     type: uses
     confidence: 1.0
     source_type: human
     description: "日志证据闭环依赖日志采集与证据链能力关联反馈、诊断和处理结果。"
-  - id: rel-216
+  - id: rel-215
     source: fp-log-task-management
     target: cap-log-collection
     type: uses
     confidence: 1.0
     source_type: human
     description: "日志采集任务管理使用日志采集与证据链能力执行日志回传。"
-  - id: rel-217
+  - id: rel-216
     source: fp-offline-boot-diagnosis
     target: cap-diagnosis-orchestration
     type: uses
@@ -1562,98 +1555,83 @@ relations:
     source_type: human
     description: "不开机诊断需要诊断编排能力支撑受限状态下的故障判断。"
   # --- depends_on ---
-  - id: rel-218
+  - id: rel-217
     source: fp-offline-data-recovery
-    target: fp-data-protection
+    target: cap-onsite-data-protection
     type: depends_on
     confidence: 1.0
     source_type: human
     description: "不开机数据恢复依赖数据保护能力降低维修过程中的数据丢失风险。"
   # --- supports ---
-  - id: rel-219
+  - id: rel-218
     source: fp-phone-follow-up-satisfaction
-    target: fp-user-feedback-loop
+    target: cd-status-feedback
     type: supports
     confidence: 1.0
     source_type: human
-    description: "电话回访与满意度闭环支撑用户反馈闭环的服务质量回收。"
+    description: "电话回访支撑状态可见与反馈闭环能力域的服务质量回收。"
   # --- depends_on ---
-  - id: rel-220
+  - id: rel-219
     source: fp-plus8-capability-reuse
-    target: fp-cross-device-proactive-service
+    target: cd-multi-device-plus8
     type: depends_on
     confidence: 1.0
     source_type: human
-    description: "+8 能力复用依赖跨设备主动服务支撑多设备统一服务体验。"
+    description: "+8 能力复用依赖多设备与+8能力复用能力域支撑多设备统一服务体验。"
   # --- supports ---
-  - id: rel-221
+  - id: rel-220
     source: fp-progress-notification
-    target: fp-user-feedback-loop
+    target: cd-status-feedback
     type: supports
     confidence: 1.0
     source_type: human
-    description: "问题进展通知支撑用户反馈闭环中的状态同步。"
+    description: "问题进展通知支撑状态可见与反馈闭环能力域中的状态同步。"
   # --- uses ---
-  - id: rel-222
+  - id: rel-221
     source: fp-public-opinion-risk-warning
-    target: fp-detection-repair-guidance
+    target: cd-proactive-touch
     type: uses
     confidence: 1.0
     source_type: human
-    description: "风险预警与故障告知需要承接后续检测、修复或说明路径。"
-  - id: rel-223
+    description: "风险预警与故障告知使用主动感知能力域承接后续检测和修复路径。"
+  - id: rel-222
     source: fp-remote-diagnosis-repair
     target: cap-diagnosis-orchestration
     type: uses
     confidence: 1.0
     source_type: human
     description: "远程诊断与修复需要诊断编排能力远程触发检测并组织修复动作。"
-  - id: rel-224
+  - id: rel-223
     source: fp-remote-diagnosis-repair
     target: cap-log-collection
     type: uses
     confidence: 1.0
     source_type: human
     description: "远程诊断与修复需要日志采集与证据链能力辅助定位问题。"
-  - id: rel-225
+  - id: rel-224
     source: fp-remote-log
     target: cap-log-collection
     type: uses
     confidence: 1.0
     source_type: human
     description: "“远程日志”依赖日志采集与证据链能力。"
-  # --- depends_on ---
-  - id: rel-226
+  - id: rel-225
     source: fp-remote-service-continuity
-    target: fp-remote-desktop
-    type: depends_on
+    target: cd-remote-collaboration
+    type: uses
     confidence: 1.0
     source_type: human
-    description: "远程服务连续链路依赖远程桌面支撑可视化协同处理。"
-  - id: rel-227
-    source: fp-remote-service-continuity
-    target: fp-remote-diagnosis-repair
-    type: depends_on
-    confidence: 1.0
-    source_type: human
-    description: "远程服务连续链路依赖远程诊断与修复作为核心处理能力。"
-  - id: rel-228
-    source: fp-remote-service-continuity
-    target: fp-remote-log
-    type: depends_on
-    confidence: 1.0
-    source_type: human
-    description: "远程服务连续链路依赖远程日志提供问题定位证据。"
+    description: "远程服务连续链路使用远程协同服务能力域完成桌面、诊断、日志的连续协同处理。"
   # --- supports ---
-  - id: rel-229
+  - id: rel-226
     source: fp-repair-status-query
-    target: fp-service-status-visible
+    target: cd-status-feedback
     type: supports
     confidence: 1.0
     source_type: human
-    description: "维修状态查询支撑服务状态可见。"
+    description: "维修状态查询支撑状态可见与反馈闭环能力域的服务状态可见性。"
   # --- uses ---
-  - id: rel-230
+  - id: rel-227
     source: fp-scenario-solution
     target: cap-diagnosis-orchestration
     type: uses
@@ -1661,7 +1639,7 @@ relations:
     source_type: human
     description: "场景化解决方案需要诊断编排与执行能力组织检测、解释和修复路径。"
   # --- depends_on ---
-  - id: rel-231
+  - id: rel-228
     source: fp-scenario-solution
     target: cap-fault-tree-engine
     type: depends_on
@@ -1669,73 +1647,66 @@ relations:
     source_type: human
     description: "场景化解决方案依赖故障树引擎沉淀故障现象、原因和修复建议。"
   # --- uses ---
-  - id: rel-232
+  - id: rel-229
     source: fp-self-diagnosis
     target: cap-diagnosis-orchestration
     type: uses
     confidence: 1.0
     source_type: human
     description: "“自诊断与修复”使用诊断编排与执行能力组织检测流程。"
-  - id: rel-233
+  - id: rel-230
     source: fp-service-center-diagnosis
     target: cap-diagnosis-orchestration
     type: uses
     confidence: 1.0
     source_type: human
     description: "网点故障诊断需要诊断编排能力组织现场检测流程。"
-  - id: rel-234
+  - id: rel-231
     source: fp-smart-reminder
-    target: fp-detection-repair-guidance
+    target: cd-proactive-touch
     type: uses
     confidence: 1.0
     source_type: human
-    description: "智能提醒触达用户后，需要通过检测与修复引导承接处理路径。"
+    description: "智能提醒使用主动感知能力域将触达用户转入检测与修复承接链路。"
   # --- supports ---
-  - id: rel-235
+  - id: rel-232
     source: fp-sms-one-click-start
-    target: fp-remote-desktop
+    target: cd-remote-collaboration
     type: supports
     confidence: 1.0
     source_type: human
-    description: "短信一键启动支撑用户快速进入远程桌面连接。"
-  - id: rel-236
-    source: fp-sms-one-click-start
-    target: fp-remote-log
-    type: supports
-    confidence: 1.0
-    source_type: human
-    description: "短信一键启动支撑用户快速建立远程日志采集链路。"
+    description: "短信一键启动支撑远程协同服务能力域建立远程桌面和日志采集连接。"
   # --- depends_on ---
-  - id: rel-237
+  - id: rel-233
     source: fp-ssd-mainboard-plug-and-play
-    target: fp-data-protection
+    target: cap-onsite-data-protection
     type: depends_on
     confidence: 1.0
     source_type: human
     description: "SSD/主板即插即用依赖数据保护能力保障硬件更换后的数据保留。"
   # --- uses ---
-  - id: rel-238
+  - id: rel-234
     source: fp-third-party-diagnosis-access
     target: cap-diagnosis-orchestration
     type: uses
     confidence: 1.0
     source_type: human
     description: "三方故障诊断接入需要复用 DFS 诊断编排与执行能力。"
-  - id: rel-239
+  - id: rel-235
     source: fp-unified-diagnosis-platform
     target: cap-diagnosis-orchestration
     type: uses
     confidence: 1.0
     source_type: human
     description: "统一诊断平台需要诊断编排与执行能力作为核心执行底座。"
-  - id: rel-240
+  - id: rel-236
     source: fp-user-feedback-loop
     target: cap-log-collection
     type: uses
     confidence: 1.0
     source_type: human
     description: "用户反馈闭环需要日志采集与证据链能力沉淀问题材料。"
-  - id: rel-241
+  - id: rel-237
     source: fp-xiaoyi-entry
     target: cap-diagnosis-orchestration
     type: uses
@@ -1746,196 +1717,196 @@ relations:
   # ============================================================
   # 四、业务模块 -> 能力域 (uses)
   # ============================================================
-  - id: rel-242
+  - id: rel-238
     source: bm-feedback-status
     target: cd-diagnosis
     type: uses
     confidence: 1.0
     source_type: human
     description: "反馈闭环与服务状态场景使用诊断编排与故障定位能力域关联反馈和诊断结论。"
-  - id: rel-243
+  - id: rel-239
     source: bm-feedback-status
     target: cd-log-evidence
     type: uses
     confidence: 1.0
     source_type: human
     description: "反馈闭环与服务状态场景使用日志采集与证据链能力域关联反馈、诊断和处理证据。"
-  - id: rel-244
+  - id: rel-240
     source: bm-feedback-status
     target: cd-status-feedback
     type: uses
     confidence: 1.0
     source_type: human
     description: "反馈闭环与服务状态场景使用状态可见与反馈闭环能力域管理反馈、状态、通知和回访。"
-  - id: rel-245
+  - id: rel-241
     source: bm-intelligent-self-service
     target: cd-diagnosis
     type: uses
     confidence: 1.0
     source_type: human
     description: "智能自服务场景使用诊断编排与故障定位能力域完成自助诊断和小艺诊断调度。"
-  - id: rel-246
+  - id: rel-242
     source: bm-intelligent-self-service
     target: cd-proactive-touch
     type: uses
     confidence: 1.0
     source_type: human
     description: "智能自服务场景使用主动感知与智能触达能力域承接主动提醒后的检测和服务入口。"
-  - id: rel-247
+  - id: rel-243
     source: bm-intelligent-self-service
     target: cd-repair-closure
     type: uses
     confidence: 1.0
     source_type: human
     description: "智能自服务场景使用修复执行与结果闭环能力域完成自助修复和处理结果确认。"
-  - id: rel-248
+  - id: rel-244
     source: bm-intelligent-self-service
     target: cd-service-entry-interaction
     type: uses
     confidence: 1.0
     source_type: human
     description: "智能自服务场景使用服务入口与智能交互能力域承接用户求助、问题理解和客服入口。"
-  - id: rel-249
+  - id: rel-245
     source: bm-intelligent-self-service
     target: cd-status-feedback
     type: uses
     confidence: 1.0
     source_type: human
     description: "智能自服务场景使用状态可见与反馈闭环能力域承接问题反馈、进展和闭环状态。"
-  - id: rel-250
+  - id: rel-246
     source: bm-onsite-maintenance-service
     target: cd-diagnosis
     type: uses
     confidence: 1.0
     source_type: human
     description: "现场维修服务场景使用诊断编排与故障定位能力域支撑网点故障诊断和不开机诊断。"
-  - id: rel-251
+  - id: rel-247
     source: bm-onsite-maintenance-service
     target: cd-log-evidence
     type: uses
     confidence: 1.0
     source_type: human
     description: "现场维修服务场景使用日志采集与证据链能力域沉淀现场检测和维修证据。"
-  - id: rel-252
+  - id: rel-248
     source: bm-onsite-maintenance-service
     target: cd-onsite-trusted-repair
     type: uses
     confidence: 1.0
     source_type: human
     description: "现场维修服务场景使用现场维修与可信维修能力域完成网点检测、维修模式和数据保护。"
-  - id: rel-253
+  - id: rel-249
     source: bm-onsite-maintenance-service
     target: cd-status-feedback
     type: uses
     confidence: 1.0
     source_type: human
     description: "现场维修服务场景使用状态可见与反馈闭环能力域同步维修进度、结果和回访状态。"
-  - id: rel-254
+  - id: rel-250
     source: bm-platform-ecosystem
     target: cd-diagnosis
     type: uses
     confidence: 1.0
     source_type: human
     description: "平台与生态开放场景承载诊断编排与故障定位能力域作为统一诊断底座。"
-  - id: rel-255
+  - id: rel-251
     source: bm-platform-ecosystem
     target: cd-ecosystem-trusted-service
     type: uses
     confidence: 1.0
     source_type: human
     description: "平台与生态开放场景使用生态开放与服务可信能力域支撑三方服务信息查询和客服小艺拉起。"
-  - id: rel-256
+  - id: rel-252
     source: bm-platform-ecosystem
     target: cd-log-evidence
     type: uses
     confidence: 1.0
     source_type: human
     description: "平台与生态开放场景承载日志采集与证据链能力域作为问题取证底座。"
-  - id: rel-257
+  - id: rel-253
     source: bm-platform-ecosystem
     target: cd-multi-device-plus8
     type: uses
     confidence: 1.0
     source_type: human
     description: "平台与生态开放场景使用多设备与 +8 能力复用能力域支撑穿戴、PC、平板等设备扩展。"
-  - id: rel-258
+  - id: rel-254
     source: bm-platform-ecosystem
     target: cd-platform-engineering-governance
     type: uses
     confidence: 1.0
     source_type: human
     description: "平台与生态开放场景使用平台工程与能力治理能力域沉淀配置、治理、度量和持续演进能力。"
-  - id: rel-259
+  - id: rel-255
     source: bm-platform-ecosystem
     target: cd-proactive-touch
     type: uses
     confidence: 1.0
     source_type: human
     description: "平台与生态开放场景使用主动感知与智能触达能力域支撑 +8 设备和运营触达能力复用。"
-  - id: rel-260
+  - id: rel-256
     source: bm-platform-ecosystem
     target: cd-service-entry-interaction
     type: uses
     confidence: 1.0
     source_type: human
     description: "平台与生态开放场景使用服务入口与智能交互能力域支撑 +8 和三方入口承接服务交互。"
-  - id: rel-261
+  - id: rel-257
     source: bm-platform-ecosystem
     target: cd-status-feedback
     type: uses
     confidence: 1.0
     source_type: human
     description: "平台与生态开放场景承载状态可见与反馈闭环能力域作为服务闭环底座。"
-  - id: rel-262
+  - id: rel-258
     source: bm-proactive-service
     target: cd-diagnosis
     type: uses
     confidence: 1.0
     source_type: human
     description: "主动服务场景使用诊断编排与故障定位能力域在触达前后完成检测和问题判断。"
-  - id: rel-263
+  - id: rel-259
     source: bm-proactive-service
     target: cd-proactive-touch
     type: uses
     confidence: 1.0
     source_type: human
     description: "主动服务场景使用主动感知与智能触达能力域完成风险识别、人群圈选和精准触达。"
-  - id: rel-264
+  - id: rel-260
     source: bm-proactive-service
     target: cd-repair-closure
     type: uses
     confidence: 1.0
     source_type: human
     description: "主动服务场景使用修复执行与结果闭环能力域承接检测后的修复引导。"
-  - id: rel-265
+  - id: rel-261
     source: bm-proactive-service
     target: cd-status-feedback
     type: uses
     confidence: 1.0
     source_type: human
     description: "主动服务场景使用状态可见与反馈闭环能力域同步问题进展和处理状态。"
-  - id: rel-266
+  - id: rel-262
     source: bm-remote-collaboration-service
     target: cd-diagnosis
     type: uses
     confidence: 1.0
     source_type: human
     description: "远程协同服务场景使用诊断编排与故障定位能力域支撑远程诊断和结论生成。"
-  - id: rel-267
+  - id: rel-263
     source: bm-remote-collaboration-service
     target: cd-log-evidence
     type: uses
     confidence: 1.0
     source_type: human
     description: "远程协同服务场景使用日志采集与证据链能力域完成远程取证和问题定位材料沉淀。"
-  - id: rel-268
+  - id: rel-264
     source: bm-remote-collaboration-service
     target: cd-remote-collaboration
     type: uses
     confidence: 1.0
     source_type: human
     description: "远程协同服务场景使用远程协同服务能力域完成桌面、诊断、日志、修复和多设备协同。"
-  - id: rel-269
+  - id: rel-265
     source: bm-remote-collaboration-service
     target: cd-repair-closure
     type: uses

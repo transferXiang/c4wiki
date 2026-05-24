@@ -1,9 +1,12 @@
 import tempfile
 import textwrap
 import unittest
+from io import BytesIO, TextIOWrapper
 from pathlib import Path
+from unittest.mock import patch
 
-from scripts import gen_likec4, validate_assets
+from scripts import gen_likec4, run_all, validate_assets
+from scripts.extract_relations import extract_candidate_relations
 
 
 def write_file(root: Path, relative_path: str, content: str) -> None:
@@ -13,6 +16,21 @@ def write_file(root: Path, relative_path: str, content: str) -> None:
 
 
 def write_valid_project(root: Path) -> None:
+    write_file(
+        root,
+        "assets/actors/用户.md",
+        """
+        ---
+        id: actor-customer
+        type: actor
+        name: 用户
+        status: active
+        description: 使用 DFS 服务的终端用户。
+        ---
+
+        # 用户
+        """,
+    )
     write_file(
         root,
         "assets/business-modules/自服务.md",
@@ -104,6 +122,20 @@ def write_valid_project(root: Path) -> None:
             description: 诊断编排能力归属诊断能力域。
         """,
     )
+    write_file(
+        root,
+        "relations/derived-relations.yaml",
+        """
+        derived_relations:
+          - id: derived-actor-001
+            source: actor-customer
+            target: fp-xiaoyi-entry
+            type: uses
+            confidence: 0.9
+            source_type: ai
+            description: 用户使用有问题找小艺。
+        """,
+    )
 
 
 class ToolchainTest(unittest.TestCase):
@@ -115,8 +147,38 @@ class ToolchainTest(unittest.TestCase):
             result = validate_assets.validate_project(root)
 
             self.assertEqual([], result.errors)
-            self.assertEqual(4, result.asset_count)
+            self.assertEqual(5, result.asset_count)
             self.assertEqual(3, result.relation_count)
+
+    def test_run_all_status_output_is_gbk_safe(self):
+        buffer = BytesIO()
+        stdout = TextIOWrapper(buffer, encoding="gbk")
+
+        def ok_step() -> int:
+            return 0
+
+        with patch("sys.stdout", stdout):
+            self.assertTrue(run_all.run_step("资产基础校验", ok_step))
+
+        stdout.flush()
+        self.assertIn("完成".encode("gbk"), buffer.getvalue())
+
+    def test_run_all_main_invokes_steps_in_process(self):
+        buffer = BytesIO()
+        stdout = TextIOWrapper(buffer, encoding="gbk")
+
+        with (
+            patch("scripts.run_all.subprocess.run", side_effect=AssertionError("should not spawn Python")),
+            patch("scripts.validate_assets.main", return_value=0) as validate,
+            patch("scripts.analyze_model.main", return_value=0) as analyze,
+            patch("scripts.gen_likec4.main", return_value=0) as generate,
+            patch("sys.stdout", stdout),
+        ):
+            self.assertEqual(0, run_all.main())
+
+        validate.assert_called_once_with()
+        analyze.assert_called_once_with()
+        generate.assert_called_once_with()
 
     def test_validate_project_reports_broken_frontmatter_reference(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -150,10 +212,12 @@ class ToolchainTest(unittest.TestCase):
 
             output = gen_likec4.generate_likec4(root)
 
-            self.assertIn("bm_self_service = domain '自服务'", output)
-            self.assertIn("fp_xiaoyi_entry = capability '有问题找小艺'", output)
+            self.assertIn("actor_customer = actor '用户'", output)
+            self.assertIn("bm_self_service = business_module '自服务'", output)
+            self.assertIn("fp_xiaoyi_entry = function_point '有问题找小艺'", output)
             self.assertIn("cap_diagnosis_orchestration = capability '诊断编排与执行能力'", output)
             self.assertIn("dfs.bm_self_service.fp_xiaoyi_entry -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'", output)
+            self.assertIn("actor_customer -> dfs.bm_self_service.fp_xiaoyi_entry '使用'", output)
 
     def test_likec4_generation_omits_node_descriptions(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -164,45 +228,84 @@ class ToolchainTest(unittest.TestCase):
 
             self.assertNotIn("description '", output)
 
+    def test_likec4_generation_uses_enum_colors_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_valid_project(root)
+
+            output = gen_likec4.generate_likec4(root)
+
+            self.assertNotIn('color "#', output)
+            self.assertIn("color blue", output)
+
+    def test_likec4_split_generation_contains_actor_view_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_valid_project(root)
+
+            outputs = gen_likec4.generate_likec4_files(root)
+
+            self.assertIn("dfs-capability-landscape.c4", outputs)
+            self.assertIn("actors-function-points.c4", outputs)
+            self.assertIn("actor_customer -> dfs.bm_self_service.fp_xiaoyi_entry '使用'", outputs["actors-function-points.c4"])
+
+    def test_likec4_main_writes_split_files_under_slices(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_valid_project(root)
+            stale_split = root / "likec4" / "actors-function-points.c4"
+            stale_split.parent.mkdir()
+            stale_split.write_text("stale\n", encoding="utf-8")
+
+            gen_likec4.write_likec4_files(root)
+
+            self.assertTrue((root / "likec4" / "dfs-capability-landscape.c4").exists())
+            self.assertTrue((root / "likec4" / "slices" / "actors-function-points.c4").exists())
+            self.assertFalse(stale_split.exists())
+
     def test_repository_likec4_contains_scene_views_and_key_relations(self):
         root = Path(__file__).resolve().parents[1]
 
         output = gen_likec4.generate_likec4(root)
 
         expected_views = {
-            "proactive_service_view": "主动服务链路视图",
-            "self_service_view": "智能自服务视图",
-            "remote_service_view": "远程协同服务视图",
-            "onsite_service_view": "现场维修服务视图",
-            "feedback_status_view": "反馈闭环与服务状态视图",
-            "platform_ecosystem_view": "平台与生态开放视图",
-            "diagnosis_capability_view": "诊断能力关系视图",
-            "log_evidence_view": "日志证据闭环视图",
-            "service_entry_interaction_capability_view": "服务入口与智能交互能力域视图",
-            "proactive_touch_capability_view": "主动感知与智能触达能力域视图",
-            "repair_closure_capability_view": "修复执行与结果闭环能力域视图",
-            "remote_collaboration_capability_view": "远程协同服务能力域视图",
-            "onsite_trusted_repair_capability_view": "现场维修与可信维修能力域视图",
-            "status_feedback_capability_view": "状态可见与反馈闭环能力域视图",
-            "multi_device_plus8_capability_view": "多设备与 +8 能力复用能力域视图",
-            "ecosystem_trusted_service_capability_view": "生态开放与服务可信能力域视图",
-            "platform_engineering_governance_capability_view": "平台工程与能力治理能力域视图",
-            "service_journey_view": "用户问题服务闭环主链路视图",
+            "scene_proactive_service": "场景 · 主动服务",
+            "scene_intelligent_self_service": "场景 · 智能自服务",
+            "scene_remote_collaboration": "场景 · 远程协同服务",
+            "scene_onsite_maintenance": "场景 · 现场维修服务",
+            "scene_feedback_status": "场景 · 反馈闭环与服务状态",
+            "scene_platform_ecosystem": "场景 · 平台与生态开放",
+            "cap_domain_diagnosis": "能力域 · 诊断编排与故障定位",
+            "cap_domain_log_evidence": "能力域 · 日志采集与证据链",
+            "cap_domain_service_entry": "能力域 · 服务入口与智能交互",
+            "cap_domain_proactive_touch": "能力域 · 主动感知与智能触达",
+            "cap_domain_repair_closure": "能力域 · 修复执行与结果闭环",
+            "cap_domain_remote_collaboration": "能力域 · 远程协同服务",
+            "cap_domain_onsite_trusted_repair": "能力域 · 现场维修与可信维修",
+            "cap_domain_status_feedback": "能力域 · 状态可见与反馈闭环",
+            "cap_domain_multi_device_plus8": "能力域 · 多设备与 +8 能力复用",
+            "cap_domain_ecosystem_trusted": "能力域 · 生态开放与服务可信",
+            "cap_domain_platform_governance": "能力域 · 平台工程与能力治理",
+            "link_service_journey": "链路 · 用户问题服务闭环主链路",
         }
         for view_id, title in expected_views.items():
             self.assertIn(f"view {view_id}", output)
             self.assertIn(f"title '{title}'", output)
 
         self.assertIn(
-            "dfs.bm_proactive_service.fp_smart_reminder -> dfs.bm_proactive_service.fp_detection_repair_guidance '使用'",
+            "dfs.bm_proactive_service.fp_smart_reminder -> dfs.cd_proactive_touch '使用'",
             output,
         )
         self.assertIn(
-            "dfs.bm_remote_collaboration_service.fp_sms_one_click_start -> dfs.bm_remote_collaboration_service.fp_remote_desktop '支撑'",
+            "dfs.bm_remote_collaboration_service.fp_sms_one_click_start -> dfs.cd_remote_collaboration '支撑'",
             output,
         )
         self.assertIn(
-            "dfs.bm_platform_ecosystem.fp_plus8_capability_reuse -> dfs.bm_proactive_service.fp_cross_device_proactive_service '依赖'",
+            "dfs.bm_platform_ecosystem.fp_plus8_capability_reuse -> dfs.cd_multi_device_plus8 '依赖'",
+            output,
+        )
+        self.assertIn(
+            "actor_customer -> dfs.bm_proactive_service.fp_smart_reminder '使用'",
             output,
         )
 
@@ -500,6 +603,36 @@ class ToolchainTest(unittest.TestCase):
                 expected_capabilities.issubset(capabilities_by_domain.get(domain_id, set())),
                 f"{domain_id} missing: {sorted(expected_capabilities - capabilities_by_domain.get(domain_id, set()))}",
             )
+
+    def test_extract_candidate_relations_finds_frontmatter_and_actor_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_valid_project(root)
+            write_file(
+                root,
+                "assets/function-points/网点故障诊断.md",
+                """
+                ---
+                id: fp-service-center-diagnosis
+                type: function_point
+                name: 网点故障诊断
+                status: active
+                business_module: bm-self-service
+                description: 网点工程师对用户设备进行检测、定位和维修前判断。
+                ---
+
+                # 网点故障诊断
+
+                网点工程师在维修前完成检测。
+                """,
+            )
+
+            result = extract_candidate_relations(root)
+            edges = {(rel.source, rel.target, rel.relation) for rel in result.candidate_relations}
+
+            self.assertIn(("bm-self-service", "fp-xiaoyi-entry", "contains"), edges)
+            self.assertIn(("cap-diagnosis-orchestration", "cd-diagnosis", "belongs_to"), edges)
+            self.assertIn(("actor-service-center-engineer", "fp-service-center-diagnosis", "maintains"), edges)
 
 
 if __name__ == "__main__":

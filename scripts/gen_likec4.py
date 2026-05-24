@@ -3,9 +3,9 @@ from __future__ import annotations
 from pathlib import Path
 
 try:
-    from .common import Asset, load_assets, load_reviewed_relations, load_views, project_root_from_script, quote_c4, variable_name
+    from .common import Asset, load_assets, load_model_relations, load_views, project_root_from_script, quote_c4, variable_name
 except ImportError:
-    from common import Asset, load_assets, load_reviewed_relations, load_views, project_root_from_script, quote_c4, variable_name  # type: ignore
+    from common import Asset, load_assets, load_model_relations, load_views, project_root_from_script, quote_c4, variable_name  # type: ignore
 
 
 RELATION_LABELS = {
@@ -13,34 +13,58 @@ RELATION_LABELS = {
     "depends_on": "依赖",
     "supports": "支撑",
     "extends": "扩展",
+    "operates": "操作",
+    "maintains": "维护",
 }
 
-# specification 中定义的元素样式
-ELEMENT_STYLES = {
-    "business_module":  {"color": "#2563EB"},  # 业务模块 - 蓝色
-    "function_point":   {"color": "#DC2626"},  # 功能点 - 红色
-    "capability_domain":{"color": "#7C3AED"},  # 能力域 - 紫色
-    "capability":       {"color": "#059669"},  # 能力 - 绿色
-    "system":           {"color": "#111827"},  # 系统 - 黑色
-    "actor":            {"color": "#6B7280"},  # 用户 - 灰色
+# 每种资产类型映射到独立的 element kind，各带不同形状和颜色
+KIND_CONFIG = {
+    "actor": {
+        "kind": "actor",
+        "label": "角色",
+        "shape": "person",
+        "color": "gray",
+    },
+    "business_module": {
+        "kind": "business_module",
+        "label": "业务模块",
+        "shape": "cylinder",
+        "color": "blue",
+    },
+    "function_point": {
+        "kind": "function_point",
+        "label": "功能点",
+        "shape": "rectangle",
+        "color": "red",
+    },
+    "capability_domain": {
+        "kind": "capability_domain",
+        "label": "能力域",
+        "shape": "cylinder",
+        "color": "indigo",
+    },
+    "capability": {
+        "kind": "capability",
+        "label": "能力",
+        "shape": "rectangle",
+        "color": "green",
+    },
 }
 
 
 def _asset_line(asset: Asset, indent: int) -> list[str]:
     spaces = " " * indent
-    element = "domain" if asset.type in {"business_module", "capability_domain"} else "capability"
+    cfg = KIND_CONFIG.get(asset.type, {"kind": "capability"})
     return [
-        f"{spaces}{variable_name(asset.id)} = {element} '{quote_c4(asset.name)}' {{",
+        f"{spaces}{variable_name(asset.id)} = {cfg['kind']} '{quote_c4(asset.name)}' {{",
         f"{spaces}}}",
     ]
 
 
 def _asset_block(asset: Asset, children: list[Asset], indent: int) -> list[str]:
     spaces = " " * indent
-    element = "domain" if asset.type in {"business_module", "capability_domain"} else "capability"
-    lines = [
-        f"{spaces}{variable_name(asset.id)} = {element} '{quote_c4(asset.name)}' {{",
-    ]
+    cfg = KIND_CONFIG.get(asset.type, {"kind": "capability"})
+    lines = [f"{spaces}{variable_name(asset.id)} = {cfg['kind']} '{quote_c4(asset.name)}' {{"]
     for child in children:
         lines.append("")
         lines.extend(_asset_line(child, indent + 2))
@@ -50,6 +74,8 @@ def _asset_block(asset: Asset, children: list[Asset], indent: int) -> list[str]:
 
 def _path_for(asset: Asset, assets_by_id: dict[str, Asset]) -> str:
     var = variable_name(asset.id)
+    if asset.type == "actor":
+        return var
     if asset.type == "function_point":
         parent_id = str(asset.metadata.get("business_module", "")).strip()
         if parent_id in assets_by_id:
@@ -61,30 +87,58 @@ def _path_for(asset: Asset, assets_by_id: dict[str, Asset]) -> str:
     return f"dfs.{var}"
 
 
+def _generate_specification() -> list[str]:
+    """每种资产类型独立一个 element kind，带默认形状和颜色"""
+    lines = [
+        "specification {",
+        "  element actor {",
+        "    style {",
+        "      shape person",
+        "      color gray",
+        "    }",
+        "  }",
+        "  element system {",
+        "    style {",
+        "      color blue",
+        "    }",
+        "  }",
+    ]
+    for atype in ["business_module", "function_point", "capability_domain", "capability"]:
+        cfg = KIND_CONFIG[atype]
+        lines.append(f"  element {cfg['kind']} {{")
+        lines.append("    style {")
+        lines.append(f"      shape {cfg['shape']}")
+        lines.append(f"      color {cfg['color']}")
+        lines.append("    }")
+        lines.append("  }")
+    lines.extend(["}", ""])
+    return lines
+
+
 def _generate_model(assets: list[Asset], relations: list[dict]) -> list[str]:
-    """生成 model 块"""
     assets_by_id = {asset.id: asset for asset in assets}
 
+    actors = sorted((a for a in assets if a.type == "actor"), key=lambda a: a.id)
     business_modules = sorted((a for a in assets if a.type == "business_module"), key=lambda a: a.id)
-    function_points = sorted((a for a in assets if a.type == "function_point"), key=lambda a: a.id)
     capability_domains = sorted((a for a in assets if a.type == "capability_domain"), key=lambda a: a.id)
     capabilities = sorted((a for a in assets if a.type == "capability"), key=lambda a: a.id)
 
     fps_by_bm: dict[str, list[Asset]] = {asset.id: [] for asset in business_modules}
-    for asset in function_points:
+    for asset in (a for a in assets if a.type == "function_point"):
         fps_by_bm.setdefault(str(asset.metadata.get("business_module", "")), []).append(asset)
 
     caps_by_cd: dict[str, list[Asset]] = {asset.id: [] for asset in capability_domains}
     for asset in capabilities:
         caps_by_cd.setdefault(str(asset.metadata.get("capability_domain", "")), []).append(asset)
 
-    lines = [
-        "model {",
-        "  user = actor '终端用户' {",
-        "  }",
-        "",
-        "  dfs = system 'DFS 数字化服务体系' {",
-    ]
+    lines = ["model {"]
+    for actor in actors:
+        lines.extend(_asset_line(actor, 2))
+        lines.append("")
+    if lines[-1] == "":
+        lines.pop()
+
+    lines.extend(["", "  dfs = system 'DFS 数字化服务体系' {"])
 
     for asset in business_modules:
         lines.append("")
@@ -96,7 +150,6 @@ def _generate_model(assets: list[Asset], relations: list[dict]) -> list[str]:
 
     lines.extend(["  }", ""])
 
-    # 关系
     for relation in relations:
         relation_type = relation.get("type")
         if relation_type in {"contains", "belongs_to"}:
@@ -115,7 +168,6 @@ def _generate_model(assets: list[Asset], relations: list[dict]) -> list[str]:
 
 
 def _generate_views(view_definitions: list[dict]) -> list[str]:
-    """从 views.yaml 定义生成 views 块"""
     lines = [
         "views {",
         "  view index {",
@@ -151,30 +203,93 @@ def generate_likec4(root: Path) -> str:
     if errors:
         raise ValueError("\n".join(errors))
 
-    relations = load_reviewed_relations(root)
+    relations = load_model_relations(root)
     views = load_views(root)
 
-    lines = [
-        "specification {",
-        "  element actor",
-        "  element system",
-        "  element domain",
-        "  element capability",
-        "}",
-        "",
-    ]
+    lines = _generate_specification()
     lines.extend(_generate_model(assets, relations))
     lines.extend(_generate_views(views))
     return "\n".join(lines)
 
 
+def _relation_file_name(relation: dict, assets_by_id: dict[str, Asset]) -> str:
+    source = assets_by_id.get(str(relation.get("source", "")).strip())
+    target = assets_by_id.get(str(relation.get("target", "")).strip())
+    relation_type = str(relation.get("type", "")).strip()
+    if not source or not target:
+        return "dfs-capability-landscape.c4"
+    if source.type == "actor" and target.type == "function_point":
+        return "actors-function-points.c4"
+    if source.type == "business_module" and target.type == "function_point":
+        return "business-modules.c4"
+    if source.type == "function_point":
+        return "function-points.c4"
+    if source.type == "capability" and target.type == "capability_domain":
+        return "capability-domains.c4"
+    if source.type == "capability" and target.type == "capability":
+        return "capability-dependencies.c4"
+    if relation_type in {"uses", "supports", "depends_on"}:
+        return "function-points.c4"
+    return "dfs-capability-landscape.c4"
+
+
+def _generate_likec4_with_relations(root: Path, relations: list[dict]) -> str:
+    assets, errors = load_assets(root)
+    if errors:
+        raise ValueError("\n".join(errors))
+    lines = _generate_specification()
+    lines.extend(_generate_model(assets, relations))
+    lines.extend(_generate_views([]))
+    return "\n".join(lines)
+
+
+def generate_likec4_files(root: Path) -> dict[str, str]:
+    assets, errors = load_assets(root)
+    if errors:
+        raise ValueError("\n".join(errors))
+    assets_by_id = {asset.id: asset for asset in assets}
+    relations = load_model_relations(root)
+    outputs = {"dfs-capability-landscape.c4": generate_likec4(root)}
+
+    file_names = [
+        "actors-function-points.c4",
+        "business-modules.c4",
+        "function-points.c4",
+        "capability-domains.c4",
+        "capability-dependencies.c4",
+    ]
+    for file_name in file_names:
+        scoped_relations = [relation for relation in relations if _relation_file_name(relation, assets_by_id) == file_name]
+        outputs[file_name] = _generate_likec4_with_relations(root, scoped_relations)
+    return outputs
+
+
+def write_likec4_files(root: Path) -> list[Path]:
+    output_dir = root / "likec4"
+    slices_dir = output_dir / "slices"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    slices_dir.mkdir(parents=True, exist_ok=True)
+
+    outputs = generate_likec4_files(root)
+    written: list[Path] = []
+    main_file = "dfs-capability-landscape.c4"
+    for file_name, output in outputs.items():
+        if file_name == main_file:
+            output_path = output_dir / file_name
+        else:
+            stale_root_split = output_dir / file_name
+            if stale_root_split.exists():
+                stale_root_split.unlink()
+            output_path = slices_dir / file_name
+        output_path.write_text(output, encoding="utf-8")
+        written.append(output_path)
+    return written
+
+
 def main() -> int:
     root = project_root_from_script()
-    output = generate_likec4(root)
-    output_path = root / "likec4" / "dfs-capability-landscape.c4"
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(output, encoding="utf-8")
-    print(f"已生成：{output_path.relative_to(root)}")
+    for output_path in write_likec4_files(root):
+        print(f"已生成：{output_path.relative_to(root)}")
     return 0
 
 

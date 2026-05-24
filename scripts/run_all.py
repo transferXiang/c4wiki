@@ -10,32 +10,52 @@ from __future__ import annotations
 
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
+
+try:
+    from . import analyze_model, gen_likec4, validate_assets
+except ImportError:
+    import analyze_model  # type: ignore
+    import gen_likec4  # type: ignore
+    import validate_assets  # type: ignore
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 
 
-def run_step(name: str, args: list[str]) -> bool:
+def run_step(name: str, action: Callable[[], int]) -> bool:
     print(f"\n{'=' * 60}")
     print(f"  [{name}]")
     print(f"{'=' * 60}")
-    result = subprocess.run(args, cwd=str(ROOT))
-    if result.returncode != 0:
-        print(f"\n  ✗ {name} 失败 (exit code {result.returncode})")
+    return_code = action()
+    if return_code != 0:
+        print(f"\n  [FAIL] {name} 失败 (exit code {return_code})")
         return False
-    print(f"  ✓ {name} 完成")
+    print(f"  [OK] {name} 完成")
     return True
+
+
+def _module_main(entrypoint: Callable[[], int], script_name: str) -> Callable[[], int]:
+    def action() -> int:
+        original_argv = sys.argv
+        try:
+            sys.argv = [str(SCRIPTS / script_name)]
+            return entrypoint()
+        finally:
+            sys.argv = original_argv
+
+    return action
 
 
 def main() -> int:
     skip_mcp = "--skip-mcp" in sys.argv
 
     steps = [
-        ("① 资产基础校验", [sys.executable, str(SCRIPTS / "validate_assets.py")]),
-        ("② 模型深层分析", [sys.executable, str(SCRIPTS / "analyze_model.py")]),
-        ("③ LikeC4 生成", [sys.executable, str(SCRIPTS / "gen_likec4.py")]),
+        ("① 资产基础校验", _module_main(validate_assets.main, "validate_assets.py")),
+        ("② 模型深层分析", _module_main(analyze_model.main, "analyze_model.py")),
+        ("③ LikeC4 生成", _module_main(gen_likec4.main, "gen_likec4.py")),
     ]
 
     all_ok = True

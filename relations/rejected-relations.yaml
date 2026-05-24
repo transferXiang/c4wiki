@@ -1,1 +1,145 @@
-rejected_relations: []
+rejected_relations:
+- id: rejected-review-001
+  source: actor-customer-service
+  target: fp-cross-device-proactive-service
+  type: operates
+  confidence: 0.75
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: 点 包括： ``` 穿戴跨设备云侧精准推送 PC 主动提醒 PC 小工具服务引导 穿戴接入客服小艺 PC 接入客服小艺 多设备协同检测提醒 跨设备状态同步 ```
+- id: rejected-review-002
+  source: actor-customer-service
+  target: fp-detection-repair-guidance
+  type: operates
+  confidence: 0.75
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: '### （3）提升自助解决率 这是最核心的业务价值之一。 因为： ``` 自助解决率越高 热线压力越小 现场服务压力越小 ``` --- ## 4.3 典型功能点 包括： ``` 一键进入检测 一键进入修复 一键进入客服小艺 进入 H5 服务页'
+- id: rejected-review-003
+  source: actor-customer-service
+  target: fp-help-service
+  type: operates
+  confidence: 0.75
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: '帮助与客服 提供帮助内容、客服入口、自助解决入口。 # 帮助与客服 帮助与客服用于提供服务说明、自助解决入口和客服触达入口，降低用户寻找服务路径的成本。'
+- id: rejected-review-004
+  source: actor-customer-service
+  target: fp-progress-notification
+  type: operates
+  confidence: 0.75
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: '``` 这本质上是： ``` 服务可信化 ``` --- ### （3）降低重复咨询 很多热线压力来自： ``` 用户重复追问进度 ``` 主动通知后： ``` 热线咨询量会下降 ``` --- ## 5.3 典型功能点 包括： ``` 反馈受'
+- id: rejected-review-005
+  source: actor-customer-service
+  target: fp-smart-reminder
+  type: operates
+  confidence: 0.75
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: '能够提前提醒： ``` 问题可能在用户感知前被解决 ``` 从而减少： ``` 用户投诉 热线进线 设备返修 舆情风险 ``` --- ### （2）降低用户求助成本 传统模式： ``` 用户发现问题 → 用户自己分析 → 用户找入口 → 用户'
+- id: rejected-review-006
+  source: actor-customer-service
+  target: fp-third-party-xiaoyi-entry
+  type: operates
+  confidence: 0.75
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: '三方拉起客服小艺 允许三方应用拉起客服小艺，承接服务咨询和诊断调度。 # 三方拉起客服小艺 三方拉起客服小艺用于让三方应用把用户服务诉求转入客服小艺链路。'
+- id: rejected-review-007
+  source: actor-operations
+  target: fp-smart-reminder
+  type: operates
+  confidence: 0.75
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: ： ``` 端侧触达入口 ``` 而： ``` 云侧精准推送 ``` 更偏： ``` 云侧运营与批量触达 ``` 两者关系： ``` 智能提醒 = 本地实时主动服务 云侧精准推送 = 云端运营主动服务 ```
+- id: rejected-review-008
+  source: cap-diagnosis-evidence-association
+  target: cap-log-diagnosis-evidence-association
+  type: uses
+  confidence: 0.8
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: '诊断证据关联能力 将检测项、日志、规则命中情况与诊断结论关联起来。 # 诊断证据关联能力 诊断证据关联能力用于将检测项、日志、规则命中情况与诊断结论关联起来，可被多个'
+- id: rejected-review-009
+  source: cap-diagnosis-multi-device-joint-diagnosis
+  target: cap-plus8-multi-device-joint-diagnosis
+  type: supports
+  confidence: 0.8
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: '多设备联合诊断能力 支持多个设备之间联合检测和问题定位。 # 多设备联合诊断能力 多设备联合诊断能力用于支持多个设备之间联合检测和问题定位，可被多个 DFS 功能点复用'
+- id: rejected-review-010
+  source: cap-diagnosis-template-rollback
+  target: cap-governance-rollback
+  type: supports
+  confidence: 0.8
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: '诊断模板回滚能力 诊断规则异常时支持快速回滚。 # 诊断模板回滚能力 诊断模板回滚能力用于诊断规则异常时支持快速回滚，可被多个 DFS 功能点复用、治理和度量。'
+- id: rejected-review-011
+  source: cap-plus8-cross-device-message-routing
+  target: cap-proactive-cross-device-message-routing
+  type: supports
+  confidence: 0.8
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: '跨设备消息路由能力 将服务消息发送到最适合承接的设备。 # 跨设备消息路由能力 跨设备消息路由能力用于将服务消息发送到最适合承接的设备，可被多个 DFS 功能点复用、治'
+- id: rejected-review-012
+  source: cap-proactive-cross-device-message-routing
+  target: cap-plus8-cross-device-message-routing
+  type: supports
+  confidence: 0.8
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: '跨设备消息路由能力 支持将服务消息从一个设备路由到另一个设备，例如穿戴问题推送到手机。 # 跨设备消息路由能力 跨设备消息路由能力用于支持将服务消息从一个设备路由到另一'
+- id: rejected-review-013
+  source: cap-status-progress-notification
+  target: cap-proactive-progress-notification
+  type: extends
+  confidence: 0.8
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: '问题进展通知能力 将问题处理进展主动通知用户。 # 问题进展通知能力 问题进展通知能力用于将问题处理进展主动通知用户，可被多个 DFS 功能点复用、治理和度量。'
+- id: rejected-review-014
+  source: fp-cross-device-proactive-service
+  target: cap-diagnosis-multi-device-joint-diagnosis
+  type: depends_on
+  confidence: 0.9
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: '理 ``` --- ### （3）体现 DFS 平台化能力 这一能力会大量依赖： ``` 多设备联合诊断能力 分布式通信货架 统一账号体系 跨设备消息路由 ``` 是 DFS 平台化的重要体现。 --- ## 6.3 典型功能点 包括： ``` 穿戴跨设备云'
+- id: rejected-review-015
+  source: fp-cross-device-proactive-service
+  target: fp-cloud-precision-push
+  type: uses
+  confidence: 0.75
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: ' DFS 平台化的重要体现。 --- ## 6.3 典型功能点 包括： ``` 穿戴跨设备云侧精准推送 PC 主动提醒 PC 小工具服务引导 穿戴接入客服小艺 PC 接入客服小艺 多设备协同检测提醒 跨设备状态同步 ```'
+- id: rejected-review-016
+  source: fp-detection-repair-guidance
+  target: cap-diagnosis-orchestration
+  type: depends_on
+  confidence: 0.9
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: ' ``` --- ## 4.4 与 DFS 诊断平台关系 这一功能点会大量依赖： ``` 诊断编排与执行能力 故障树引擎能力 场景化解决方案能力 端云联合诊断能力 ``` 它是： ``` 主动服务与DFS 诊断平台 ``` 之间的重要连接点。'
+- id: rejected-review-017
+  source: fp-detection-repair-guidance
+  target: fp-scenario-solution
+  type: depends_on
+  confidence: 0.75
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: DFS 诊断平台关系 这一功能点会大量依赖： ``` 诊断编排与执行能力 故障树引擎能力 场景化解决方案能力 端云联合诊断能力 ``` 它是： ``` 主动服务与DFS 诊断平台 ``` 之间的重要连接点。
+- id: rejected-review-018
+  source: fp-smart-reminder
+  target: fp-cloud-precision-push
+  type: uses
+  confidence: 0.75
+  source_type: ai_reviewed_rejected
+  description: 人工筛选后拒绝：文本命中不足以证明该关系，或关系类型/目标存在歧义。
+  evidence: ' 1.4 与其他功能点关系 智能提醒更多是： ``` 端侧触达入口 ``` 而： ``` 云侧精准推送 ``` 更偏： ``` 云侧运营与批量触达 ``` 两者关系： ``` 智能提醒 = 本地实时主动服务 云侧精准推送 = 云端运营主动服务 ```'

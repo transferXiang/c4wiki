@@ -8,9 +8,9 @@ from typing import Any
 import yaml
 
 
-ASSET_TYPES = {"business_module", "function_point", "capability_domain", "capability"}
+ASSET_TYPES = {"actor", "business_module", "function_point", "capability_domain", "capability"}
 ASSET_STATUSES = {"active", "planned", "deprecated"}
-RELATION_TYPES = {"contains", "belongs_to", "uses", "depends_on", "supports", "extends"}
+RELATION_TYPES = {"contains", "belongs_to", "uses", "depends_on", "supports", "extends", "operates", "maintains"}
 ID_PATTERN = re.compile(r"^[a-z][a-z0-9-]*$")
 
 
@@ -85,6 +85,18 @@ def load_reviewed_relations(root: Path) -> list[dict[str, Any]]:
     if not isinstance(relations, list):
         raise ValueError("relations/reviewed-relations.yaml 中的 relations 必须是列表")
     return relations
+
+
+def load_derived_relations(root: Path) -> list[dict[str, Any]]:
+    data = load_yaml_file(root / "relations" / "derived-relations.yaml", {"derived_relations": []})
+    relations = data.get("derived_relations", [])
+    if not isinstance(relations, list):
+        raise ValueError("relations/derived-relations.yaml 中的 derived_relations 必须是列表")
+    return relations
+
+
+def load_model_relations(root: Path) -> list[dict[str, Any]]:
+    return load_reviewed_relations(root) + load_derived_relations(root)
 
 
 def load_views(root: Path) -> list[dict[str, Any]]:

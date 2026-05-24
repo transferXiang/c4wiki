@@ -1,8 +1,8 @@
 # DFS 能力资产深层分析报告
 
-分析时间：/sessions/busy-peaceful-pasteur/mnt/c4wiki
-资产总数：224
-关系总数：269
+分析时间：D:\Code\c4wiki
+资产总数：230
+关系总数：265
 MCP 增强：否（仅资产数据分析）
 
 ---
@@ -16,8 +16,8 @@ MCP 增强：否（仅资产数据分析）
 | belongs_to | 161 |
 | uses | 48 |
 | contains | 46 |
-| depends_on | 8 |
-| supports | 6 |
+| depends_on | 5 |
+| supports | 5 |
 
 ## 二、覆盖度分析
 
@@ -35,7 +35,7 @@ MCP 增强：否（仅资产数据分析）
 
 ## 五、视图完整性
 
-视图总数：18
+视图总数：26
 业务模块：6/6 被视图覆盖
 能力域：11/11 被视图覆盖
 

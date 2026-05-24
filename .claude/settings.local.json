@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:likec4.dev)",
+      "mcp__MiniMax__web_search",
+      "Bash(npx -y likec4 mcp --help)"
+    ]
+  }
+}

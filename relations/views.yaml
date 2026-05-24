@@ -1,153 +1,195 @@
 # LikeC4 视图定义（人工维护，gen_likec4.py 读取此文件生成 views 块）
-# 格式说明:
-#   - id: 视图唯一标识（用作 view 名称）
-#   - title: 视图标题（显示在 LikeC4 图中）
-#   - includes: 包含的元素列表（FQN 路径，支持 * 通配符）
-#   - extends: 继承的视图 ID（可选）
-#   - excludes: 排除的元素列表（可选）
+#
+# 视图分为三类：
+#   一、场景视图    — 聚焦业务模块 + 功能点，展示业务场景覆盖
+#   二、能力域视图  — 聚焦能力域 + 能力，展示能力复用全貌
+#   三、链路视图    — 跨层关联：功能点→能力 / 业务模块→能力域
 
 views:
-  - id: proactive_service_view
-    title: 主动服务链路视图
+  # ============================================================
+  # 一、场景视图（6 个业务模块各一个）
+  # ============================================================
+  - id: scene_proactive_service
+    title: 场景 · 主动服务
     includes:
       - dfs.bm_proactive_service.*
-      - dfs.bm_intelligent_self_service.fp_self_diagnosis
-      - dfs.bm_intelligent_self_service.fp_xiaoyi_entry
 
-  - id: self_service_view
-    title: 智能自服务视图
+  - id: scene_intelligent_self_service
+    title: 场景 · 智能自服务
     includes:
       - dfs.bm_intelligent_self_service.*
-      - dfs.cd_diagnosis.*
-      - dfs.cd_log_evidence.cap_log_collection
 
-  - id: remote_service_view
-    title: 远程协同服务视图
+  - id: scene_remote_collaboration
+    title: 场景 · 远程协同服务
     includes:
       - dfs.bm_remote_collaboration_service.*
-      - dfs.cd_diagnosis.cap_diagnosis_orchestration
-      - dfs.cd_log_evidence.cap_log_collection
 
-  - id: onsite_service_view
-    title: 现场维修服务视图
+  - id: scene_onsite_maintenance
+    title: 场景 · 现场维修服务
     includes:
       - dfs.bm_onsite_maintenance_service.*
-      - dfs.cd_diagnosis.cap_diagnosis_orchestration
 
-  - id: feedback_status_view
-    title: 反馈闭环与服务状态视图
+  - id: scene_feedback_status
+    title: 场景 · 反馈闭环与服务状态
     includes:
       - dfs.bm_feedback_status.*
-      - dfs.cd_log_evidence.cap_log_collection
-      - dfs.bm_proactive_service.fp_progress_notification
 
-  - id: platform_ecosystem_view
-    title: 平台与生态开放视图
+  - id: scene_platform_ecosystem
+    title: 场景 · 平台与生态开放
     includes:
       - dfs.bm_platform_ecosystem.*
-      - dfs.bm_proactive_service.fp_cross_device_proactive_service
-      - dfs.cd_diagnosis.*
-      - dfs.cd_log_evidence.*
 
-  - id: diagnosis_capability_view
-    title: 诊断能力关系视图
+  # ============================================================
+  # 二、能力域视图（11 个能力域各一个）
+  # ============================================================
+  - id: cap_domain_service_entry
+    title: 能力域 · 服务入口与智能交互
+    includes:
+      - dfs.cd_service_entry_interaction.*
+
+  - id: cap_domain_proactive_touch
+    title: 能力域 · 主动感知与智能触达
+    includes:
+      - dfs.cd_proactive_touch.*
+
+  - id: cap_domain_diagnosis
+    title: 能力域 · 诊断编排与故障定位
     includes:
       - dfs.cd_diagnosis.*
+
+  - id: cap_domain_log_evidence
+    title: 能力域 · 日志采集与证据链
+    includes:
+      - dfs.cd_log_evidence.*
+
+  - id: cap_domain_repair_closure
+    title: 能力域 · 修复执行与结果闭环
+    includes:
+      - dfs.cd_repair_closure.*
+
+  - id: cap_domain_remote_collaboration
+    title: 能力域 · 远程协同服务
+    includes:
+      - dfs.cd_remote_collaboration.*
+
+  - id: cap_domain_onsite_trusted_repair
+    title: 能力域 · 现场维修与可信维修
+    includes:
+      - dfs.cd_onsite_trusted_repair.*
+
+  - id: cap_domain_status_feedback
+    title: 能力域 · 状态可见与反馈闭环
+    includes:
+      - dfs.cd_status_feedback.*
+
+  - id: cap_domain_multi_device_plus8
+    title: 能力域 · 多设备与 +8 能力复用
+    includes:
+      - dfs.cd_multi_device_plus8.*
+
+  - id: cap_domain_ecosystem_trusted
+    title: 能力域 · 生态开放与服务可信
+    includes:
+      - dfs.cd_ecosystem_trusted_service.*
+
+  - id: cap_domain_platform_governance
+    title: 能力域 · 平台工程与能力治理
+    includes:
+      - dfs.cd_platform_engineering_governance.*
+
+  # ============================================================
+  # 三、链路视图 — 跨层关联
+  # ============================================================
+
+  # 3.1 场景 → 能力域 映射（6 个业务模块各自依赖的能力域）
+  - id: link_proactive_to_capabilities
+    title: 链路 · 主动服务 → 能力域
+    includes:
+      - dfs.bm_proactive_service.*
+      - dfs.cd_proactive_touch.*
+      - dfs.cd_diagnosis.*
+      - dfs.cd_repair_closure.*
+      - dfs.cd_status_feedback.*
+
+  - id: link_self_service_to_capabilities
+    title: 链路 · 智能自服务 → 能力域
+    includes:
+      - dfs.bm_intelligent_self_service.*
+      - dfs.cd_service_entry_interaction.*
+      - dfs.cd_proactive_touch.*
+      - dfs.cd_diagnosis.*
+      - dfs.cd_repair_closure.*
+      - dfs.cd_status_feedback.*
+
+  - id: link_remote_to_capabilities
+    title: 链路 · 远程协同 → 能力域
+    includes:
+      - dfs.bm_remote_collaboration_service.*
+      - dfs.cd_remote_collaboration.*
+      - dfs.cd_diagnosis.*
+      - dfs.cd_log_evidence.*
+      - dfs.cd_repair_closure.*
+
+  - id: link_onsite_to_capabilities
+    title: 链路 · 现场维修 → 能力域
+    includes:
+      - dfs.bm_onsite_maintenance_service.*
+      - dfs.cd_onsite_trusted_repair.*
+      - dfs.cd_diagnosis.*
+      - dfs.cd_log_evidence.*
+      - dfs.cd_status_feedback.*
+
+  - id: link_feedback_to_capabilities
+    title: 链路 · 反馈闭环 → 能力域
+    includes:
+      - dfs.bm_feedback_status.*
+      - dfs.cd_status_feedback.*
+      - dfs.cd_log_evidence.*
+      - dfs.cd_diagnosis.*
+
+  - id: link_platform_to_capabilities
+    title: 链路 · 平台生态 → 能力域
+    includes:
+      - dfs.bm_platform_ecosystem.*
+      - dfs.cd_platform_engineering_governance.*
+      - dfs.cd_diagnosis.*
+      - dfs.cd_log_evidence.*
+      - dfs.cd_status_feedback.*
+      - dfs.cd_multi_device_plus8.*
+      - dfs.cd_ecosystem_trusted_service.*
+      - dfs.cd_service_entry_interaction.*
+      - dfs.cd_proactive_touch.*
+
+  # 3.2 诊断链路视图
+  - id: link_diagnosis_flow
+    title: 链路 · 诊断协作全景
+    includes:
       - dfs.bm_intelligent_self_service.fp_xiaoyi_entry
       - dfs.bm_intelligent_self_service.fp_self_diagnosis
       - dfs.bm_intelligent_self_service.fp_scenario_solution
+      - dfs.bm_proactive_service.fp_detection_repair_guidance
       - dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair
       - dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis
+      - dfs.bm_onsite_maintenance_service.fp_offline_boot_diagnosis
       - dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform
       - dfs.bm_platform_ecosystem.fp_diagnosis_template_management
+      - dfs.cd_diagnosis.*
 
-  - id: log_evidence_view
-    title: 日志证据闭环视图
+  # 3.3 日志证据链路视图
+  - id: link_log_evidence_flow
+    title: 链路 · 日志证据闭环
     includes:
-      - dfs.cd_log_evidence.*
       - dfs.bm_remote_collaboration_service.fp_remote_log
       - dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair
       - dfs.bm_intelligent_self_service.fp_feedback
       - dfs.bm_feedback_status.fp_user_feedback_loop
       - dfs.bm_feedback_status.fp_log_evidence_loop
       - dfs.bm_platform_ecosystem.fp_log_task_management
+      - dfs.cd_log_evidence.*
 
-  - id: service_entry_interaction_capability_view
-    title: 服务入口与智能交互能力域视图
-    includes:
-      - dfs.cd_service_entry_interaction.*
-      - dfs.bm_intelligent_self_service.fp_xiaoyi_entry
-      - dfs.bm_intelligent_self_service.fp_help_service
-      - dfs.bm_intelligent_self_service.fp_customer_service_xiaoyi
-      - dfs.bm_platform_ecosystem.fp_third_party_xiaoyi_entry
-
-  - id: proactive_touch_capability_view
-    title: 主动感知与智能触达能力域视图
-    includes:
-      - dfs.cd_proactive_touch.*
-      - dfs.bm_proactive_service.*
-
-  - id: repair_closure_capability_view
-    title: 修复执行与结果闭环能力域视图
-    includes:
-      - dfs.cd_repair_closure.*
-      - dfs.bm_intelligent_self_service.fp_self_diagnosis
-      - dfs.bm_proactive_service.fp_detection_repair_guidance
-      - dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair
-      - dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis
-
-  - id: remote_collaboration_capability_view
-    title: 远程协同服务能力域视图
-    includes:
-      - dfs.cd_remote_collaboration.*
-      - dfs.bm_remote_collaboration_service.*
-
-  - id: onsite_trusted_repair_capability_view
-    title: 现场维修与可信维修能力域视图
-    includes:
-      - dfs.cd_onsite_trusted_repair.*
-      - dfs.bm_onsite_maintenance_service.*
-
-  - id: status_feedback_capability_view
-    title: 状态可见与反馈闭环能力域视图
-    includes:
-      - dfs.cd_status_feedback.*
-      - dfs.bm_feedback_status.*
-      - dfs.bm_proactive_service.fp_progress_notification
-      - dfs.bm_intelligent_self_service.fp_feedback
-
-  - id: multi_device_plus8_capability_view
-    title: 多设备与 +8 能力复用能力域视图
-    includes:
-      - dfs.cd_multi_device_plus8.*
-      - dfs.bm_platform_ecosystem.fp_plus8_capability_reuse
-      - dfs.bm_proactive_service.fp_cross_device_proactive_service
-      - dfs.bm_remote_collaboration_service.fp_multi_device_remote_collaboration
-      - dfs.bm_remote_collaboration_service.fp_multi_device_screen_sharing
-      - dfs.bm_onsite_maintenance_service.fp_pc_wearable_tap_connect
-
-  - id: ecosystem_trusted_service_capability_view
-    title: 生态开放与服务可信能力域视图
-    includes:
-      - dfs.cd_ecosystem_trusted_service.*
-      - dfs.bm_platform_ecosystem.fp_third_party_service_info_open
-      - dfs.bm_platform_ecosystem.fp_third_party_xiaoyi_entry
-      - dfs.bm_platform_ecosystem.fp_third_party_diagnosis_access
-      - dfs.bm_feedback_status.fp_repair_status_query
-      - dfs.bm_feedback_status.fp_parts_authenticity_query
-
-  - id: platform_engineering_governance_capability_view
-    title: 平台工程与能力治理能力域视图
-    includes:
-      - dfs.cd_platform_engineering_governance.*
-      - dfs.bm_platform_ecosystem.fp_capability_asset_management
-      - dfs.bm_platform_ecosystem.fp_asset_as_code_governance
-      - dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform
-      - dfs.bm_platform_ecosystem.fp_diagnosis_template_management
-      - dfs.bm_platform_ecosystem.fp_intelligent_operations_platform
-
-  - id: service_journey_view
-    title: 用户问题服务闭环主链路视图
+  # 3.4 服务闭环主链路
+  - id: link_service_journey
+    title: 链路 · 用户问题服务闭环主链路
     includes:
       - dfs.bm_proactive_service.*
       - dfs.bm_intelligent_self_service.*
