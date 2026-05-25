@@ -80,9 +80,6 @@ model {
 
     bm_intelligent_self_service = business_module '智能自服务场景' {
 
-      fp_scenario_solution = function_point '场景化解决方案' {
-      }
-
       fp_help_service = function_point '帮助与客服' {
       }
 
@@ -746,8 +743,7 @@ model {
   dfs.bm_remote_collaboration_service.fp_remote_log -> dfs.cd_log_evidence.cap_log_collection '使用'
   dfs.bm_remote_collaboration_service.fp_remote_service_continuity -> dfs.cd_remote_collaboration '使用'
   dfs.bm_feedback_status.fp_repair_status_query -> dfs.cd_status_feedback '支撑'
-  dfs.bm_intelligent_self_service.fp_scenario_solution -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
-  dfs.bm_intelligent_self_service.fp_scenario_solution -> dfs.cd_diagnosis.cap_fault_tree_engine '依赖'
+  dfs.bm_intelligent_self_service.fp_self_diagnosis -> dfs.cd_diagnosis.cap_fault_tree_engine '依赖'
   dfs.bm_intelligent_self_service.fp_self_diagnosis -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
   dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis -> dfs.cd_diagnosis.cap_diagnosis_orchestration '使用'
   dfs.bm_proactive_service.fp_smart_reminder -> dfs.cd_proactive_touch '使用'
@@ -1006,7 +1002,6 @@ views {
     title '链路 · 诊断协作全景'
     include dfs.bm_intelligent_self_service.fp_xiaoyi_entry
     include dfs.bm_intelligent_self_service.fp_self_diagnosis
-    include dfs.bm_intelligent_self_service.fp_scenario_solution
     include dfs.bm_proactive_service.fp_detection_repair_guidance
     include dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair
     include dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis

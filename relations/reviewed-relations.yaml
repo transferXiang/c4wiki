@@ -1,7 +1,7 @@
 # DFS 能力资产关系数据
 #
 # 最后更新: 2026-05-25
-# 关系总数: 270
+# 关系总数: 268
 #
 # 组织方式:
 #   1. 业务模块 -> 功能点 (contains)              - 层级归属
@@ -71,13 +71,6 @@ relations:
     confidence: 1.0
     source_type: human
     description: "智能自服务场景包含“帮助与客服”。"
-  - id: rel-010
-    source: bm-intelligent-self-service
-    target: fp-scenario-solution
-    type: contains
-    confidence: 1.0
-    source_type: human
-    description: "智能自服务场景包含“场景化解决方案”。"
   - id: rel-011
     source: bm-intelligent-self-service
     target: fp-self-diagnosis
@@ -1623,22 +1616,14 @@ relations:
     confidence: 1.0
     source_type: human
     description: "维修状态查询支撑状态可见与反馈闭环能力域的服务状态可见性。"
-  # --- uses ---
-  - id: rel-227
-    source: fp-scenario-solution
-    target: cap-diagnosis-orchestration
-    type: uses
-    confidence: 1.0
-    source_type: human
-    description: "场景化解决方案需要诊断编排与执行能力组织检测、解释和修复路径。"
   # --- depends_on ---
   - id: rel-228
-    source: fp-scenario-solution
+    source: fp-self-diagnosis
     target: cap-fault-tree-engine
     type: depends_on
     confidence: 1.0
     source_type: human
-    description: "场景化解决方案依赖故障树引擎沉淀故障现象、原因和修复建议。"
+    description: "自诊断与修复依赖故障树引擎沉淀故障现象、原因和场景化修复建议。"
   # --- uses ---
   - id: rel-229
     source: fp-self-diagnosis

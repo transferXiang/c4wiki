@@ -80,9 +80,6 @@ model {
 
     bm_intelligent_self_service = business_module '智能自服务场景' {
 
-      fp_scenario_solution = function_point '场景化解决方案' {
-      }
-
       fp_help_service = function_point '帮助与客服' {
       }
 

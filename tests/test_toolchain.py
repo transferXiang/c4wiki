@@ -419,7 +419,6 @@ class ToolchainTest(unittest.TestCase):
             "fp-third-party-diagnosis-access",
             "fp-plus8-capability-reuse",
             "fp-detection-repair-guidance",
-            "fp-scenario-solution",
             "fp-sms-one-click-start",
         }
         expected_capability_domains = {
@@ -447,6 +446,7 @@ class ToolchainTest(unittest.TestCase):
             self.assertEqual("function_point", assets_by_id[asset_id].type)
             self.assertIn(assets_by_id[asset_id].metadata["business_module"], expected_business_modules)
         self.assertNotIn("fp-customer-service-xiaoyi", assets_by_id)
+        self.assertNotIn("fp-scenario-solution", assets_by_id)
 
         for asset_id, name in expected_capability_domains.items():
             self.assertIn(asset_id, assets_by_id)

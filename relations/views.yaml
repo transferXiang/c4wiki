@@ -166,7 +166,6 @@ views:
     includes:
       - dfs.bm_intelligent_self_service.fp_xiaoyi_entry
       - dfs.bm_intelligent_self_service.fp_self_diagnosis
-      - dfs.bm_intelligent_self_service.fp_scenario_solution
       - dfs.bm_proactive_service.fp_detection_repair_guidance
       - dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair
       - dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis
