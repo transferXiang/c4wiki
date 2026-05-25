@@ -7,7 +7,7 @@ specification {
   }
   element system {
     style {
-      color blue
+      color slate
     }
   }
   element business_module {
@@ -19,7 +19,7 @@ specification {
   element function_point {
     style {
       shape rectangle
-      color red
+      color teal
     }
   }
   element capability_domain {

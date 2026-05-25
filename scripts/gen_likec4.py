@@ -35,7 +35,7 @@ KIND_CONFIG = {
         "kind": "function_point",
         "label": "功能点",
         "shape": "rectangle",
-        "color": "red",
+        "color": "teal",
     },
     "capability_domain": {
         "kind": "capability_domain",
@@ -99,7 +99,7 @@ def _generate_specification() -> list[str]:
         "  }",
         "  element system {",
         "    style {",
-        "      color blue",
+        "      color slate",
         "    }",
         "  }",
     ]

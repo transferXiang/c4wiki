@@ -257,6 +257,20 @@ class ToolchainTest(unittest.TestCase):
             self.assertNotIn('color "#', output)
             self.assertIn("color blue", output)
 
+    def test_likec4_generation_uses_layered_color_scheme(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_valid_project(root)
+
+            output = gen_likec4.generate_likec4(root)
+
+            self.assertIn("element actor {\n    style {\n      shape person\n      color gray", output)
+            self.assertIn("element system {\n    style {\n      color slate", output)
+            self.assertIn("element business_module {\n    style {\n      shape cylinder\n      color blue", output)
+            self.assertIn("element function_point {\n    style {\n      shape rectangle\n      color teal", output)
+            self.assertIn("element capability_domain {\n    style {\n      shape cylinder\n      color indigo", output)
+            self.assertIn("element capability {\n    style {\n      shape rectangle\n      color green", output)
+
     def test_likec4_split_generation_contains_actor_view_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
