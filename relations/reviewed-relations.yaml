@@ -1,7 +1,7 @@
 # DFS 能力资产关系数据
 #
-# 最后更新: 2026-05-24 02:15
-# 关系总数: 268
+# 最后更新: 2026-05-25
+# 关系总数: 270
 #
 # 组织方式:
 #   1. 业务模块 -> 功能点 (contains)              - 层级归属
@@ -1934,3 +1934,17 @@ relations:
     confidence: 1.0
     source_type: human
     description: "风险预警与故障告知支撑用户从风险说明进入检测与修复引导。"
+  - id: rel-270
+    source: fp-xiaoyi-entry
+    target: fp-self-diagnosis
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: "有问题找小艺在识别用户问题后引导用户进入自诊断与修复链路，完成检测、定位和修复建议。"
+  - id: rel-271
+    source: fp-xiaoyi-entry
+    target: fp-feedback
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: "有问题找小艺在问题无法即时解决或需要沉淀反馈时，引导用户进入问题与建议闭环。"

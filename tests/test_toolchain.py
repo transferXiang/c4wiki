@@ -353,6 +353,12 @@ class ToolchainTest(unittest.TestCase):
         ]
         for relation in expected_proactive_handoff_relations:
             self.assertIn(relation, output)
+        expected_xiaoyi_guidance_relations = [
+            "dfs.bm_intelligent_self_service.fp_xiaoyi_entry -> dfs.bm_intelligent_self_service.fp_self_diagnosis '使用'",
+            "dfs.bm_intelligent_self_service.fp_xiaoyi_entry -> dfs.bm_intelligent_self_service.fp_feedback '使用'",
+        ]
+        for relation in expected_xiaoyi_guidance_relations:
+            self.assertIn(relation, output)
 
     def test_repository_assets_cover_six_business_scene_groups(self):
         root = Path(__file__).resolve().parents[1]

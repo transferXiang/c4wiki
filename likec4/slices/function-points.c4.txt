@@ -788,6 +788,8 @@ model {
   dfs.bm_proactive_service.fp_smart_reminder -> dfs.bm_proactive_service.fp_detection_repair_guidance '支撑'
   dfs.bm_proactive_service.fp_cross_device_proactive_service -> dfs.bm_proactive_service.fp_detection_repair_guidance '支撑'
   dfs.bm_proactive_service.fp_public_opinion_risk_warning -> dfs.bm_proactive_service.fp_detection_repair_guidance '支撑'
+  dfs.bm_intelligent_self_service.fp_xiaoyi_entry -> dfs.bm_intelligent_self_service.fp_self_diagnosis '使用'
+  dfs.bm_intelligent_self_service.fp_xiaoyi_entry -> dfs.bm_intelligent_self_service.fp_feedback '使用'
   dfs.bm_proactive_service.fp_cross_device_proactive_service -> dfs.cd_multi_device_plus8.cap_plus8_multi_device_joint_diagnosis '依赖'
   dfs.bm_proactive_service.fp_detection_repair_guidance -> dfs.cd_diagnosis.cap_diagnosis_edge_cloud_joint_diagnosis '依赖'
   dfs.bm_proactive_service.fp_detection_repair_guidance -> dfs.cd_diagnosis.cap_diagnosis_scenario_solution '依赖'
