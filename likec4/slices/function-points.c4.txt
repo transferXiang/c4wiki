@@ -19,7 +19,7 @@ specification {
   element function_point {
     style {
       shape rectangle
-      color teal
+      color sky
     }
   }
   element capability_domain {
@@ -787,6 +787,10 @@ model {
   dfs.bm_remote_collaboration_service -> dfs.cd_log_evidence '使用'
   dfs.bm_remote_collaboration_service -> dfs.cd_remote_collaboration '使用'
   dfs.bm_remote_collaboration_service -> dfs.cd_repair_closure '使用'
+  dfs.bm_proactive_service.fp_cloud_precision_push -> dfs.bm_proactive_service.fp_detection_repair_guidance '支撑'
+  dfs.bm_proactive_service.fp_smart_reminder -> dfs.bm_proactive_service.fp_detection_repair_guidance '支撑'
+  dfs.bm_proactive_service.fp_cross_device_proactive_service -> dfs.bm_proactive_service.fp_detection_repair_guidance '支撑'
+  dfs.bm_proactive_service.fp_public_opinion_risk_warning -> dfs.bm_proactive_service.fp_detection_repair_guidance '支撑'
   dfs.bm_proactive_service.fp_cross_device_proactive_service -> dfs.cd_multi_device_plus8.cap_plus8_multi_device_joint_diagnosis '依赖'
   dfs.bm_proactive_service.fp_detection_repair_guidance -> dfs.cd_diagnosis.cap_diagnosis_edge_cloud_joint_diagnosis '依赖'
   dfs.bm_proactive_service.fp_detection_repair_guidance -> dfs.cd_diagnosis.cap_diagnosis_scenario_solution '依赖'

@@ -267,7 +267,7 @@ class ToolchainTest(unittest.TestCase):
             self.assertIn("element actor {\n    style {\n      shape person\n      color gray", output)
             self.assertIn("element system {\n    style {\n      color slate", output)
             self.assertIn("element business_module {\n    style {\n      shape cylinder\n      color blue", output)
-            self.assertIn("element function_point {\n    style {\n      shape rectangle\n      color teal", output)
+            self.assertIn("element function_point {\n    style {\n      shape rectangle\n      color sky", output)
             self.assertIn("element capability_domain {\n    style {\n      shape cylinder\n      color indigo", output)
             self.assertIn("element capability {\n    style {\n      shape rectangle\n      color green", output)
 
@@ -345,6 +345,14 @@ class ToolchainTest(unittest.TestCase):
             "actor_customer -> dfs.bm_proactive_service.fp_smart_reminder '使用'",
             output,
         )
+        expected_proactive_handoff_relations = [
+            "dfs.bm_proactive_service.fp_cloud_precision_push -> dfs.bm_proactive_service.fp_detection_repair_guidance '支撑'",
+            "dfs.bm_proactive_service.fp_smart_reminder -> dfs.bm_proactive_service.fp_detection_repair_guidance '支撑'",
+            "dfs.bm_proactive_service.fp_cross_device_proactive_service -> dfs.bm_proactive_service.fp_detection_repair_guidance '支撑'",
+            "dfs.bm_proactive_service.fp_public_opinion_risk_warning -> dfs.bm_proactive_service.fp_detection_repair_guidance '支撑'",
+        ]
+        for relation in expected_proactive_handoff_relations:
+            self.assertIn(relation, output)
 
     def test_repository_assets_cover_six_business_scene_groups(self):
         root = Path(__file__).resolve().parents[1]

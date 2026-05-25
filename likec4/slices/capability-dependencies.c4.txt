@@ -19,7 +19,7 @@ specification {
   element function_point {
     style {
       shape rectangle
-      color teal
+      color sky
     }
   }
   element capability_domain {

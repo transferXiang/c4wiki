@@ -1913,3 +1913,31 @@ relations:
     confidence: 1.0
     source_type: human
     description: "远程协同服务场景使用修复执行与结果闭环能力域支撑远程修复和失败转现场。"
+  - id: rel-266
+    source: fp-cloud-precision-push
+    target: fp-detection-repair-guidance
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "云侧精准推送在识别风险和人群后支撑用户进入检测与修复引导链路。"
+  - id: rel-267
+    source: fp-smart-reminder
+    target: fp-detection-repair-guidance
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "智能提醒将本地实时触达后的用户动作承接到检测与修复引导。"
+  - id: rel-268
+    source: fp-cross-device-proactive-service
+    target: fp-detection-repair-guidance
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "跨设备主动服务支撑跨端风险提醒后的检测与修复引导。"
+  - id: rel-269
+    source: fp-public-opinion-risk-warning
+    target: fp-detection-repair-guidance
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "风险预警与故障告知支撑用户从风险说明进入检测与修复引导。"

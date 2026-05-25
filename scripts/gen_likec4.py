@@ -35,7 +35,7 @@ KIND_CONFIG = {
         "kind": "function_point",
         "label": "功能点",
         "shape": "rectangle",
-        "color": "teal",
+        "color": "sky",
     },
     "capability_domain": {
         "kind": "capability_domain",
