@@ -83,9 +83,6 @@ model {
       fp_scenario_solution = function_point '场景化解决方案' {
       }
 
-      fp_customer_service_xiaoyi = function_point '客服小艺咨询' {
-      }
-
       fp_help_service = function_point '帮助与客服' {
       }
 
@@ -732,7 +729,6 @@ model {
 
   actor_customer -> dfs.bm_proactive_service.fp_cloud_precision_push '使用'
   actor_customer -> dfs.bm_proactive_service.fp_cross_device_proactive_service '使用'
-  actor_customer -> dfs.bm_intelligent_self_service.fp_customer_service_xiaoyi '使用'
   actor_customer -> dfs.bm_onsite_maintenance_service.fp_data_protection '使用'
   actor_customer -> dfs.bm_proactive_service.fp_detection_repair_guidance '使用'
   actor_customer -> dfs.bm_intelligent_self_service.fp_feedback '使用'
@@ -758,7 +754,7 @@ model {
   actor_customer -> dfs.bm_platform_ecosystem.fp_third_party_xiaoyi_entry '使用'
   actor_customer -> dfs.bm_feedback_status.fp_user_feedback_loop '使用'
   actor_customer -> dfs.bm_intelligent_self_service.fp_xiaoyi_entry '使用'
-  actor_customer_service -> dfs.bm_intelligent_self_service.fp_customer_service_xiaoyi '操作'
+  actor_customer_service -> dfs.bm_intelligent_self_service.fp_xiaoyi_entry '操作'
   actor_service_center_engineer -> dfs.bm_onsite_maintenance_service.fp_offline_boot_diagnosis '维护'
   actor_service_center_engineer -> dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis '维护'
   actor_third_party -> dfs.bm_feedback_status.fp_parts_authenticity_query '使用'

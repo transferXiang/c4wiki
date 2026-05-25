@@ -1,7 +1,7 @@
 # DFS 能力资产关系数据
 #
 # 最后更新: 2026-05-24 02:15
-# 关系总数: 265
+# 关系总数: 268
 #
 # 组织方式:
 #   1. 业务模块 -> 功能点 (contains)              - 层级归属
@@ -57,13 +57,6 @@ relations:
     source_type: human
     description: "反馈闭环与服务状态场景包含“用户反馈闭环”。"
 
-  - id: rel-007
-    source: bm-intelligent-self-service
-    target: fp-customer-service-xiaoyi
-    type: contains
-    confidence: 1.0
-    source_type: human
-    description: "智能自服务场景包含“客服小艺咨询”。"
   - id: rel-008
     source: bm-intelligent-self-service
     target: fp-feedback

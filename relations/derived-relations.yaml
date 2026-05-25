@@ -13,13 +13,6 @@ derived_relations:
   confidence: 0.9
   source_type: ai
   description: 用户感知跨设备主动服务形成的统一服务体验。
-- id: derived-actor-003
-  source: actor-customer
-  target: fp-customer-service-xiaoyi
-  type: uses
-  confidence: 0.9
-  source_type: ai
-  description: 用户通过客服小艺咨询发起服务咨询和问题描述。
 - id: derived-actor-004
   source: actor-customer
   target: fp-data-protection
@@ -197,11 +190,11 @@ derived_relations:
   description: 用户通过小艺发起问题求助。
 - id: derived-actor-029
   source: actor-customer-service
-  target: fp-customer-service-xiaoyi
+  target: fp-xiaoyi-entry
   type: operates
   confidence: 0.9
   source_type: ai
-  description: 客服承接客服小艺咨询链路中的人工服务衔接。
+  description: 客服承接有问题找小艺链路中的人工服务衔接。
 - id: derived-actor-030
   source: actor-service-center-engineer
   target: fp-offline-boot-diagnosis

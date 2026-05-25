@@ -376,7 +376,6 @@ class ToolchainTest(unittest.TestCase):
             "fp-cross-device-proactive-service",
             "fp-progress-notification",
             "fp-xiaoyi-entry",
-            "fp-customer-service-xiaoyi",
             "fp-self-diagnosis",
             "fp-help-service",
             "fp-feedback",
@@ -441,6 +440,7 @@ class ToolchainTest(unittest.TestCase):
             self.assertIn(asset_id, assets_by_id)
             self.assertEqual("function_point", assets_by_id[asset_id].type)
             self.assertIn(assets_by_id[asset_id].metadata["business_module"], expected_business_modules)
+        self.assertNotIn("fp-customer-service-xiaoyi", assets_by_id)
 
         for asset_id, name in expected_capability_domains.items():
             self.assertIn(asset_id, assets_by_id)
