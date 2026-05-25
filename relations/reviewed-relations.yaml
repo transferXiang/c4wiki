@@ -1,7 +1,7 @@
 # DFS 能力资产关系数据
 #
 # 最后更新: 2026-05-25
-# 关系总数: 268
+# 关系总数: 277
 #
 # 组织方式:
 #   1. 业务模块 -> 功能点 (contains)              - 层级归属
@@ -319,7 +319,7 @@ relations:
     type: contains
     confidence: 1.0
     source_type: human
-    description: "远程协同服务场景包含“远程服务连续链路”。"
+    description: "远程协同服务场景包含“远程服务协同”。"
   - id: rel-046
     source: bm-remote-collaboration-service
     target: fp-sms-one-click-start
@@ -1185,7 +1185,7 @@ relations:
     type: belongs_to
     confidence: 1.0
     source_type: human
-    description: "远程服务连续链路能力归属cd-remote-collaboration能力域。"
+    description: "远程服务协同能力归属cd-remote-collaboration能力域。"
   - id: rel-168
     source: cap-remote-session-management
     target: cd-remote-collaboration
@@ -1607,7 +1607,7 @@ relations:
     type: uses
     confidence: 1.0
     source_type: human
-    description: "远程服务连续链路使用远程协同服务能力域完成桌面、诊断、日志的连续协同处理。"
+    description: "远程服务协同使用远程协同服务能力域完成桌面、诊断、日志的协同处理。"
   # --- supports ---
   - id: rel-226
     source: fp-repair-status-query
@@ -1933,3 +1933,66 @@ relations:
     confidence: 1.0
     source_type: human
     description: "有问题找小艺在问题无法即时解决或需要沉淀反馈时，引导用户进入问题与建议闭环。"
+  - id: rel-272
+    source: fp-remote-service-continuity
+    target: fp-remote-diagnosis-repair
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: "远程服务协同串联远程诊断与修复，形成远程问题定位和处理主过程。"
+  - id: rel-273
+    source: fp-remote-service-continuity
+    target: fp-remote-log
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: "远程服务协同串联远程日志，为远程诊断和修复提供日志取证材料。"
+  - id: rel-274
+    source: fp-remote-service-continuity
+    target: fp-remote-desktop
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: "远程服务协同串联远程桌面，支撑客服远程查看和指导用户操作。"
+  - id: rel-275
+    source: fp-sms-one-click-start
+    target: fp-remote-diagnosis-repair
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "短信一键启动为远程诊断与修复提供快速建立远程连接的入口能力。"
+  - id: rel-276
+    source: fp-sms-one-click-start
+    target: fp-remote-log
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "短信一键启动为远程日志提供快速建立远程连接和授权采集的入口能力。"
+  - id: rel-277
+    source: fp-sms-one-click-start
+    target: fp-remote-desktop
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "短信一键启动为远程桌面提供快速建立屏幕共享连接的入口能力。"
+  - id: rel-278
+    source: fp-remote-diagnosis-repair
+    target: fp-multi-device-remote-collaboration
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: "远程诊断与修复依赖多设备远程协同承接跨设备会话、诊断和处理动作。"
+  - id: rel-279
+    source: fp-remote-log
+    target: fp-multi-device-remote-collaboration
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: "远程日志依赖多设备远程协同在远程服务会话中完成多设备日志采集和协同取证。"
+  - id: rel-280
+    source: fp-remote-desktop
+    target: fp-multi-device-screen-sharing
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: "远程桌面依赖多设备屏幕共享完成跨设备画面查看和远程指导。"

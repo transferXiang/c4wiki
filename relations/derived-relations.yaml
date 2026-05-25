@@ -391,20 +391,6 @@ derived_relations:
   confidence: 0.75
   source_type: ai_reviewed_candidate
   description: 问题进展通知 与 问题与建议 存在 uses 关系，来自关系提取报告人工筛选。
-- id: derived-review-058
-  source: fp-remote-service-continuity
-  target: fp-remote-desktop
-  type: uses
-  confidence: 0.75
-  source_type: ai_reviewed_candidate
-  description: 远程服务连续链路 与 远程桌面 存在 uses 关系，来自关系提取报告人工筛选。
-- id: derived-review-059
-  source: fp-remote-service-continuity
-  target: fp-remote-log
-  type: uses
-  confidence: 0.75
-  source_type: ai_reviewed_candidate
-  description: 远程服务连续链路 与 远程日志 存在 uses 关系，来自关系提取报告人工筛选。
 - id: derived-review-060
   source: fp-smart-reminder
   target: fp-help-service

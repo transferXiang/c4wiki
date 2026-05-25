@@ -359,6 +359,19 @@ class ToolchainTest(unittest.TestCase):
         ]
         for relation in expected_xiaoyi_guidance_relations:
             self.assertIn(relation, output)
+        expected_remote_flow_relations = [
+            "dfs.bm_remote_collaboration_service.fp_remote_service_continuity -> dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair '使用'",
+            "dfs.bm_remote_collaboration_service.fp_remote_service_continuity -> dfs.bm_remote_collaboration_service.fp_remote_log '使用'",
+            "dfs.bm_remote_collaboration_service.fp_remote_service_continuity -> dfs.bm_remote_collaboration_service.fp_remote_desktop '使用'",
+            "dfs.bm_remote_collaboration_service.fp_sms_one_click_start -> dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair '支撑'",
+            "dfs.bm_remote_collaboration_service.fp_sms_one_click_start -> dfs.bm_remote_collaboration_service.fp_remote_log '支撑'",
+            "dfs.bm_remote_collaboration_service.fp_sms_one_click_start -> dfs.bm_remote_collaboration_service.fp_remote_desktop '支撑'",
+            "dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair -> dfs.bm_remote_collaboration_service.fp_multi_device_remote_collaboration '依赖'",
+            "dfs.bm_remote_collaboration_service.fp_remote_log -> dfs.bm_remote_collaboration_service.fp_multi_device_remote_collaboration '依赖'",
+            "dfs.bm_remote_collaboration_service.fp_remote_desktop -> dfs.bm_remote_collaboration_service.fp_multi_device_screen_sharing '依赖'",
+        ]
+        for relation in expected_remote_flow_relations:
+            self.assertIn(relation, output)
 
     def test_repository_assets_cover_six_business_scene_groups(self):
         root = Path(__file__).resolve().parents[1]
@@ -445,6 +458,7 @@ class ToolchainTest(unittest.TestCase):
             self.assertIn(asset_id, assets_by_id)
             self.assertEqual("function_point", assets_by_id[asset_id].type)
             self.assertIn(assets_by_id[asset_id].metadata["business_module"], expected_business_modules)
+        self.assertEqual("远程服务协同", assets_by_id["fp-remote-service-continuity"].name)
         self.assertNotIn("fp-customer-service-xiaoyi", assets_by_id)
         self.assertNotIn("fp-scenario-solution", assets_by_id)
 
@@ -555,7 +569,7 @@ class ToolchainTest(unittest.TestCase):
                 "短信一键启动能力",
                 "远程会话管理能力",
                 "客服侧协同工作台能力",
-                "远程服务连续链路能力",
+                "远程服务协同能力",
                 "远程处理记录能力",
             },
             "cd-onsite-trusted-repair": {

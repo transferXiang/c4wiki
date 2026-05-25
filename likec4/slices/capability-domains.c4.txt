@@ -197,7 +197,7 @@ model {
       fp_remote_log = function_point '远程日志' {
       }
 
-      fp_remote_service_continuity = function_point '远程服务连续链路' {
+      fp_remote_service_continuity = function_point '远程服务协同' {
       }
 
       fp_remote_desktop = function_point '远程桌面' {
@@ -590,7 +590,7 @@ model {
       cap_remote_repair = capability '远程修复能力' {
       }
 
-      cap_remote_service_continuity = capability '远程服务连续链路能力' {
+      cap_remote_service_continuity = capability '远程服务协同能力' {
       }
 
       cap_remote_session_management = capability '远程会话管理能力' {

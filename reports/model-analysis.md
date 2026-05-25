@@ -2,7 +2,7 @@
 
 分析时间：D:\Code\c4wiki
 资产总数：228
-关系总数：268
+关系总数：277
 MCP 增强：否（仅资产数据分析）
 
 ---
@@ -14,10 +14,10 @@ MCP 增强：否（仅资产数据分析）
 | 类型 | 数量 |
 |------|------|
 | belongs_to | 161 |
-| uses | 49 |
+| uses | 52 |
 | contains | 44 |
-| supports | 9 |
-| depends_on | 5 |
+| supports | 12 |
+| depends_on | 8 |
 
 ## 二、覆盖度分析
 

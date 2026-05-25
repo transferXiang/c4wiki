@@ -197,7 +197,7 @@ model {
       fp_remote_log = function_point '远程日志' {
       }
 
-      fp_remote_service_continuity = function_point '远程服务连续链路' {
+      fp_remote_service_continuity = function_point '远程服务协同' {
       }
 
       fp_remote_desktop = function_point '远程桌面' {
@@ -590,7 +590,7 @@ model {
       cap_remote_repair = capability '远程修复能力' {
       }
 
-      cap_remote_service_continuity = capability '远程服务连续链路能力' {
+      cap_remote_service_continuity = capability '远程服务协同能力' {
       }
 
       cap_remote_session_management = capability '远程会话管理能力' {
@@ -787,6 +787,15 @@ model {
   dfs.bm_proactive_service.fp_public_opinion_risk_warning -> dfs.bm_proactive_service.fp_detection_repair_guidance '支撑'
   dfs.bm_intelligent_self_service.fp_xiaoyi_entry -> dfs.bm_intelligent_self_service.fp_self_diagnosis '使用'
   dfs.bm_intelligent_self_service.fp_xiaoyi_entry -> dfs.bm_intelligent_self_service.fp_feedback '使用'
+  dfs.bm_remote_collaboration_service.fp_remote_service_continuity -> dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair '使用'
+  dfs.bm_remote_collaboration_service.fp_remote_service_continuity -> dfs.bm_remote_collaboration_service.fp_remote_log '使用'
+  dfs.bm_remote_collaboration_service.fp_remote_service_continuity -> dfs.bm_remote_collaboration_service.fp_remote_desktop '使用'
+  dfs.bm_remote_collaboration_service.fp_sms_one_click_start -> dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair '支撑'
+  dfs.bm_remote_collaboration_service.fp_sms_one_click_start -> dfs.bm_remote_collaboration_service.fp_remote_log '支撑'
+  dfs.bm_remote_collaboration_service.fp_sms_one_click_start -> dfs.bm_remote_collaboration_service.fp_remote_desktop '支撑'
+  dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair -> dfs.bm_remote_collaboration_service.fp_multi_device_remote_collaboration '依赖'
+  dfs.bm_remote_collaboration_service.fp_remote_log -> dfs.bm_remote_collaboration_service.fp_multi_device_remote_collaboration '依赖'
+  dfs.bm_remote_collaboration_service.fp_remote_desktop -> dfs.bm_remote_collaboration_service.fp_multi_device_screen_sharing '依赖'
   actor_customer -> dfs.bm_proactive_service.fp_cloud_precision_push '使用'
   actor_customer -> dfs.bm_proactive_service.fp_cross_device_proactive_service '使用'
   actor_customer -> dfs.bm_onsite_maintenance_service.fp_data_protection '使用'
@@ -843,8 +852,6 @@ model {
   dfs.bm_onsite_maintenance_service.fp_offline_data_recovery -> dfs.bm_onsite_maintenance_service.fp_data_protection '扩展'
   dfs.bm_onsite_maintenance_service.fp_passwordless_maintenance -> dfs.bm_onsite_maintenance_service.fp_maintenance_mode '支撑'
   dfs.bm_proactive_service.fp_progress_notification -> dfs.bm_intelligent_self_service.fp_feedback '使用'
-  dfs.bm_remote_collaboration_service.fp_remote_service_continuity -> dfs.bm_remote_collaboration_service.fp_remote_desktop '使用'
-  dfs.bm_remote_collaboration_service.fp_remote_service_continuity -> dfs.bm_remote_collaboration_service.fp_remote_log '使用'
   dfs.bm_proactive_service.fp_smart_reminder -> dfs.bm_intelligent_self_service.fp_help_service '使用'
   dfs.cd_diagnosis.cap_diagnosis_template_rollback -> dfs.cd_platform_engineering_governance.cap_governance_rollback '依赖'
 }
