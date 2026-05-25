@@ -61,6 +61,8 @@ def load_assets(root: Path) -> tuple[list[Asset], list[str]]:
     assets_root = root / "assets"
 
     for path in sorted(assets_root.glob("**/*.md")):
+        if path.name.startswith("_"):
+            continue
         try:
             assets.append(parse_markdown_asset(path))
         except Exception as exc:  # noqa: BLE001

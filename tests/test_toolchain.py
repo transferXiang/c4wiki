@@ -205,6 +205,25 @@ class ToolchainTest(unittest.TestCase):
 
             self.assertIn("fp-broken 的 business_module 指向不存在的 business_module: bm-missing", result.errors)
 
+    def test_validate_project_ignores_underscore_asset_review_documents(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_valid_project(root)
+            write_file(
+                root,
+                "assets/business-modules/_业务模块功能点关系总览.md",
+                """
+                # 业务模块-功能点关系总览
+
+                这是人工审查文档，不是资产。
+                """,
+            )
+
+            result = validate_assets.validate_project(root)
+
+            self.assertEqual([], result.errors)
+            self.assertEqual(5, result.asset_count)
+
     def test_likec4_generation_contains_assets_and_reviewed_relation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -256,12 +275,16 @@ class ToolchainTest(unittest.TestCase):
             stale_split = root / "likec4" / "actors-function-points.c4"
             stale_split.parent.mkdir()
             stale_split.write_text("stale\n", encoding="utf-8")
+            stale_nested_split = root / "likec4" / "slices" / "actors-function-points.c4"
+            stale_nested_split.parent.mkdir()
+            stale_nested_split.write_text("stale\n", encoding="utf-8")
 
             gen_likec4.write_likec4_files(root)
 
             self.assertTrue((root / "likec4" / "dfs-capability-landscape.c4").exists())
-            self.assertTrue((root / "likec4" / "slices" / "actors-function-points.c4").exists())
+            self.assertTrue((root / "likec4" / "slices" / "actors-function-points.c4.txt").exists())
             self.assertFalse(stale_split.exists())
+            self.assertFalse(stale_nested_split.exists())
 
     def test_repository_likec4_contains_scene_views_and_key_relations(self):
         root = Path(__file__).resolve().parents[1]

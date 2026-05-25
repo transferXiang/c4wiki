@@ -1,0 +1,9 @@
+{
+  "name": "dfs-capability-landscape",
+  "title": "DFS Capability Landscape",
+  "exclude": [
+    "**/node_modules/**",
+    "**/slices/**",
+    "**/dist/**"
+  ]
+}

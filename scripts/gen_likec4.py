@@ -280,7 +280,10 @@ def write_likec4_files(root: Path) -> list[Path]:
             stale_root_split = output_dir / file_name
             if stale_root_split.exists():
                 stale_root_split.unlink()
-            output_path = slices_dir / file_name
+            stale_nested_split = slices_dir / file_name
+            if stale_nested_split.exists():
+                stale_nested_split.unlink()
+            output_path = slices_dir / f"{file_name}.txt"
         output_path.write_text(output, encoding="utf-8")
         written.append(output_path)
     return written
