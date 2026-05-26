@@ -372,6 +372,18 @@ class ToolchainTest(unittest.TestCase):
         ]
         for relation in expected_remote_flow_relations:
             self.assertIn(relation, output)
+        expected_onsite_flow_relations = [
+            "dfs.bm_onsite_maintenance_service.fp_data_protection -> dfs.bm_onsite_maintenance_service.fp_maintenance_mode '依赖'",
+            "dfs.bm_onsite_maintenance_service.fp_data_protection -> dfs.bm_onsite_maintenance_service.fp_passwordless_maintenance '依赖'",
+            "dfs.bm_onsite_maintenance_service.fp_maintenance_mode -> dfs.bm_onsite_maintenance_service.fp_passwordless_maintenance '支撑'",
+            "dfs.bm_onsite_maintenance_service.fp_ssd_mainboard_plug_and_play -> dfs.bm_onsite_maintenance_service.fp_maintenance_mode '依赖'",
+            "dfs.bm_onsite_maintenance_service.fp_offline_data_recovery -> dfs.bm_onsite_maintenance_service.fp_data_protection '扩展'",
+            "dfs.bm_onsite_maintenance_service.fp_ssd_mainboard_plug_and_play -> dfs.bm_onsite_maintenance_service.fp_data_protection '扩展'",
+            "dfs.bm_onsite_maintenance_service.fp_pc_wearable_tap_connect -> dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis '支撑'",
+            "dfs.bm_onsite_maintenance_service.fp_offline_boot_diagnosis -> dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis '扩展'",
+        ]
+        for relation in expected_onsite_flow_relations:
+            self.assertIn(relation, output)
 
     def test_repository_assets_cover_six_business_scene_groups(self):
         root = Path(__file__).resolve().parents[1]
@@ -459,6 +471,7 @@ class ToolchainTest(unittest.TestCase):
             self.assertEqual("function_point", assets_by_id[asset_id].type)
             self.assertIn(assets_by_id[asset_id].metadata["business_module"], expected_business_modules)
         self.assertEqual("远程服务协同", assets_by_id["fp-remote-service-continuity"].name)
+        self.assertEqual("碰一碰连接", assets_by_id["fp-pc-wearable-tap-connect"].name)
         self.assertNotIn("fp-customer-service-xiaoyi", assets_by_id)
         self.assertNotIn("fp-scenario-solution", assets_by_id)
 

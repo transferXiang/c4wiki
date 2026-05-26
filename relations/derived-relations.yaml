@@ -370,20 +370,6 @@ derived_relations:
   confidence: 0.9
   source_type: ai_reviewed_candidate
   description: 检测与修复引导 与 故障树引擎能力 存在 depends_on 关系，来自关系提取报告人工筛选。
-- id: derived-review-055
-  source: fp-offline-data-recovery
-  target: fp-data-protection
-  type: extends
-  confidence: 0.75
-  source_type: ai_reviewed_candidate
-  description: 不开机数据恢复 与 数据保护 存在 extends 关系，来自关系提取报告人工筛选。
-- id: derived-review-056
-  source: fp-passwordless-maintenance
-  target: fp-maintenance-mode
-  type: supports
-  confidence: 0.75
-  source_type: ai_reviewed_candidate
-  description: 无密码维修模式 与 维修模式 存在 supports 关系，来自关系提取报告人工筛选。
 - id: derived-review-057
   source: fp-progress-notification
   target: fp-feedback

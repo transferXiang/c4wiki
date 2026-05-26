@@ -95,9 +95,6 @@ model {
 
     bm_onsite_maintenance_service = business_module '现场维修服务场景' {
 
-      fp_pc_wearable_tap_connect = function_point 'PC 与穿戴碰一碰连接' {
-      }
-
       fp_ssd_mainboard_plug_and_play = function_point 'SSD/主板即插即用' {
       }
 
@@ -117,6 +114,9 @@ model {
       }
 
       fp_passwordless_maintenance = function_point '无密码维修模式' {
+      }
+
+      fp_pc_wearable_tap_connect = function_point '碰一碰连接' {
       }
 
       fp_maintenance_mode = function_point '维修模式' {

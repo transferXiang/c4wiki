@@ -1,7 +1,7 @@
 # DFS 能力资产关系数据
 #
-# 最后更新: 2026-05-25
-# 关系总数: 277
+# 最后更新: 2026-05-26
+# 关系总数: 285
 #
 # 组织方式:
 #   1. 业务模块 -> 功能点 (contains)              - 层级归属
@@ -134,7 +134,7 @@ relations:
     type: contains
     confidence: 1.0
     source_type: human
-    description: "现场维修服务场景包含“PC 与穿戴碰一碰连接”。"
+    description: "现场维修服务场景包含“碰一碰连接”。"
   - id: rel-020
     source: bm-onsite-maintenance-service
     target: fp-refurbish-code
@@ -1996,3 +1996,59 @@ relations:
     confidence: 1.0
     source_type: human
     description: "远程桌面依赖多设备屏幕共享完成跨设备画面查看和远程指导。"
+  - id: rel-281
+    source: fp-data-protection
+    target: fp-maintenance-mode
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: "数据保护依赖维修模式提供受控维修环境，降低维修过程中的数据暴露和误操作风险。"
+  - id: rel-282
+    source: fp-data-protection
+    target: fp-passwordless-maintenance
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: "数据保护依赖无密码维修模式在不获取用户密码的前提下完成必要维修检测。"
+  - id: rel-283
+    source: fp-maintenance-mode
+    target: fp-passwordless-maintenance
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "维修模式支撑无密码维修模式，提供隐私隔离和受控检测的基础机制。"
+  - id: rel-284
+    source: fp-ssd-mainboard-plug-and-play
+    target: fp-maintenance-mode
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: "SSD/主板即插即用依赖维修模式在硬件更换过程中提供受控环境和数据保护边界。"
+  - id: rel-285
+    source: fp-offline-data-recovery
+    target: fp-data-protection
+    type: extends
+    confidence: 1.0
+    source_type: human
+    description: "不开机数据恢复是数据保护在设备无法正常开机场景下的扩展。"
+  - id: rel-286
+    source: fp-ssd-mainboard-plug-and-play
+    target: fp-data-protection
+    type: extends
+    confidence: 1.0
+    source_type: human
+    description: "SSD/主板即插即用是数据保护在PC硬件更换和数据保留场景下的扩展。"
+  - id: rel-287
+    source: fp-pc-wearable-tap-connect
+    target: fp-service-center-diagnosis
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "碰一碰连接支撑网点故障诊断中的PC/穿戴协同检测场景。"
+  - id: rel-288
+    source: fp-offline-boot-diagnosis
+    target: fp-service-center-diagnosis
+    type: extends
+    confidence: 1.0
+    source_type: human
+    description: "不开机诊断是网点故障诊断在设备无法正常开机场景下的扩展。"

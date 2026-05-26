@@ -95,9 +95,6 @@ model {
 
     bm_onsite_maintenance_service = business_module '现场维修服务场景' {
 
-      fp_pc_wearable_tap_connect = function_point 'PC 与穿戴碰一碰连接' {
-      }
-
       fp_ssd_mainboard_plug_and_play = function_point 'SSD/主板即插即用' {
       }
 
@@ -117,6 +114,9 @@ model {
       }
 
       fp_passwordless_maintenance = function_point '无密码维修模式' {
+      }
+
+      fp_pc_wearable_tap_connect = function_point '碰一碰连接' {
       }
 
       fp_maintenance_mode = function_point '维修模式' {
@@ -795,12 +795,18 @@ model {
   dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair -> dfs.bm_remote_collaboration_service.fp_multi_device_remote_collaboration '依赖'
   dfs.bm_remote_collaboration_service.fp_remote_log -> dfs.bm_remote_collaboration_service.fp_multi_device_remote_collaboration '依赖'
   dfs.bm_remote_collaboration_service.fp_remote_desktop -> dfs.bm_remote_collaboration_service.fp_multi_device_screen_sharing '依赖'
+  dfs.bm_onsite_maintenance_service.fp_data_protection -> dfs.bm_onsite_maintenance_service.fp_maintenance_mode '依赖'
+  dfs.bm_onsite_maintenance_service.fp_data_protection -> dfs.bm_onsite_maintenance_service.fp_passwordless_maintenance '依赖'
+  dfs.bm_onsite_maintenance_service.fp_maintenance_mode -> dfs.bm_onsite_maintenance_service.fp_passwordless_maintenance '支撑'
+  dfs.bm_onsite_maintenance_service.fp_ssd_mainboard_plug_and_play -> dfs.bm_onsite_maintenance_service.fp_maintenance_mode '依赖'
+  dfs.bm_onsite_maintenance_service.fp_offline_data_recovery -> dfs.bm_onsite_maintenance_service.fp_data_protection '扩展'
+  dfs.bm_onsite_maintenance_service.fp_ssd_mainboard_plug_and_play -> dfs.bm_onsite_maintenance_service.fp_data_protection '扩展'
+  dfs.bm_onsite_maintenance_service.fp_pc_wearable_tap_connect -> dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis '支撑'
+  dfs.bm_onsite_maintenance_service.fp_offline_boot_diagnosis -> dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis '扩展'
   dfs.bm_proactive_service.fp_cross_device_proactive_service -> dfs.cd_multi_device_plus8.cap_plus8_multi_device_joint_diagnosis '依赖'
   dfs.bm_proactive_service.fp_detection_repair_guidance -> dfs.cd_diagnosis.cap_diagnosis_edge_cloud_joint_diagnosis '依赖'
   dfs.bm_proactive_service.fp_detection_repair_guidance -> dfs.cd_diagnosis.cap_diagnosis_scenario_solution '依赖'
   dfs.bm_proactive_service.fp_detection_repair_guidance -> dfs.cd_diagnosis.cap_fault_tree_engine '依赖'
-  dfs.bm_onsite_maintenance_service.fp_offline_data_recovery -> dfs.bm_onsite_maintenance_service.fp_data_protection '扩展'
-  dfs.bm_onsite_maintenance_service.fp_passwordless_maintenance -> dfs.bm_onsite_maintenance_service.fp_maintenance_mode '支撑'
   dfs.bm_proactive_service.fp_progress_notification -> dfs.bm_intelligent_self_service.fp_feedback '使用'
   dfs.bm_proactive_service.fp_smart_reminder -> dfs.bm_intelligent_self_service.fp_help_service '使用'
 }
