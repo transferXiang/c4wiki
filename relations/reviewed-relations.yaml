@@ -1,7 +1,7 @@
 # DFS 能力资产关系数据
 #
 # 最后更新: 2026-05-26
-# 关系总数: 285
+# 关系总数: 292
 #
 # 组织方式:
 #   1. 业务模块 -> 功能点 (contains)              - 层级归属
@@ -20,7 +20,7 @@ relations:
     type: contains
     confidence: 1.0
     source_type: human
-    description: "反馈闭环与服务状态场景包含“日志证据闭环”。"
+    description: "反馈闭环与服务状态场景包含“问题证据闭环”。"
   - id: rel-002
     source: bm-feedback-status
     target: fp-parts-authenticity-query
@@ -34,7 +34,7 @@ relations:
     type: contains
     confidence: 1.0
     source_type: human
-    description: "反馈闭环与服务状态场景包含“电话回访与满意度闭环”。"
+    description: "反馈闭环与服务状态场景包含“满意度闭环”。"
   - id: rel-004
     source: bm-feedback-status
     target: fp-repair-status-query
@@ -599,7 +599,7 @@ relations:
     type: belongs_to
     confidence: 1.0
     source_type: human
-    description: "日志证据闭环能力归属cd-log-evidence能力域。"
+    description: "问题证据闭环能力归属cd-log-evidence能力域。"
   - id: rel-085
     source: cap-log-feedback-evidence-association
     target: cd-log-evidence
@@ -1525,7 +1525,7 @@ relations:
     type: uses
     confidence: 1.0
     source_type: human
-    description: "日志证据闭环依赖日志采集与证据链能力关联反馈、诊断和处理结果。"
+    description: "问题证据闭环依赖日志采集与证据链能力关联反馈、诊断和处理结果。"
   - id: rel-215
     source: fp-log-task-management
     target: cap-log-collection
@@ -2052,3 +2052,52 @@ relations:
     confidence: 1.0
     source_type: human
     description: "不开机诊断是网点故障诊断在设备无法正常开机场景下的扩展。"
+  - id: rel-289
+    source: fp-user-feedback-loop
+    target: fp-service-status-visible
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: "用户反馈闭环使用服务状态可见，让用户持续查看问题处理进展和结果。"
+  - id: rel-290
+    source: fp-user-feedback-loop
+    target: fp-log-evidence-loop
+    type: uses
+    confidence: 1.0
+    source_type: human
+    description: "用户反馈闭环使用问题证据闭环关联反馈、诊断、日志和处理材料。"
+  - id: rel-291
+    source: fp-repair-status-query
+    target: fp-service-status-visible
+    type: extends
+    confidence: 1.0
+    source_type: human
+    description: "维修状态查询是服务状态可见在维修进度查询场景下的扩展。"
+  - id: rel-292
+    source: fp-log-evidence-loop
+    target: fp-user-feedback-loop
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "问题证据闭环支撑用户反馈闭环，为问题处理和复盘提供可追溯证据。"
+  - id: rel-293
+    source: fp-log-evidence-loop
+    target: fp-service-status-visible
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "问题证据闭环支撑服务状态可见，让状态展示能够关联诊断、日志和处理结果。"
+  - id: rel-294
+    source: fp-phone-follow-up-satisfaction
+    target: fp-user-feedback-loop
+    type: extends
+    confidence: 1.0
+    source_type: human
+    description: "满意度闭环是用户反馈闭环在问题处理完成后的服务质量反馈扩展。"
+  - id: rel-295
+    source: fp-parts-authenticity-query
+    target: fp-service-status-visible
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "器件真伪查询支撑服务状态可见中的服务可信信息展示。"

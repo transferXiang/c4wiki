@@ -384,6 +384,17 @@ class ToolchainTest(unittest.TestCase):
         ]
         for relation in expected_onsite_flow_relations:
             self.assertIn(relation, output)
+        expected_feedback_status_relations = [
+            "dfs.bm_feedback_status.fp_user_feedback_loop -> dfs.bm_feedback_status.fp_service_status_visible '使用'",
+            "dfs.bm_feedback_status.fp_user_feedback_loop -> dfs.bm_feedback_status.fp_log_evidence_loop '使用'",
+            "dfs.bm_feedback_status.fp_repair_status_query -> dfs.bm_feedback_status.fp_service_status_visible '扩展'",
+            "dfs.bm_feedback_status.fp_log_evidence_loop -> dfs.bm_feedback_status.fp_user_feedback_loop '支撑'",
+            "dfs.bm_feedback_status.fp_log_evidence_loop -> dfs.bm_feedback_status.fp_service_status_visible '支撑'",
+            "dfs.bm_feedback_status.fp_phone_follow_up_satisfaction -> dfs.bm_feedback_status.fp_user_feedback_loop '扩展'",
+            "dfs.bm_feedback_status.fp_parts_authenticity_query -> dfs.bm_feedback_status.fp_service_status_visible '支撑'",
+        ]
+        for relation in expected_feedback_status_relations:
+            self.assertIn(relation, output)
 
     def test_repository_assets_cover_six_business_scene_groups(self):
         root = Path(__file__).resolve().parents[1]
@@ -472,6 +483,8 @@ class ToolchainTest(unittest.TestCase):
             self.assertIn(assets_by_id[asset_id].metadata["business_module"], expected_business_modules)
         self.assertEqual("远程服务协同", assets_by_id["fp-remote-service-continuity"].name)
         self.assertEqual("碰一碰连接", assets_by_id["fp-pc-wearable-tap-connect"].name)
+        self.assertEqual("问题证据闭环", assets_by_id["fp-log-evidence-loop"].name)
+        self.assertEqual("满意度闭环", assets_by_id["fp-phone-follow-up-satisfaction"].name)
         self.assertNotIn("fp-customer-service-xiaoyi", assets_by_id)
         self.assertNotIn("fp-scenario-solution", assets_by_id)
 
@@ -554,7 +567,7 @@ class ToolchainTest(unittest.TestCase):
                 "证据链生成能力",
                 "反馈证据关联能力",
                 "诊断证据关联能力",
-                "日志证据闭环能力",
+                "问题证据闭环能力",
             },
             "cd-repair-closure": {
                 "修复方案匹配能力",

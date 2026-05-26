@@ -62,19 +62,19 @@ model {
       fp_parts_authenticity_query = function_point '器件真伪查询' {
       }
 
-      fp_log_evidence_loop = function_point '日志证据闭环' {
+      fp_service_status_visible = function_point '服务状态可见' {
       }
 
-      fp_service_status_visible = function_point '服务状态可见' {
+      fp_phone_follow_up_satisfaction = function_point '满意度闭环' {
       }
 
       fp_user_feedback_loop = function_point '用户反馈闭环' {
       }
 
-      fp_phone_follow_up_satisfaction = function_point '电话回访与满意度闭环' {
+      fp_repair_status_query = function_point '维修状态查询' {
       }
 
-      fp_repair_status_query = function_point '维修状态查询' {
+      fp_log_evidence_loop = function_point '问题证据闭环' {
       }
     }
 
@@ -326,7 +326,7 @@ model {
       cap_log_evidence_chain_generation = capability '证据链生成能力' {
       }
 
-      cap_log_evidence_loop = capability '日志证据闭环能力' {
+      cap_log_evidence_loop = capability '问题证据闭环能力' {
       }
 
       cap_log_feedback_evidence_association = capability '反馈证据关联能力' {

@@ -176,7 +176,7 @@ views:
 
   # 3.3 日志证据链路视图
   - id: link_log_evidence_flow
-    title: 链路 · 日志证据闭环
+    title: 链路 · 问题证据闭环
     includes:
       - dfs.bm_remote_collaboration_service.fp_remote_log
       - dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair

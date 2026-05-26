@@ -62,19 +62,19 @@ model {
       fp_parts_authenticity_query = function_point '器件真伪查询' {
       }
 
-      fp_log_evidence_loop = function_point '日志证据闭环' {
+      fp_service_status_visible = function_point '服务状态可见' {
       }
 
-      fp_service_status_visible = function_point '服务状态可见' {
+      fp_phone_follow_up_satisfaction = function_point '满意度闭环' {
       }
 
       fp_user_feedback_loop = function_point '用户反馈闭环' {
       }
 
-      fp_phone_follow_up_satisfaction = function_point '电话回访与满意度闭环' {
+      fp_repair_status_query = function_point '维修状态查询' {
       }
 
-      fp_repair_status_query = function_point '维修状态查询' {
+      fp_log_evidence_loop = function_point '问题证据闭环' {
       }
     }
 
@@ -326,7 +326,7 @@ model {
       cap_log_evidence_chain_generation = capability '证据链生成能力' {
       }
 
-      cap_log_evidence_loop = capability '日志证据闭环能力' {
+      cap_log_evidence_loop = capability '问题证据闭环能力' {
       }
 
       cap_log_feedback_evidence_association = capability '反馈证据关联能力' {
@@ -804,6 +804,13 @@ model {
   dfs.bm_onsite_maintenance_service.fp_ssd_mainboard_plug_and_play -> dfs.bm_onsite_maintenance_service.fp_data_protection '扩展'
   dfs.bm_onsite_maintenance_service.fp_pc_wearable_tap_connect -> dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis '支撑'
   dfs.bm_onsite_maintenance_service.fp_offline_boot_diagnosis -> dfs.bm_onsite_maintenance_service.fp_service_center_diagnosis '扩展'
+  dfs.bm_feedback_status.fp_user_feedback_loop -> dfs.bm_feedback_status.fp_service_status_visible '使用'
+  dfs.bm_feedback_status.fp_user_feedback_loop -> dfs.bm_feedback_status.fp_log_evidence_loop '使用'
+  dfs.bm_feedback_status.fp_repair_status_query -> dfs.bm_feedback_status.fp_service_status_visible '扩展'
+  dfs.bm_feedback_status.fp_log_evidence_loop -> dfs.bm_feedback_status.fp_user_feedback_loop '支撑'
+  dfs.bm_feedback_status.fp_log_evidence_loop -> dfs.bm_feedback_status.fp_service_status_visible '支撑'
+  dfs.bm_feedback_status.fp_phone_follow_up_satisfaction -> dfs.bm_feedback_status.fp_user_feedback_loop '扩展'
+  dfs.bm_feedback_status.fp_parts_authenticity_query -> dfs.bm_feedback_status.fp_service_status_visible '支撑'
   actor_customer -> dfs.bm_proactive_service.fp_cloud_precision_push '使用'
   actor_customer -> dfs.bm_proactive_service.fp_cross_device_proactive_service '使用'
   actor_customer -> dfs.bm_onsite_maintenance_service.fp_data_protection '使用'
@@ -1025,7 +1032,7 @@ views {
   }
 
   view link_log_evidence_flow {
-    title '链路 · 日志证据闭环'
+    title '链路 · 问题证据闭环'
     include dfs.bm_remote_collaboration_service.fp_remote_log
     include dfs.bm_remote_collaboration_service.fp_remote_diagnosis_repair
     include dfs.bm_intelligent_self_service.fp_feedback

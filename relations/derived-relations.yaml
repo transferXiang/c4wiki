@@ -54,7 +54,7 @@ derived_relations:
   type: uses
   confidence: 0.9
   source_type: ai
-  description: 用户反馈和处理过程会进入日志证据闭环。
+  description: 用户反馈和处理过程会进入问题证据闭环。
 - id: derived-actor-010
   source: actor-customer
   target: fp-maintenance-mode
