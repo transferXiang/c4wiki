@@ -56,8 +56,26 @@ views:
   # ============================================================
   - id: cap_domain_service_entry
     title: 能力域 · 服务入口与智能交互
-    includes:
-      - dfs.cd_service_entry_interaction.*
+    includes: []
+    groups:
+      - title: 入口接入
+        includes:
+          - dfs.cd_service_entry_interaction.cap_service_entry_unified_entry
+          - dfs.cd_service_entry_interaction.cap_service_entry_xiaoyi_launch
+          - dfs.cd_service_entry_interaction.cap_service_entry_cross_device_access
+          - dfs.cd_service_entry_interaction.cap_service_entry_third_party_launch
+      - title: 问题理解与对话
+        includes:
+          - dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding
+          - dfs.cd_service_entry_interaction.cap_service_entry_multi_turn_clarification
+          - dfs.cd_service_entry_interaction.cap_service_entry_knowledge_qa
+      - title: 服务路由与调度
+        includes:
+          - dfs.cd_service_entry_interaction.cap_service_entry_routing
+          - dfs.cd_service_entry_interaction.cap_service_entry_smart_dispatch
+      - title: 交互呈现
+        includes:
+          - dfs.cd_service_entry_interaction.cap_service_entry_card_display
 
   - id: cap_domain_proactive_touch
     title: 能力域 · 主动感知与智能触达

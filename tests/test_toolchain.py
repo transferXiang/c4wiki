@@ -330,6 +330,10 @@ class ToolchainTest(unittest.TestCase):
             self.assertIn(f"title '{title}'", output)
         self.assertIn("group '平台能力'", output)
         self.assertIn("group '三方开放能力'", output)
+        self.assertIn("group '入口接入'", output)
+        self.assertIn("group '问题理解与对话'", output)
+        self.assertIn("group '服务路由与调度'", output)
+        self.assertIn("group '交互呈现'", output)
         expected_platform_group_members = [
             "include dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform",
             "include dfs.bm_platform_ecosystem.fp_diagnosis_template_management",
@@ -342,7 +346,19 @@ class ToolchainTest(unittest.TestCase):
             "include dfs.bm_platform_ecosystem.fp_third_party_xiaoyi_entry",
             "include dfs.bm_platform_ecosystem.fp_third_party_diagnosis_access",
         ]
-        for member in expected_platform_group_members + expected_third_party_group_members:
+        expected_service_entry_group_members = [
+            "include dfs.cd_service_entry_interaction.cap_service_entry_unified_entry",
+            "include dfs.cd_service_entry_interaction.cap_service_entry_xiaoyi_launch",
+            "include dfs.cd_service_entry_interaction.cap_service_entry_cross_device_access",
+            "include dfs.cd_service_entry_interaction.cap_service_entry_third_party_launch",
+            "include dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding",
+            "include dfs.cd_service_entry_interaction.cap_service_entry_multi_turn_clarification",
+            "include dfs.cd_service_entry_interaction.cap_service_entry_knowledge_qa",
+            "include dfs.cd_service_entry_interaction.cap_service_entry_routing",
+            "include dfs.cd_service_entry_interaction.cap_service_entry_smart_dispatch",
+            "include dfs.cd_service_entry_interaction.cap_service_entry_card_display",
+        ]
+        for member in expected_platform_group_members + expected_third_party_group_members + expected_service_entry_group_members:
             self.assertIn(member, output)
 
         self.assertIn(
@@ -426,6 +442,18 @@ class ToolchainTest(unittest.TestCase):
             "dfs.bm_platform_ecosystem.fp_third_party_xiaoyi_entry -> dfs.bm_intelligent_self_service.fp_xiaoyi_entry '使用'",
         ]
         for relation in expected_platform_ecosystem_relations:
+            self.assertIn(relation, output)
+        expected_service_entry_relations = [
+            "dfs.cd_service_entry_interaction.cap_service_entry_cross_device_access -> dfs.cd_service_entry_interaction.cap_service_entry_unified_entry '支撑'",
+            "dfs.cd_service_entry_interaction.cap_service_entry_third_party_launch -> dfs.cd_service_entry_interaction.cap_service_entry_unified_entry '支撑'",
+            "dfs.cd_service_entry_interaction.cap_service_entry_third_party_launch -> dfs.cd_service_entry_interaction.cap_service_entry_xiaoyi_launch '依赖'",
+            "dfs.cd_service_entry_interaction.cap_service_entry_xiaoyi_launch -> dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding '依赖'",
+            "dfs.cd_service_entry_interaction.cap_service_entry_multi_turn_clarification -> dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding '依赖'",
+            "dfs.cd_service_entry_interaction.cap_service_entry_knowledge_qa -> dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding '依赖'",
+            "dfs.cd_service_entry_interaction.cap_service_entry_routing -> dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding '依赖'",
+            "dfs.cd_service_entry_interaction.cap_service_entry_smart_dispatch -> dfs.cd_service_entry_interaction.cap_service_entry_routing '依赖'",
+        ]
+        for relation in expected_service_entry_relations:
             self.assertIn(relation, output)
 
     def test_repository_assets_cover_six_business_scene_groups(self):

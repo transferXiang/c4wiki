@@ -2171,3 +2171,59 @@ relations:
     confidence: 1.0
     source_type: human
     description: "智能运营平台支撑智能提醒中的触达策略、推荐卡片运营、防打扰控制和提醒效果分析。"
+  - id: rel-308
+    source: cap-service-entry-cross-device-access
+    target: cap-service-entry-unified-entry
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "跨端服务入口接入能力支撑统一服务入口承接手机、PC、穿戴和平板等不同设备形态的服务入口。"
+  - id: rel-309
+    source: cap-service-entry-third-party-launch
+    target: cap-service-entry-unified-entry
+    type: supports
+    confidence: 1.0
+    source_type: human
+    description: "三方拉起服务入口能力支撑统一服务入口承接外部应用转入的服务咨询和求助入口。"
+  - id: rel-310
+    source: cap-service-entry-third-party-launch
+    target: cap-service-entry-xiaoyi-launch
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: "三方拉起服务入口能力依赖客服小艺拉起能力，将三方应用中的用户诉求转入客服小艺。"
+  - id: rel-311
+    source: cap-service-entry-xiaoyi-launch
+    target: cap-service-entry-intent-understanding
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: "客服小艺拉起能力依赖问题意图理解能力，在入口拉起后识别用户问题类型和服务诉求。"
+  - id: rel-312
+    source: cap-service-entry-multi-turn-clarification
+    target: cap-service-entry-intent-understanding
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: "多轮问题澄清能力依赖问题意图理解能力，在意图不完整或不确定时补充关键信息。"
+  - id: rel-313
+    source: cap-service-entry-knowledge-qa
+    target: cap-service-entry-intent-understanding
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: "服务知识问答能力依赖问题意图理解能力，根据识别出的服务诉求匹配 FAQ、知识库和服务规则。"
+  - id: rel-314
+    source: cap-service-entry-routing
+    target: cap-service-entry-intent-understanding
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: "服务入口路由能力依赖问题意图理解能力，根据用户问题将服务请求路由到小艺、智能检测、帮助与客服、H5 或应用页面。"
+  - id: rel-315
+    source: cap-service-entry-smart-dispatch
+    target: cap-service-entry-routing
+    type: depends_on
+    confidence: 1.0
+    source_type: human
+    description: "智能服务调度能力依赖服务入口路由能力，在路由基础上选择自助诊断、远程服务、现场服务或人工客服链路。"

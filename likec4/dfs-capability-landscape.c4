@@ -817,6 +817,14 @@ model {
   dfs.bm_platform_ecosystem.fp_intelligent_operations_platform -> dfs.bm_proactive_service.fp_cloud_precision_push '支撑'
   dfs.bm_platform_ecosystem.fp_intelligent_operations_platform -> dfs.bm_proactive_service.fp_public_opinion_risk_warning '支撑'
   dfs.bm_platform_ecosystem.fp_intelligent_operations_platform -> dfs.bm_proactive_service.fp_smart_reminder '支撑'
+  dfs.cd_service_entry_interaction.cap_service_entry_cross_device_access -> dfs.cd_service_entry_interaction.cap_service_entry_unified_entry '支撑'
+  dfs.cd_service_entry_interaction.cap_service_entry_third_party_launch -> dfs.cd_service_entry_interaction.cap_service_entry_unified_entry '支撑'
+  dfs.cd_service_entry_interaction.cap_service_entry_third_party_launch -> dfs.cd_service_entry_interaction.cap_service_entry_xiaoyi_launch '依赖'
+  dfs.cd_service_entry_interaction.cap_service_entry_xiaoyi_launch -> dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding '依赖'
+  dfs.cd_service_entry_interaction.cap_service_entry_multi_turn_clarification -> dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding '依赖'
+  dfs.cd_service_entry_interaction.cap_service_entry_knowledge_qa -> dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding '依赖'
+  dfs.cd_service_entry_interaction.cap_service_entry_routing -> dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding '依赖'
+  dfs.cd_service_entry_interaction.cap_service_entry_smart_dispatch -> dfs.cd_service_entry_interaction.cap_service_entry_routing '依赖'
   actor_customer -> dfs.bm_proactive_service.fp_cloud_precision_push '使用'
   actor_customer -> dfs.bm_proactive_service.fp_cross_device_proactive_service '使用'
   actor_customer -> dfs.bm_onsite_maintenance_service.fp_data_protection '使用'
@@ -924,7 +932,24 @@ views {
 
   view cap_domain_service_entry {
     title '能力域 · 服务入口与智能交互'
-    include dfs.cd_service_entry_interaction.*
+    group '入口接入' {
+      include dfs.cd_service_entry_interaction.cap_service_entry_unified_entry
+      include dfs.cd_service_entry_interaction.cap_service_entry_xiaoyi_launch
+      include dfs.cd_service_entry_interaction.cap_service_entry_cross_device_access
+      include dfs.cd_service_entry_interaction.cap_service_entry_third_party_launch
+    }
+    group '问题理解与对话' {
+      include dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding
+      include dfs.cd_service_entry_interaction.cap_service_entry_multi_turn_clarification
+      include dfs.cd_service_entry_interaction.cap_service_entry_knowledge_qa
+    }
+    group '服务路由与调度' {
+      include dfs.cd_service_entry_interaction.cap_service_entry_routing
+      include dfs.cd_service_entry_interaction.cap_service_entry_smart_dispatch
+    }
+    group '交互呈现' {
+      include dfs.cd_service_entry_interaction.cap_service_entry_card_display
+    }
   }
 
   view cap_domain_proactive_touch {

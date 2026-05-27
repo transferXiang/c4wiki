@@ -719,6 +719,14 @@ model {
   }
 
   dfs.cd_diagnosis.cap_diagnosis_orchestration -> dfs.cd_diagnosis.cap_fault_tree_engine '依赖'
+  dfs.cd_service_entry_interaction.cap_service_entry_cross_device_access -> dfs.cd_service_entry_interaction.cap_service_entry_unified_entry '支撑'
+  dfs.cd_service_entry_interaction.cap_service_entry_third_party_launch -> dfs.cd_service_entry_interaction.cap_service_entry_unified_entry '支撑'
+  dfs.cd_service_entry_interaction.cap_service_entry_third_party_launch -> dfs.cd_service_entry_interaction.cap_service_entry_xiaoyi_launch '依赖'
+  dfs.cd_service_entry_interaction.cap_service_entry_xiaoyi_launch -> dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding '依赖'
+  dfs.cd_service_entry_interaction.cap_service_entry_multi_turn_clarification -> dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding '依赖'
+  dfs.cd_service_entry_interaction.cap_service_entry_knowledge_qa -> dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding '依赖'
+  dfs.cd_service_entry_interaction.cap_service_entry_routing -> dfs.cd_service_entry_interaction.cap_service_entry_intent_understanding '依赖'
+  dfs.cd_service_entry_interaction.cap_service_entry_smart_dispatch -> dfs.cd_service_entry_interaction.cap_service_entry_routing '依赖'
   dfs.cd_diagnosis.cap_diagnosis_ai_log_analysis -> dfs.cd_log_evidence.cap_log_analysis '依赖'
   dfs.cd_log_evidence.cap_log_diagnosis_evidence_association -> dfs.cd_diagnosis.cap_diagnosis_evidence_association '扩展'
   dfs.cd_onsite_trusted_repair.cap_onsite_passwordless_maintenance -> dfs.cd_onsite_trusted_repair.cap_onsite_maintenance_mode '依赖'
