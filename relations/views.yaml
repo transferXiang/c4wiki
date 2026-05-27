@@ -36,8 +36,20 @@ views:
 
   - id: scene_platform_ecosystem
     title: 场景 · 平台与生态开放
-    includes:
-      - dfs.bm_platform_ecosystem.*
+    includes: []
+    groups:
+      - title: 平台能力
+        includes:
+          - dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform
+          - dfs.bm_platform_ecosystem.fp_diagnosis_template_management
+          - dfs.bm_platform_ecosystem.fp_log_task_management
+          - dfs.bm_platform_ecosystem.fp_intelligent_operations_platform
+          - dfs.bm_platform_ecosystem.fp_plus8_capability_reuse
+      - title: 三方开放能力
+        includes:
+          - dfs.bm_platform_ecosystem.fp_third_party_service_info_open
+          - dfs.bm_platform_ecosystem.fp_third_party_xiaoyi_entry
+          - dfs.bm_platform_ecosystem.fp_third_party_diagnosis_access
 
   # ============================================================
   # 二、能力域视图（11 个能力域各一个）

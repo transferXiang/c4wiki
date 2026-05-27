@@ -152,13 +152,7 @@ model {
       fp_unified_diagnosis_platform = function_point '统一诊断平台' {
       }
 
-      fp_capability_asset_management = function_point '能力资产管理' {
-      }
-
       fp_diagnosis_template_management = function_point '诊断模板管理' {
-      }
-
-      fp_asset_as_code_governance = function_point '资产即代码治理' {
       }
     }
 
@@ -810,6 +804,18 @@ model {
   dfs.bm_feedback_status.fp_log_evidence_loop -> dfs.bm_feedback_status.fp_service_status_visible '支撑'
   dfs.bm_feedback_status.fp_phone_follow_up_satisfaction -> dfs.bm_feedback_status.fp_user_feedback_loop '扩展'
   dfs.bm_feedback_status.fp_parts_authenticity_query -> dfs.bm_feedback_status.fp_service_status_visible '支撑'
+  dfs.bm_platform_ecosystem.fp_diagnosis_template_management -> dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform '支撑'
+  dfs.bm_platform_ecosystem.fp_log_task_management -> dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform '支撑'
+  dfs.bm_platform_ecosystem.fp_intelligent_operations_platform -> dfs.bm_platform_ecosystem.fp_plus8_capability_reuse '支撑'
+  dfs.bm_platform_ecosystem.fp_plus8_capability_reuse -> dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform '依赖'
+  dfs.bm_platform_ecosystem.fp_plus8_capability_reuse -> dfs.bm_platform_ecosystem.fp_log_task_management '依赖'
+  dfs.bm_platform_ecosystem.fp_third_party_diagnosis_access -> dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform '依赖'
+  dfs.bm_platform_ecosystem.fp_third_party_service_info_open -> dfs.bm_feedback_status.fp_repair_status_query '使用'
+  dfs.bm_platform_ecosystem.fp_third_party_service_info_open -> dfs.bm_feedback_status.fp_parts_authenticity_query '使用'
+  dfs.bm_platform_ecosystem.fp_third_party_xiaoyi_entry -> dfs.bm_intelligent_self_service.fp_xiaoyi_entry '使用'
+  dfs.bm_platform_ecosystem.fp_intelligent_operations_platform -> dfs.bm_proactive_service.fp_cloud_precision_push '支撑'
+  dfs.bm_platform_ecosystem.fp_intelligent_operations_platform -> dfs.bm_proactive_service.fp_public_opinion_risk_warning '支撑'
+  dfs.bm_platform_ecosystem.fp_intelligent_operations_platform -> dfs.bm_proactive_service.fp_smart_reminder '支撑'
   dfs.bm_proactive_service.fp_cross_device_proactive_service -> dfs.cd_multi_device_plus8.cap_plus8_multi_device_joint_diagnosis '依赖'
   dfs.bm_proactive_service.fp_detection_repair_guidance -> dfs.cd_diagnosis.cap_diagnosis_edge_cloud_joint_diagnosis '依赖'
   dfs.bm_proactive_service.fp_detection_repair_guidance -> dfs.cd_diagnosis.cap_diagnosis_scenario_solution '依赖'

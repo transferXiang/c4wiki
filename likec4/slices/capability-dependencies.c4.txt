@@ -152,13 +152,7 @@ model {
       fp_unified_diagnosis_platform = function_point '统一诊断平台' {
       }
 
-      fp_capability_asset_management = function_point '能力资产管理' {
-      }
-
       fp_diagnosis_template_management = function_point '诊断模板管理' {
-      }
-
-      fp_asset_as_code_governance = function_point '资产即代码治理' {
       }
     }
 

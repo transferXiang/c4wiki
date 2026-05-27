@@ -328,6 +328,22 @@ class ToolchainTest(unittest.TestCase):
         for view_id, title in expected_views.items():
             self.assertIn(f"view {view_id}", output)
             self.assertIn(f"title '{title}'", output)
+        self.assertIn("group '平台能力'", output)
+        self.assertIn("group '三方开放能力'", output)
+        expected_platform_group_members = [
+            "include dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform",
+            "include dfs.bm_platform_ecosystem.fp_diagnosis_template_management",
+            "include dfs.bm_platform_ecosystem.fp_log_task_management",
+            "include dfs.bm_platform_ecosystem.fp_intelligent_operations_platform",
+            "include dfs.bm_platform_ecosystem.fp_plus8_capability_reuse",
+        ]
+        expected_third_party_group_members = [
+            "include dfs.bm_platform_ecosystem.fp_third_party_service_info_open",
+            "include dfs.bm_platform_ecosystem.fp_third_party_xiaoyi_entry",
+            "include dfs.bm_platform_ecosystem.fp_third_party_diagnosis_access",
+        ]
+        for member in expected_platform_group_members + expected_third_party_group_members:
+            self.assertIn(member, output)
 
         self.assertIn(
             "dfs.bm_proactive_service.fp_smart_reminder -> dfs.cd_proactive_touch '使用'",
@@ -395,6 +411,22 @@ class ToolchainTest(unittest.TestCase):
         ]
         for relation in expected_feedback_status_relations:
             self.assertIn(relation, output)
+        expected_platform_ecosystem_relations = [
+            "dfs.bm_platform_ecosystem.fp_diagnosis_template_management -> dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform '支撑'",
+            "dfs.bm_platform_ecosystem.fp_log_task_management -> dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform '支撑'",
+            "dfs.bm_platform_ecosystem.fp_intelligent_operations_platform -> dfs.bm_platform_ecosystem.fp_plus8_capability_reuse '支撑'",
+            "dfs.bm_platform_ecosystem.fp_intelligent_operations_platform -> dfs.bm_proactive_service.fp_cloud_precision_push '支撑'",
+            "dfs.bm_platform_ecosystem.fp_intelligent_operations_platform -> dfs.bm_proactive_service.fp_public_opinion_risk_warning '支撑'",
+            "dfs.bm_platform_ecosystem.fp_intelligent_operations_platform -> dfs.bm_proactive_service.fp_smart_reminder '支撑'",
+            "dfs.bm_platform_ecosystem.fp_plus8_capability_reuse -> dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform '依赖'",
+            "dfs.bm_platform_ecosystem.fp_plus8_capability_reuse -> dfs.bm_platform_ecosystem.fp_log_task_management '依赖'",
+            "dfs.bm_platform_ecosystem.fp_third_party_diagnosis_access -> dfs.bm_platform_ecosystem.fp_unified_diagnosis_platform '依赖'",
+            "dfs.bm_platform_ecosystem.fp_third_party_service_info_open -> dfs.bm_feedback_status.fp_repair_status_query '使用'",
+            "dfs.bm_platform_ecosystem.fp_third_party_service_info_open -> dfs.bm_feedback_status.fp_parts_authenticity_query '使用'",
+            "dfs.bm_platform_ecosystem.fp_third_party_xiaoyi_entry -> dfs.bm_intelligent_self_service.fp_xiaoyi_entry '使用'",
+        ]
+        for relation in expected_platform_ecosystem_relations:
+            self.assertIn(relation, output)
 
     def test_repository_assets_cover_six_business_scene_groups(self):
         root = Path(__file__).resolve().parents[1]
@@ -446,8 +478,6 @@ class ToolchainTest(unittest.TestCase):
             "fp-phone-follow-up-satisfaction",
             "fp-unified-diagnosis-platform",
             "fp-diagnosis-template-management",
-            "fp-capability-asset-management",
-            "fp-asset-as-code-governance",
             "fp-log-task-management",
             "fp-intelligent-operations-platform",
             "fp-third-party-service-info-open",
@@ -487,6 +517,8 @@ class ToolchainTest(unittest.TestCase):
         self.assertEqual("满意度闭环", assets_by_id["fp-phone-follow-up-satisfaction"].name)
         self.assertNotIn("fp-customer-service-xiaoyi", assets_by_id)
         self.assertNotIn("fp-scenario-solution", assets_by_id)
+        self.assertNotIn("fp-capability-asset-management", assets_by_id)
+        self.assertNotIn("fp-asset-as-code-governance", assets_by_id)
 
         for asset_id, name in expected_capability_domains.items():
             self.assertIn(asset_id, assets_by_id)

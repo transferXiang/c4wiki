@@ -182,6 +182,7 @@ def _generate_views(view_definitions: list[dict]) -> list[str]:
         extends = str(vd.get("extends", "")).strip()
         includes = vd.get("includes", []) or []
         excludes = vd.get("excludes", []) or []
+        groups = vd.get("groups", []) or []
 
         if extends:
             lines.extend(["", f"  view {view_id} extends {extends} {{"])
@@ -190,6 +191,18 @@ def _generate_views(view_definitions: list[dict]) -> list[str]:
         lines.append(f"    title '{quote_c4(title)}'")
         for inc in includes:
             lines.append(f"    include {inc}")
+        for group in groups:
+            group_title = str(group.get("title", "")).strip()
+            group_includes = group.get("includes", []) or []
+            group_excludes = group.get("excludes", []) or []
+            if not group_title:
+                continue
+            lines.append(f"    group '{quote_c4(group_title)}' {{")
+            for inc in group_includes:
+                lines.append(f"      include {inc}")
+            for exc in group_excludes:
+                lines.append(f"      exclude {exc}")
+            lines.append("    }")
         for exc in excludes:
             lines.append(f"    exclude {exc}")
         lines.append("  }")
